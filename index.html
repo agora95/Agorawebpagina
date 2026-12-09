@@ -2864,6 +2864,27 @@ function addToCart(itemId) {
     cart = readLocalCart();
     bindEvents();
     initRealtimeSync();
+  <!-- Todo el contenido visual de tu página (header, catálogos, botones, etc.) -->
+
+  <!-- 1. PRIMERO: Pegás la conexión a Firebase -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+    import { getFirestore } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+    // Si usás Realtime Database en vez de Firestore, cambiá la línea de arriba por:
+    // import { getDatabase } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "TU_API_KEY",
+      authDomain: "esteticaapp-20c2a.firebaseapp.com",
+      projectId: "esteticaapp-20c2a",
+      storageBucket: "esteticaapp-20c2a.firebasestorage.app",
+      messagingSenderId: "TU_SENDER_ID",
+      appId: "TU_APP_ID"
+    };
+
+    // Inicializar Firebase y la base de datos
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
   </script>
 </body>
 </html>     
