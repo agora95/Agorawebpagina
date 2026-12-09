@@ -2864,27 +2864,27 @@ function addToCart(itemId) {
     cart = readLocalCart();
     bindEvents();
     initRealtimeSync();
-  <!-- Todo el contenido visual de tu página (header, catálogos, botones, etc.) -->
+  // Import the functions you need from the SDKs you need
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
+  import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-analytics.js";
+  // TODO: Add SDKs for Firebase products that you want to use
+  // https://firebase.google.com/docs/web/setup#available-libraries
 
-  <!-- 1. PRIMERO: Pegás la conexión a Firebase -->
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
-    import { getFirestore } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
-    // Si usás Realtime Database en vez de Firestore, cambiá la línea de arriba por:
-    // import { getDatabase } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-database.js";
+  // Your web app's Firebase configuration
+  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+  const firebaseConfig = {
+    apiKey: "AIzaSyAMm8773jmHLE64bbrWgAi_MU-JP5p1EJ0",
+    authDomain: "esteticaapp-20c2a.firebaseapp.com",
+    projectId: "esteticaapp-20c2a",
+    storageBucket: "esteticaapp-20c2a.firebasestorage.app",
+    messagingSenderId: "41611430042",
+    appId: "1:41611430042:web:697efef0a0060b28ecb723",
+    measurementId: "G-C9KNEWYPPD"
+  };
 
-    const firebaseConfig = {
-      apiKey: "TU_API_KEY",
-      authDomain: "esteticaapp-20c2a.firebaseapp.com",
-      projectId: "esteticaapp-20c2a",
-      storageBucket: "esteticaapp-20c2a.firebasestorage.app",
-      messagingSenderId: "TU_SENDER_ID",
-      appId: "TU_APP_ID"
-    };
-
-    // Inicializar Firebase y la base de datos
-    const app = initializeApp(firebaseConfig);
-    const db = getFirestore(app);
+  // Initialize Firebase
+  const app = initializeApp(firebaseConfig);
+  const analytics = getAnalytics(app);
   </script>
 </body>
 </html>     
