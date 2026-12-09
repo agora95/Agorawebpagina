@@ -4,40 +4,25 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ágora Programación Web — Catálogos y Herramientas</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg-page: #f1f5f9;
       --bg-surface: #ffffff;
-      --bg-subtle: #e2e8f0;
-      --bg-dark: #0f172a;
-      --bg-dark-soft: #1e293b;
+      --bg-subtle: #f8fafc;
       --text-main: #0f172a;
       --text-muted: #475569;
-      --text-light: #f8fafc;
       --accent: #0d9488;
-      --accent-hover: #0f766e;
+      --accent-dark: #0f766e;
       --accent-soft: #ccfbf1;
-      --whatsapp: #16a34a;
-      --whatsapp-hover: #15803d;
-      --danger: #dc2626;
-      --danger-soft: #fee2e2;
-      --border: #e2e8f0;
-      --border-strong: #cbd5e1;
+      --border-color: #e2e8f0;
       --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
-      --shadow-md: 0 10px 24px rgba(15, 23, 42, 0.08);
-      --shadow-lg: 0 20px 45px rgba(15, 23, 42, 0.15);
+      --shadow-md: 0 10px 25px rgba(15, 23, 42, 0.08);
+      --radius-lg: 16px;
+      --radius-md: 12px;
       --radius-sm: 8px;
-      --radius-md: 14px;
-      --radius-lg: 20px;
-      --radius-pill: 999px;
-      --container-max: 1220px;
-      --transition: 0.2s ease;
     }
 
-    *, *::before, *::after {
+    * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -45,584 +30,354 @@
 
     html {
       scroll-behavior: smooth;
-      font-size: 16px;
     }
 
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background-color: var(--bg-page);
       color: var(--text-main);
-      line-height: 1.45;
-      overflow-x: hidden;
-      padding-bottom: 96px;
-    }
-
-    h1, h2, h3, h4 {
-      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
-      line-height: 1.2;
-      letter-spacing: -0.02em;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    button, input, select, textarea {
-      font-family: inherit;
-      color: inherit;
-    }
-
-    button {
-      cursor: pointer;
-      border: none;
-      background: none;
-    }
-
-    img {
-      display: block;
-      max-width: 100%;
+      line-height: 1.5;
+      padding-bottom: 92px;
+      -webkit-font-smoothing: antialiased;
     }
 
     .container {
       width: 100%;
-      max-width: var(--container-max);
-      margin-left: auto;
-      margin-right: auto;
-      padding-left: 20px;
-      padding-right: 20px;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 16px;
     }
 
-    .sync-status-bar {
-      background-color: var(--bg-dark);
-      color: var(--text-light);
-      font-size: 0.78rem;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-    .sync-status-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-      padding-top: 7px;
-      padding-bottom: 7px;
-    }
-
-    .sync-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 4px 10px;
-      border-radius: var(--radius-pill);
-      background-color: rgba(255, 255, 255, 0.08);
-      font-weight: 500;
-    }
-
-    .sync-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background-color: #f59e0b;
-      flex-shrink: 0;
-    }
-
-    .sync-dot.online {
-      background-color: #22c55e;
-    }
-
-    .btn-ghost-light {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 11px;
-      border-radius: var(--radius-sm);
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: #e2e8f0;
-      background-color: rgba(255, 255, 255, 0.08);
-      transition: background-color var(--transition);
-    }
-
-    .btn-ghost-light:hover {
-      background-color: rgba(255, 255, 255, 0.16);
-    }
-
+    /* HEADER */
     .site-header {
       position: sticky;
       top: 0;
-      z-index: 40;
-      background-color: rgba(255, 255, 255, 0.96);
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
-      box-shadow: var(--shadow-sm);
+      border-bottom: 1px solid var(--border-color);
     }
 
     .header-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 14px;
-      padding-top: 12px;
-      padding-bottom: 12px;
+      gap: 12px;
+      min-height: 68px;
+      padding: 8px 0;
     }
 
     .brand-block {
       display: flex;
-      align-items: center;
-      gap: 12px;
+      flex-direction: column;
+      gap: 2px;
       min-width: 0;
     }
 
-    .brand-mark {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, var(--bg-dark) 0%, var(--accent) 100%);
-      color: #ffffff;
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-      font-size: 1.08rem;
-      flex-shrink: 0;
+    .brand-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
-    .brand-title {
-      font-size: 1.1rem;
+    .brand-name {
+      font-size: 1.08rem;
       font-weight: 800;
+      letter-spacing: -0.02em;
       color: var(--text-main);
+    }
+
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .sync-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #94a3b8;
+    }
+
+    .sync-dot.online {
+      background: #10b981;
     }
 
     .brand-tagline {
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       color: var(--text-muted);
-      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    .header-nav {
+    .header-actions {
       display: flex;
       align-items: center;
-      flex-wrap: wrap;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .btn-header-cart {
+      display: inline-flex;
+      align-items: center;
       gap: 6px;
-    }
-
-    .nav-link {
-      padding: 7px 12px;
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
       border-radius: var(--radius-sm);
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      transition: all var(--transition);
-    }
-
-    .nav-link:hover {
-      color: var(--text-main);
-      background-color: var(--bg-subtle);
-    }
-
-    .header-cta-group {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .btn-wa {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 9px 15px;
-      border-radius: var(--radius-pill);
-      background-color: var(--whatsapp);
-      color: #ffffff;
+      padding: 9px 14px;
       font-size: 0.86rem;
       font-weight: 700;
-      box-shadow: 0 4px 12px rgba(22, 163, 74, 0.25);
-      transition: background-color var(--transition), transform var(--transition);
-      white-space: nowrap;
+      cursor: pointer;
+      transition: background 0.18s ease, transform 0.15s ease;
     }
 
-    .btn-wa:hover {
-      background-color: var(--whatsapp-hover);
-      transform: translateY(-1px);
+    .btn-header-cart:hover {
+      background: var(--accent-dark);
     }
 
-    .btn-cart-top {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 9px 15px;
-      border-radius: var(--radius-pill);
-      background-color: var(--bg-dark);
-      color: #ffffff;
-      font-size: 0.86rem;
-      font-weight: 700;
-      transition: background-color var(--transition), transform var(--transition);
-      white-space: nowrap;
-    }
-
-    .btn-cart-top:hover {
-      background-color: var(--bg-dark-soft);
-      transform: translateY(-1px);
-    }
-
-    .badge-count {
+    .btn-header-wa {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-width: 22px;
-      height: 22px;
-      padding: 0 6px;
-      border-radius: var(--radius-pill);
-      background-color: var(--accent);
-      color: #ffffff;
-      font-size: 0.75rem;
-      font-weight: 800;
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background 0.18s ease;
     }
 
+    .btn-header-wa:hover {
+      background: #e2e8f0;
+    }
+
+    /* HERO COMPACTO */
     .hero-section {
-      padding-top: 24px;
-      padding-bottom: 18px;
+      padding: 22px 0 12px;
     }
 
     .hero-card {
-      background: linear-gradient(125deg, var(--bg-dark) 0%, #16243b 60%, #0f3d39 100%);
-      color: var(--text-light);
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #ffffff;
       border-radius: var(--radius-lg);
-      padding: 26px 24px;
+      padding: 22px;
       box-shadow: var(--shadow-md);
       display: grid;
       grid-template-columns: 1.25fr 1fr;
-      gap: 22px;
+      gap: 18px;
       align-items: center;
-    }
-
-    .hero-kicker {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 11px;
-      border-radius: var(--radius-pill);
-      background-color: rgba(20, 184, 166, 0.18);
-      color: #5eead4;
-      font-size: 0.74rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      margin-bottom: 10px;
     }
 
     .hero-title {
-      font-size: clamp(1.65rem, 3vw, 2.25rem);
+      font-size: clamp(1.35rem, 2.8vw, 1.95rem);
       font-weight: 800;
-      color: #ffffff;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
       margin-bottom: 8px;
     }
 
     .hero-subtitle {
-      color: #cbd5e1;
       font-size: 0.92rem;
-      max-width: 48ch;
-      margin-bottom: 16px;
+      color: #cbd5e1;
+      margin-bottom: 14px;
+      max-width: 560px;
     }
 
-    .hero-actions {
+    .hero-cta-row {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
-      margin-bottom: 14px;
     }
 
-    .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 10px 16px;
-      border-radius: var(--radius-sm);
-      background-color: var(--accent);
+    .btn-hero-primary {
+      background: var(--accent);
       color: #ffffff;
-      font-size: 0.86rem;
+      text-decoration: none;
       font-weight: 700;
-      transition: background-color var(--transition), transform var(--transition);
-    }
-
-    .btn-primary:hover {
-      background-color: var(--accent-hover);
-      transform: translateY(-1px);
-    }
-
-    .btn-secondary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
+      font-size: 0.88rem;
       padding: 10px 16px;
       border-radius: var(--radius-sm);
-      background-color: rgba(255, 255, 255, 0.12);
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-hero-secondary {
+      background: rgba(255, 255, 255, 0.12);
       color: #ffffff;
-      font-size: 0.86rem;
-      font-weight: 600;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      transition: background-color var(--transition);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      cursor: pointer;
     }
 
-    .btn-secondary:hover {
-      background-color: rgba(255, 255, 255, 0.2);
-    }
-
-    .hero-pillars {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px 14px;
-      font-size: 0.8rem;
-      color: #e2e8f0;
-    }
-
-    .hero-pillars span::before {
-      content: "✓ ";
-      color: #5eead4;
-      font-weight: 800;
-    }
-
-    .hero-visual-stack {
+    .hero-rubros-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 10px;
     }
 
     .hero-mini-card {
-      background-color: rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.08);
       border: 1px solid rgba(255, 255, 255, 0.14);
       border-radius: var(--radius-md);
-      overflow: hidden;
+      padding: 12px;
       cursor: pointer;
-      transition: transform var(--transition), border-color var(--transition);
+      transition: transform 0.15s ease, background 0.15s ease;
+      text-align: left;
     }
 
     .hero-mini-card:hover {
+      background: rgba(255, 255, 255, 0.14);
       transform: translateY(-2px);
-      border-color: #5eead4;
     }
 
-    .hero-mini-card img {
-      width: 100%;
-      height: 102px;
-      object-fit: cover;
-    }
-
-    .hero-mini-caption {
-      padding: 7px 10px;
-      font-size: 0.76rem;
+    .hero-mini-label {
+      display: block;
+      font-size: 0.88rem;
       font-weight: 700;
-      color: #f1f5f9;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 6px;
+      color: #ffffff;
+      margin-bottom: 2px;
     }
 
-    .section-block {
-      padding-top: 22px;
-      padding-bottom: 22px;
+    .hero-mini-sub {
+      display: block;
+      font-size: 0.75rem;
+      color: #94a3b8;
     }
 
-    .section-header {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .section-title {
-      font-size: 1.35rem;
-      font-weight: 800;
-      color: var(--text-main);
-    }
-
-    .section-sub {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-    }
-
-    .compare-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
-    }
-
-    .compare-card {
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 20px;
-      box-shadow: var(--shadow-sm);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
-    }
-
-    .compare-card.featured {
-      border: 2px solid var(--accent);
-      box-shadow: var(--shadow-md);
-    }
-
-    .compare-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 6px;
-    }
-
-    .tag-tier {
-      display: inline-block;
-      padding: 4px 10px;
-      border-radius: var(--radius-pill);
-      font-size: 0.72rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
-    .tag-eco {
-      background-color: var(--bg-subtle);
-      color: var(--text-main);
-    }
-
-    .tag-pro {
-      background-color: var(--accent-soft);
-      color: var(--accent-hover);
-    }
-
-    .compare-list {
-      list-style: none;
-      display: grid;
-      gap: 6px;
-      margin-top: 8px;
-    }
-
-    .compare-list li {
-      display: flex;
-      align-items: flex-start;
-      gap: 8px;
-      font-size: 0.86rem;
-      color: var(--text-main);
-    }
-
-    .compare-list li::before {
-      content: "•";
-      color: var(--accent);
-      font-weight: 900;
-      font-size: 1rem;
-      line-height: 1.2;
-      flex-shrink: 0;
-    }
-
-    .compare-note {
-      background-color: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 8px 12px;
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      font-weight: 600;
-    }
-
-    .filter-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border);
+    /* FILTROS */
+    .filters-bar {
+      margin: 14px 0 8px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
       border-radius: var(--radius-md);
-      padding: 10px 14px;
-      margin-bottom: 16px;
+      padding: 12px;
       box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
     }
 
     .filter-tabs {
       display: flex;
-      align-items: center;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 6px;
     }
 
     .filter-btn {
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      border: 1px solid var(--border-color);
+      border-radius: 999px;
       padding: 7px 13px;
-      border-radius: var(--radius-pill);
       font-size: 0.82rem;
       font-weight: 700;
-      color: var(--text-muted);
-      background-color: #f1f5f9;
-      transition: all var(--transition);
-      white-space: nowrap;
-    }
-
-    .filter-btn:hover {
-      color: var(--text-main);
-      background-color: #e2e8f0;
+      cursor: pointer;
+      transition: all 0.15s ease;
     }
 
     .filter-btn.active {
-      background-color: var(--bg-dark);
+      background: var(--accent);
       color: #ffffff;
+      border-color: var(--accent);
     }
 
     .rubro-select-wrap {
       display: flex;
       align-items: center;
       gap: 8px;
-      font-size: 0.82rem;
+    }
+
+    .rubro-select-label {
+      font-size: 0.8rem;
       font-weight: 700;
       color: var(--text-muted);
     }
 
     .rubro-select {
-      padding: 7px 12px;
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
       border-radius: var(--radius-sm);
-      border: 1px solid var(--border-strong);
-      background-color: var(--bg-surface);
+      padding: 7px 11px;
       font-size: 0.84rem;
       font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* SECCIONES */
+    .catalog-section {
+      padding: 16px 0;
+    }
+
+    .section-header-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
       color: var(--text-main);
+    }
+
+    .section-subtitle {
+      font-size: 0.82rem;
+      color: var(--text-muted);
     }
 
     .catalog-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 16px;
     }
 
+    /* TARJETA DE ÍTEM */
     .item-card {
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
       overflow: hidden;
       box-shadow: var(--shadow-sm);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: transform var(--transition), box-shadow var(--transition);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
     }
 
     .item-card:hover {
-      transform: translateY(-3px);
+      transform: translateY(-2px);
       box-shadow: var(--shadow-md);
     }
 
     .item-media {
       position: relative;
-      height: 162px;
-      background-color: #e2e8f0;
+      height: 168px;
+      background: #e2e8f0;
       overflow: hidden;
     }
 
@@ -630,6 +385,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      display: block;
     }
 
     .item-badges {
@@ -640,58 +396,55 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      flex-wrap: wrap;
       gap: 6px;
       pointer-events: none;
     }
 
     .chip-badge {
       display: inline-block;
-      padding: 4px 9px;
-      border-radius: var(--radius-pill);
-      font-size: 0.68rem;
+      font-size: 0.7rem;
       font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-      backdrop-filter: blur(6px);
+      padding: 3px 9px;
+      border-radius: 999px;
+      letter-spacing: 0.01em;
     }
 
     .chip-eco {
-      background-color: rgba(15, 23, 42, 0.88);
-      color: #f8fafc;
+      background: #fef3c7;
+      color: #92400e;
     }
 
     .chip-pro {
-      background-color: rgba(13, 148, 136, 0.94);
+      background: #dbeafe;
+      color: #1e40af;
+    }
+
+    .chip-rubro {
+      background: rgba(15, 23, 42, 0.82);
       color: #ffffff;
     }
 
     .chip-tool-mayor {
-      background-color: rgba(15, 23, 42, 0.92);
-      color: #5eead4;
+      background: #ede9fe;
+      color: #5b21b6;
     }
 
     .chip-tool-intermedio {
-      background-color: rgba(217, 119, 6, 0.94);
-      color: #ffffff;
+      background: #dcfce7;
+      color: #166534;
     }
 
     .chip-tool-agil {
-      background-color: rgba(30, 41, 59, 0.9);
-      color: #e2e8f0;
-    }
-
-    .chip-rubro {
-      background-color: rgba(255, 255, 255, 0.94);
-      color: #0f172a;
+      background: #e0f2fe;
+      color: #075985;
     }
 
     .item-body {
-      padding: 15px;
+      padding: 14px;
       display: flex;
       flex-direction: column;
-      gap: 9px;
       flex: 1;
+      gap: 10px;
     }
 
     .item-top-row {
@@ -702,92 +455,89 @@
     }
 
     .item-title {
-      font-size: 0.98rem;
+      font-size: 1rem;
       font-weight: 800;
+      line-height: 1.25;
       color: var(--text-main);
     }
 
     .item-price {
-      font-size: 1rem;
+      font-size: 1.02rem;
       font-weight: 800;
-      color: var(--accent-hover);
+      color: var(--accent-dark);
       white-space: nowrap;
     }
 
     .item-points {
       list-style: none;
-      display: grid;
+      display: flex;
+      flex-direction: column;
       gap: 4px;
       font-size: 0.82rem;
       color: var(--text-muted);
     }
 
     .item-points li::before {
-      content: "▸ ";
+      content: "• ";
       color: var(--accent);
-      font-weight: 700;
+      font-weight: 800;
     }
 
     .item-tech-line {
       font-size: 0.74rem;
-      font-weight: 700;
-      color: var(--text-muted);
-      background-color: #f8fafc;
-      border: 1px solid var(--border);
-      padding: 5px 9px;
+      font-weight: 600;
+      color: #64748b;
+      background: var(--bg-subtle);
+      border: 1px dashed #cbd5e1;
       border-radius: var(--radius-sm);
+      padding: 5px 8px;
+      margin-top: auto;
     }
 
     .item-actions {
       display: grid;
-      grid-template-columns: 1fr 1.2fr;
+      grid-template-columns: 1fr 1fr;
       gap: 8px;
-      margin-top: auto;
       padding-top: 4px;
     }
 
     .btn-demo {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 8px 10px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border-strong);
-      background-color: var(--bg-surface);
+      background: var(--bg-subtle);
       color: var(--text-main);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
       font-size: 0.82rem;
       font-weight: 700;
-      transition: background-color var(--transition), border-color var(--transition);
+      cursor: pointer;
     }
 
     .btn-demo:hover {
-      background-color: #f1f5f9;
-      border-color: var(--text-muted);
+      background: #e2e8f0;
     }
 
     .btn-add-cart {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 8px 10px;
-      border-radius: var(--radius-sm);
-      background-color: var(--accent);
+      background: var(--accent);
       color: #ffffff;
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
       font-size: 0.82rem;
       font-weight: 700;
-      transition: background-color var(--transition);
+      cursor: pointer;
     }
 
     .btn-add-cart:hover {
-      background-color: var(--accent-hover);
+      background: var(--accent-dark);
     }
 
+    /* CONTROLES DE DUEÑO EN TARJETA */
     .owner-card-controls {
       display: none;
-      padding: 9px 14px;
-      background-color: #fffbeb;
-      border-top: 1px dashed #f59e0b;
-      gap: 8px;
+      background: #fffbeb;
+      border-top: 1px solid #fde68a;
+      padding: 8px 12px;
+      gap: 6px;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
@@ -799,44 +549,38 @@
 
     .owner-mini-actions {
       display: flex;
+      gap: 5px;
       flex-wrap: wrap;
-      gap: 6px;
     }
 
     .btn-owner-sm {
-      padding: 5px 9px;
-      border-radius: 6px;
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 700;
-      background-color: #ffffff;
-      border: 1px solid var(--border-strong);
-      color: #0f172a;
-    }
-
-    .btn-owner-sm:hover {
-      background-color: #f1f5f9;
+      padding: 4px 8px;
+      border-radius: 6px;
+      border: 1px solid #d97706;
+      background: #ffffff;
+      color: #92400e;
+      cursor: pointer;
     }
 
     .btn-owner-sm.danger {
-      color: var(--danger);
-      border-color: #fca5a5;
-      background-color: #fef2f2;
+      border-color: #dc2626;
+      color: #b91c1c;
     }
 
+    /* SUBGRUPOS DE HERRAMIENTAS */
     .level-group-header {
-      margin-top: 18px;
-      margin-bottom: 10px;
-      padding-bottom: 6px;
-      border-bottom: 1px solid var(--border);
+      margin: 14px 0 8px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      flex-wrap: wrap;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
     .level-group-title {
-      font-size: 1.02rem;
+      font-size: 1rem;
       font-weight: 800;
       color: var(--text-main);
     }
@@ -844,99 +588,210 @@
     .level-group-tag {
       font-size: 0.74rem;
       font-weight: 700;
-      color: var(--accent-hover);
-      background-color: var(--accent-soft);
-      padding: 3px 10px;
-      border-radius: var(--radius-pill);
-    }
-
-    .empty-state-box {
-      background-color: var(--bg-surface);
-      border: 1px dashed var(--border-strong);
-      border-radius: var(--radius-md);
-      padding: 22px 16px;
-      text-align: center;
       color: var(--text-muted);
-      font-size: 0.88rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      padding: 2px 9px;
+      border-radius: 999px;
     }
 
+    /* COMPARATIVA ECONÓMICO VS FULL / PRO */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .compare-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .compare-card.featured {
+      border: 2px solid var(--accent);
+    }
+
+    .compare-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .compare-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+    }
+
+    .compare-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 0.86rem;
+      color: var(--text-main);
+      margin-bottom: 12px;
+    }
+
+    .compare-list li::before {
+      content: "✓ ";
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    .compare-note {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      background: var(--bg-subtle);
+      padding: 9px 11px;
+      border-radius: var(--radius-sm);
+    }
+
+    /* FOOTER CON ACCESO DUEÑO */
+    .site-footer {
+      margin-top: 24px;
+      padding: 18px 0;
+      border-top: 1px solid var(--border-color);
+      background: var(--bg-surface);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .btn-owner-trigger {
+      background: transparent;
+      color: var(--text-muted);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 6px 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-owner-trigger:hover {
+      color: var(--text-main);
+      background: var(--bg-subtle);
+    }
+
+    /* BARRA FLOTANTE DEL CARRITO */
+    .floating-cart-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 60;
+      background: #0f172a;
+      color: #ffffff;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 10px 16px;
+      box-shadow: 0 -6px 20px rgba(15, 23, 42, 0.18);
+    }
+
+    .floating-cart-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .floating-cart-summary {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .floating-cart-badge {
+      background: var(--accent);
+      color: #ffffff;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    .btn-open-cart-bar {
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 9px 16px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* MODALES */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background-color: rgba(15, 23, 42, 0.62);
-      backdrop-filter: blur(4px);
-      z-index: 80;
+      z-index: 90;
+      background: rgba(15, 23, 42, 0.62);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 16px;
-      overflow-y: auto;
+      padding: 14px;
     }
 
     .modal-backdrop.open {
       display: flex;
     }
 
-    .modal-dialog {
+    .modal-card {
       width: 100%;
-      max-width: 560px;
-      max-height: 88vh;
-      background-color: var(--bg-surface);
+      max-width: 680px;
+      max-height: 90vh;
+      background: var(--bg-surface);
       border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-lg);
-      border: 1px solid var(--border);
+      box-shadow: var(--shadow-md);
       display: flex;
       flex-direction: column;
       overflow: hidden;
-      animation: modalFadeIn 0.16s ease-out;
     }
 
-    .modal-dialog.wide {
-      max-width: 780px;
-    }
-
-    @keyframes modalFadeIn {
-      from {
-        opacity: 0;
-        transform: translateY(8px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+    .modal-card.wide {
+      max-width: 860px;
     }
 
     .modal-header {
       padding: 14px 18px;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--border-color);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      background-color: var(--bg-surface);
+      gap: 10px;
     }
 
     .modal-title {
-      font-size: 1.06rem;
+      font-size: 1.05rem;
       font-weight: 800;
-      color: var(--text-main);
     }
 
     .btn-close-modal {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      background-color: #f1f5f9;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
       color: var(--text-main);
-      font-size: 1.05rem;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      font-size: 1rem;
       font-weight: 700;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-    }
-
-    .btn-close-modal:hover {
-      background-color: #e2e8f0;
+      cursor: pointer;
     }
 
     .modal-body {
@@ -944,41 +799,42 @@
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      flex: 1;
+      gap: 14px;
     }
 
     .modal-footer {
       padding: 12px 18px;
-      border-top: 1px solid var(--border);
-      background-color: #f8fafc;
+      border-top: 1px solid var(--border-color);
+      background: var(--bg-subtle);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      flex-wrap: wrap;
       gap: 10px;
+      flex-wrap: wrap;
     }
 
+    /* CARRITO ITEMS */
     .cart-item-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      background: var(--bg-subtle);
     }
 
     .cart-item-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
       min-width: 0;
-      flex: 1;
     }
 
     .cart-item-name {
       font-size: 0.9rem;
       font-weight: 700;
-      color: var(--text-main);
     }
 
     .cart-item-meta {
@@ -987,7 +843,7 @@
     }
 
     .cart-qty-controls {
-      display: inline-flex;
+      display: flex;
       align-items: center;
       gap: 6px;
       flex-shrink: 0;
@@ -996,101 +852,127 @@
     .qty-btn {
       width: 28px;
       height: 28px;
-      border-radius: 7px;
-      border: 1px solid var(--border-strong);
-      background-color: #f1f5f9;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+      background: #ffffff;
       font-weight: 800;
-      font-size: 0.9rem;
-      display: grid;
-      place-items: center;
-    }
-
-    .qty-btn:hover {
-      background-color: #e2e8f0;
+      cursor: pointer;
     }
 
     .qty-value {
       min-width: 22px;
       text-align: center;
+      font-size: 0.86rem;
       font-weight: 800;
-      font-size: 0.88rem;
     }
 
     .btn-remove-item {
+      background: #fee2e2;
+      color: #b91c1c;
+      border: none;
+      border-radius: 6px;
       padding: 5px 8px;
-      border-radius: 7px;
       font-size: 0.76rem;
       font-weight: 700;
-      color: var(--danger);
-      background-color: var(--danger-soft);
+      cursor: pointer;
     }
 
-    .cart-total-box {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 10px 14px;
-      border-radius: var(--radius-md);
-      background-color: #f1f5f9;
-      font-weight: 800;
-      font-size: 1rem;
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
     }
 
     .form-group {
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 4px;
     }
 
     .form-label {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
-      color: var(--text-main);
+      color: var(--text-muted);
     }
 
     .form-input,
     .form-select,
     .form-textarea {
       width: 100%;
-      padding: 9px 12px;
+      border: 1px solid var(--border-color);
       border-radius: var(--radius-sm);
-      border: 1px solid var(--border-strong);
-      background-color: #ffffff;
+      padding: 8px 10px;
       font-size: 0.86rem;
-      color: #0f172a;
+      font-family: inherit;
+      background: #ffffff;
+      color: var(--text-main);
     }
 
     .form-textarea {
-      min-height: 66px;
+      min-height: 70px;
       resize: vertical;
     }
 
-    .form-grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
+    .btn-wa-send {
+      background: #16a34a;
+      color: #ffffff;
+      text-decoration: none;
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 10px 16px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
 
+    .btn-secondary-action {
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 9px 14px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-primary-action {
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 9px 14px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* PANEL DUEÑO */
     .owner-tabs {
       display: flex;
+      gap: 6px;
       flex-wrap: wrap;
-      gap: 8px;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--border-color);
       padding-bottom: 10px;
     }
 
     .owner-tab-btn {
-      padding: 7px 12px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
       border-radius: var(--radius-sm);
+      padding: 7px 12px;
       font-size: 0.82rem;
       font-weight: 700;
-      background-color: #f1f5f9;
-      color: var(--text-muted);
+      cursor: pointer;
     }
 
     .owner-tab-btn.active {
-      background-color: var(--bg-dark);
+      background: var(--accent);
       color: #ffffff;
+      border-color: var(--accent);
     }
 
     .owner-panel-section {
@@ -1103,406 +985,387 @@
       display: flex;
     }
 
-    .owner-items-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      max-height: 260px;
-      overflow-y: auto;
-      padding-right: 4px;
-    }
-
     .owner-list-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      padding: 9px 12px;
-      border: 1px solid var(--border);
+      gap: 8px;
+      padding: 8px 10px;
+      border: 1px solid var(--border-color);
       border-radius: var(--radius-sm);
-      background-color: #f8fafc;
-      color: #0f172a;
-      font-size: 0.83rem;
+      background: var(--bg-subtle);
+      flex-wrap: wrap;
     }
 
-    .floating-cart-bar {
-      position: fixed;
-      bottom: 16px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: calc(100% - 32px);
-      max-width: 680px;
-      background-color: var(--bg-dark);
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: var(--radius-pill);
-      padding: 10px 16px;
-      box-shadow: var(--shadow-lg);
-      z-index: 50;
+    /* DEMO TEMPORAL EN PESTAÑA EMERGENTE (SIN DESCARGA NI GUARDADO) */
+    .demo-scroll-stage {
+      max-height: 62vh;
+      overflow-y: auto;
+      padding: 14px;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
       display: flex;
-      align-items: center;
-      justify-content: space-between;
+      flex-direction: column;
       gap: 12px;
     }
 
-    .floating-cart-summary {
+    .demo-site-topbar {
+      background: #0f172a;
+      color: #ffffff;
+      padding: 12px 14px;
+      border-radius: 10px;
       display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 10px;
-      font-size: 0.86rem;
-      font-weight: 700;
-      min-width: 0;
+      flex-wrap: wrap;
+    }
+
+    .demo-owner-box {
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .demo-sample-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .demo-sample-card {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 0.82rem;
+    }
+
+    .empty-state-box {
+      text-align: center;
+      padding: 24px 14px;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      background: var(--bg-subtle);
+      border: 1px dashed var(--border-color);
+      border-radius: var(--radius-md);
     }
 
     .toast-banner {
       position: fixed;
-      top: 76px;
-      right: 20px;
-      z-index: 95;
-      background-color: var(--bg-dark);
+      bottom: 72px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
       color: #ffffff;
-      padding: 10px 14px;
-      border-radius: var(--radius-sm);
-      box-shadow: var(--shadow-md);
+      padding: 8px 16px;
+      border-radius: 999px;
       font-size: 0.82rem;
-      font-weight: 600;
-      border-left: 4px solid var(--accent);
-      display: none;
-      max-width: 340px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 120;
     }
 
     .toast-banner.show {
-      display: block;
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
     }
 
-    @media (max-width: 860px) {
-      .hero-card,
-      .compare-grid {
+    @media (max-width: 900px) {
+      .hero-card {
         grid-template-columns: 1fr;
+      }
+      .catalog-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
 
     @media (max-width: 600px) {
-      .hero-card {
-        padding: 18px 16px;
-      }
-
-      .hero-visual-stack {
-        grid-template-columns: 1fr 1fr;
-        gap: 10px;
-      }
-
+      .catalog-grid,
+      .compare-grid,
       .form-grid-2,
-      .item-actions {
+      .demo-sample-grid {
         grid-template-columns: 1fr;
+      }
+      .brand-tagline {
+        max-width: 210px;
+      }
+      .btn-header-wa {
+        display: none;
       }
     }
   </style>
 </head>
 <body>
-
-  <div class="sync-status-bar">
-    <div class="container sync-status-inner">
-      <div class="sync-pill" id="syncStatusPill">
-        <span class="sync-dot" id="syncStatusDot"></span>
-        <span id="syncStatusText">Respaldo local activo</span>
-      </div>
-      <div class="sync-actions">
-        <button type="button" class="btn-ghost-light" id="btnOpenOwnerModal">
-          ⚙ Modo Dueño
-        </button>
-      </div>
-    </div>
-  </div>
-
   <header class="site-header">
     <div class="container header-inner">
-      <a href="#top" class="brand-block" id="top">
-        <div class="brand-mark" aria-hidden="true">ÁP</div>
-        <div>
-          <div class="brand-title" id="brandNameDisplay">Ágora Programación Web</div>
-          <div class="brand-tagline" id="brandTaglineDisplay">HTML descargable + localStorage · Sin cuotas</div>
+      <div class="brand-block">
+        <div class="brand-title-row">
+          <span class="brand-name" id="brandNameDisplay">Ágora Programación Web</span>
+          <span class="sync-pill" id="syncStatusPill">
+            <span class="sync-dot" id="syncStatusDot"></span>
+            <span id="syncStatusText">Sincronizando...</span>
+          </span>
         </div>
-      </a>
+        <span class="brand-tagline" id="brandTaglineDisplay">HTML descargable + localStorage · Sin cuotas</span>
+      </div>
 
-      <nav class="header-nav" aria-label="Secciones principales">
-        <a href="#comparativa" class="nav-link">Económico vs Full</a>
-        <a href="#muestrario" class="nav-link">Catálogos</a>
-        <a href="#herramientas" class="nav-link">Herramientas</a>
-      </nav>
-
-      <div class="header-cta-group">
-        <a href="#" class="btn-wa" id="headerWhatsappBtn" target="_blank" rel="noopener noreferrer">
+      <div class="header-actions">
+        <a
+          id="headerWhatsappBtn"
+          href="https://wa.me/5492241000000"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-header-wa"
+        >
           WhatsApp
         </a>
-        <button type="button" class="btn-cart-top" id="btnOpenCartTop">
-          Carrito <span class="badge-count" id="cartCountTop">0</span>
+        <button type="button" class="btn-header-cart" id="btnOpenCartTop">
+          Pedido (<span id="cartCountTop">0</span>)
         </button>
       </div>
     </div>
   </header>
 
-  <main>
+  <main class="container">
     <section class="hero-section">
-      <div class="container">
-        <div class="hero-card">
-          <div>
-            <div class="hero-kicker">HTML + localStorage · Sin base de datos</div>
-            <h1 class="hero-title" id="heroTitleDisplay">Catálogos y herramientas listos para vender</h1>
-            <p class="hero-subtitle" id="heroSubtitleDisplay">
-              Archivos HTML descargables con localStorage. Pedidos directo por WhatsApp.
-            </p>
-            <div class="hero-actions">
-              <a href="#muestrario" class="btn-primary">Ver Catálogos</a>
-              <a href="#herramientas" class="btn-secondary">Ver Herramientas</a>
-            </div>
-            <div class="hero-pillars">
-              <span>HTML descargable</span>
-              <span>localStorage</span>
-              <span>Sin cuotas</span>
-            </div>
+      <div class="hero-card">
+        <div>
+          <h1 class="hero-title" id="heroTitleDisplay">Catálogos y herramientas listos para vender</h1>
+          <p class="hero-subtitle" id="heroSubtitleDisplay">
+            Archivos HTML descargables con localStorage. Pedidos directo por WhatsApp.
+          </p>
+          <div class="hero-cta-row">
+            <a href="#muestrario" class="btn-hero-primary">Ver Catálogos</a>
+            <a href="#herramientas" class="btn-hero-secondary">Ver Herramientas</a>
           </div>
+        </div>
 
-          <div class="hero-visual-stack" aria-label="4 rubros principales">
-            <div class="hero-mini-card" data-quick-rubro="Bazar">
-              <img src="https://http2.mlstatic.com/D_NQ_NP_976319-MLA95937241733_102025-O.webp" alt="Bazar y hogar" />
-              <div class="hero-mini-caption">
-                <span>Bazar</span>
-                <span>Ver ▸</span>
-              </div>
-            </div>
-            <div class="hero-mini-card" data-quick-rubro="Indumentaria">
-              <img src="https://img.magnific.com/foto-gratis/tienda-ropa-tienda-ropa-perchas-tienda-boutique-moderna_1150-8886.jpg?semt=ais_hybrid&w=740&q=80" alt="Indumentaria" />
-              <div class="hero-mini-caption">
-                <span>Indumentaria</span>
-                <span>Ver ▸</span>
-              </div>
-            </div>
-            <div class="hero-mini-card" data-quick-rubro="Comidas">
-              <img src="https://delocosrestaurant.com/wp-content/uploads/2025/09/evolucion-de-las-hamburguesas.jpg" alt="Comidas y gastronomía" />
-              <div class="hero-mini-caption">
-                <span>Comidas</span>
-                <span>Ver ▸</span>
-              </div>
-            </div>
-            <div class="hero-mini-card" data-quick-rubro="Tecnología">
-              <img src="https://noticias.bidcom.com.ar/wp-content/uploads/2023/09/smartphone-tablets-portatil-mesa-madera-1-1.jpg" alt="Tecnología" />
-              <div class="hero-mini-caption">
-                <span>Tecnología</span>
-                <span>Ver ▸</span>
-              </div>
-            </div>
-          </div>
+        <div class="hero-rubros-grid">
+          <button type="button" class="hero-mini-card" data-quick-rubro="Bazar">
+            <span class="hero-mini-label">Bazar y Hogar</span>
+            <span class="hero-mini-sub">Económico y Full / Pro</span>
+          </button>
+          <button type="button" class="hero-mini-card" data-quick-rubro="Indumentaria">
+            <span class="hero-mini-label">Indumentaria</span>
+            <span class="hero-mini-sub">Talles y carrito rápido</span>
+          </button>
+          <button type="button" class="hero-mini-card" data-quick-rubro="Comidas">
+            <span class="hero-mini-label">Comidas y Carta</span>
+            <span class="hero-mini-sub">Pedidos por WhatsApp</span>
+          </button>
+          <button type="button" class="hero-mini-card" data-quick-rubro="Tecnología">
+            <span class="hero-mini-label">Tecnología y Más</span>
+            <span class="hero-mini-sub">Estética, ferretería y gestión</span>
+          </button>
         </div>
       </div>
     </section>
 
-    <section class="section-block" id="comparativa">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <h2 class="section-title">Económico vs. Full / Pro</h2>
-            <p class="section-sub">HTML descargable + localStorage · Sin cuotas mensuales.</p>
-          </div>
-        </div>
-
-        <div class="compare-grid">
-          <article class="compare-card">
-            <div>
-              <div class="compare-top">
-                <span class="tag-tier tag-eco">Económico</span>
-                <strong id="ecoBadgeLimit">Hasta 20 productos</strong>
-              </div>
-              <h3>Salida rápida</h3>
-              <ul class="compare-list">
-                <li><strong>Hasta 20 productos</strong> (más de 20: salto a Full / Pro o abono).</li>
-                <li><strong>HTML descargable + localStorage</strong> sin base de datos.</li>
-                <li><strong>Pedido directo</strong> por WhatsApp.</li>
-              </ul>
-            </div>
-            <div class="compare-note">
-              Ideal para arrancar con catálogo chico.
-            </div>
-          </article>
-
-          <article class="compare-card featured">
-            <div>
-              <div class="compare-top">
-                <span class="tag-tier tag-pro">Full / Pro</span>
-                <strong id="proBadgeLimit">Más capacidad + Buscador</strong>
-              </div>
-              <h3>Más ítems, filtros y carrito</h3>
-              <ul class="compare-list">
-                <li><strong>Amplia carga</strong> sin tope de 20 ítems.</li>
-                <li><strong>Buscador y filtros</strong> por categoría.</li>
-                <li><strong>Carrito completo</strong> + HTML descargable con localStorage.</li>
-              </ul>
-            </div>
-            <div class="compare-note">
-              Para tiendas con más variedad y opciones.
-            </div>
-          </article>
-        </div>
+    <div class="filters-bar">
+      <div class="filter-tabs" id="mainFilterTabs">
+        <button type="button" class="filter-btn active" data-filter="todos">Todos</button>
+        <button type="button" class="filter-btn" data-filter="economico">Económico (hasta 20)</button>
+        <button type="button" class="filter-btn" data-filter="full">Full / Pro</button>
+        <button type="button" class="filter-btn" data-filter="herramientas">Herramientas</button>
       </div>
-    </section>
-    <section class="section-block" id="muestrario">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <h2 class="section-title">Catálogos por Rubro</h2>
-            <p class="section-sub">Elegí tu rubro o versión · HTML descargable + localStorage.</p>
-          </div>
-        </div>
 
-        <div class="filter-bar" role="region" aria-label="Filtros de catálogo">
-          <div class="filter-tabs" id="mainFilterTabs">
-            <button type="button" class="filter-btn active" data-filter="todos">Todos</button>
-            <button type="button" class="filter-btn" data-filter="economico">Económicos</button>
-            <button type="button" class="filter-btn" data-filter="full">Full / Pro</button>
-            <button type="button" class="filter-btn" data-filter="herramientas">Herramientas</button>
-          </div>
-
-          <div class="rubro-select-wrap">
-            <label for="rubroFilterSelect">Rubro:</label>
-            <select id="rubroFilterSelect" class="rubro-select">
-              <option value="todos">Todos</option>
-              <option value="Bazar">Bazar</option>
-              <option value="Indumentaria">Indumentaria</option>
-              <option value="Comidas">Comidas</option>
-              <option value="Tecnología">Tecnología</option>
-              <option value="Estética">Estética y Turnos</option>
-              <option value="Ferretería">Ferretería / Hogar</option>
-              <option value="Eventos">Eventos y Sorteos</option>
-              <option value="Gestión">Gestión</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="catalog-grid" id="catalogsGrid"></div>
+      <div class="rubro-select-wrap">
+        <label for="rubroFilterSelect" class="rubro-select-label">Rubro:</label>
+        <select id="rubroFilterSelect" class="rubro-select">
+          <option value="todos">Todos los rubros</option>
+          <option value="Bazar">Bazar</option>
+          <option value="Indumentaria">Indumentaria</option>
+          <option value="Comidas">Comidas</option>
+          <option value="Tecnología">Tecnología</option>
+          <option value="Estética">Estética</option>
+          <option value="Ferretería">Ferretería</option>
+          <option value="Eventos">Eventos</option>
+          <option value="Gestión">Gestión</option>
+        </select>
       </div>
+    </div>
+
+    <section class="catalog-section" id="muestrario">
+      <div class="section-header-row">
+        <h2 class="section-title">Catálogos por Rubro</h2>
+        <span class="section-subtitle">Económico hasta 20 productos · Full / Pro con mayor capacidad</span>
+      </div>
+      <div class="catalog-grid" id="catalogsGrid"></div>
     </section>
 
-    <section class="section-block" id="herramientas">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <h2 class="section-title">Herramientas de Gestión</h2>
-            <p class="section-sub">HTML, CSS, JS y localStorage · Ordenadas de mayor a menor nivel.</p>
+    <section class="catalog-section" id="herramientas">
+      <div class="section-header-row">
+        <h2 class="section-title">Herramientas de Gestión</h2>
+        <span class="section-subtitle">HTML + CSS + JS con localStorage · Sin base de datos para el cliente</span>
+      </div>
+      <div id="toolsContainer"></div>
+    </section>
+
+    <section class="catalog-section" id="comparativa">
+      <div class="section-header-row">
+        <h2 class="section-title">Económico vs Full / Pro</h2>
+        <span class="section-subtitle">Elegí según tamaño de catálogo y funciones</span>
+      </div>
+      <div class="compare-grid">
+        <div class="compare-card">
+          <div class="compare-head">
+            <h3 class="compare-title">Línea Económico</h3>
+            <span class="chip-badge chip-eco" id="ecoBadgeLimit">Hasta 20 productos</span>
           </div>
+          <ul class="compare-list">
+            <li>Archivo HTML descargable con localStorage</li>
+            <li>Carga rápida de productos, precios y fotos</li>
+            <li>Carrito y envío directo por WhatsApp</li>
+            <li>Sin cuotas mensuales ni base de datos</li>
+          </ul>
+          <div class="compare-note">Ideal para arrancar con catálogo chico.</div>
         </div>
 
-        <div id="toolsContainer"></div>
+        <div class="compare-card featured">
+          <div class="compare-head">
+            <h3 class="compare-title">Línea Full / Pro</h3>
+            <span class="chip-badge chip-pro" id="proBadgeLimit">Más capacidad + Buscador</span>
+          </div>
+          <ul class="compare-list">
+            <li>Mayor capacidad de ítems + buscador y filtros</li>
+            <li>Carrito más completo con cantidades y notas</li>
+            <li>Archivo HTML descargable con localStorage</li>
+            <li>Sin cuotas mensuales ni mantenimiento obligatorio</li>
+          </ul>
+          <div class="compare-note">Para tiendas con más variedad y opciones.</div>
+        </div>
       </div>
     </section>
   </main>
 
-  <div class="toast-banner" id="toastBanner" role="status" aria-live="polite"></div>
-
-  <div class="floating-cart-bar" id="floatingCartBar">
-    <div class="floating-cart-summary">
-      <span class="badge-count" id="cartCountFloating">0</span>
-      <span id="cartTotalFloating">Total: $0</span>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Ágora Programación Web · Catálogos y herramientas HTML + localStorage</span>
+      <button type="button" class="btn-owner-trigger" id="btnOpenOwnerModal">Acceso Dueño</button>
     </div>
-    <button type="button" class="btn-wa" id="btnOpenCartFloating">
-      Carrito y Pedido
-    </button>
-  </div>
+  </footer>
 
-  <!-- Modal Carrito -->
-  <div class="modal-backdrop" id="cartModal" role="dialog" aria-modal="true" aria-labelledby="cartModalTitle">
-    <div class="modal-dialog">
-      <div class="modal-header">
-        <h3 class="modal-title" id="cartModalTitle">Pedido — Ágora Programación Web</h3>
-        <button type="button" class="btn-close-modal" id="btnCloseCartModal" aria-label="Cerrar carrito">✕</button>
+  <div class="floating-cart-bar">
+    <div class="floating-cart-inner">
+      <div class="floating-cart-summary">
+        <span class="floating-cart-badge"><span id="cartCountFloating">0</span> ítems</span>
+        <span id="cartTotalFloating">Total: $0</span>
       </div>
-
+      <button type="button" class="btn-open-cart-bar" id="btnOpenCartFloating">Ver Pedido</button>
+    </div>
+  </div>
+  <!-- MODAL CARRITO / PEDIDO WHATSAPP -->
+  <div class="modal-backdrop" id="cartModal" role="dialog" aria-modal="true" aria-labelledby="cartModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 class="modal-title" id="cartModalTitle">Tu Pedido</h2>
+        <button type="button" class="btn-close-modal" id="btnCloseCartModal" aria-label="Cerrar">✕</button>
+      </div>
       <div class="modal-body">
         <div id="cartItemsContainer"></div>
 
-        <div class="cart-total-box">
-          <span>Total estimado</span>
-          <span id="cartModalTotal">$0</span>
-        </div>
-
-        <div class="form-group">
-          <label for="buyerNameInput" class="form-label">Nombre o negocio</label>
-          <input type="text" id="buyerNameInput" class="form-input" placeholder="Ej.: Tienda Norte" />
-        </div>
-
-        <div class="form-group">
-          <label for="buyerNoteInput" class="form-label">Notas del pedido</label>
-          <textarea id="buyerNoteInput" class="form-textarea" placeholder="Ej.: Rubro, colores o consulta..."></textarea>
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="buyerNameInput" class="form-label">Tu nombre o negocio</label>
+            <input type="text" id="buyerNameInput" class="form-input" placeholder="Ej: Bazar Central" />
+          </div>
+          <div class="form-group">
+            <label for="buyerNoteInput" class="form-label">Nota opcional</label>
+            <input type="text" id="buyerNoteInput" class="form-input" placeholder="Ej: Consulto por entrega" />
+          </div>
         </div>
       </div>
-
       <div class="modal-footer">
-        <button type="button" class="btn-demo" id="btnClearCart">Vaciar</button>
-        <a href="#" class="btn-wa" id="btnSendCartWhatsapp" target="_blank" rel="noopener noreferrer">
-          Enviar por WhatsApp
-        </a>
+        <div>
+          <span style="font-size: 0.82rem; color: var(--text-muted);">Total estimado:</span>
+          <strong id="cartModalTotal" style="font-size: 1.08rem; margin-left: 4px;">$0</strong>
+        </div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button type="button" class="btn-secondary-action" id="btnClearCart">Vaciar</button>
+          <a
+            id="btnSendCartWhatsapp"
+            href="https://wa.me/5492241000000"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-wa-send"
+          >
+            Enviar por WhatsApp
+          </a>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- Modal Demo -->
+  <!-- MODAL DEMO TEMPORAL (SOLO VISTA Y PRUEBA EN VIVO; NO DESCARGA NI GUARDA) -->
   <div class="modal-backdrop" id="demoModal" role="dialog" aria-modal="true" aria-labelledby="demoModalTitle">
-    <div class="modal-dialog">
+    <div class="modal-card wide">
       <div class="modal-header">
-        <h3 class="modal-title" id="demoModalTitle">Vista Previa</h3>
-        <button type="button" class="btn-close-modal" id="btnCloseDemoModal" aria-label="Cerrar vista previa">✕</button>
+        <h2 class="modal-title" id="demoModalTitle">Vista previa interactiva</h2>
+        <button type="button" class="btn-close-modal" id="btnCloseDemoModal" aria-label="Cerrar">✕</button>
       </div>
       <div class="modal-body" id="demoModalBody"></div>
       <div class="modal-footer">
-        <button type="button" class="btn-demo" id="btnCloseDemoModalFooter">Cerrar</button>
-        <button type="button" class="btn-wa" id="btnDemoAddCart">Agregar al carrito</button>
-        <a href="#" class="btn-primary" id="btnExternalDemoLink" target="_blank" rel="noopener noreferrer">
-          Abrir demo
-        </a>
+        <span style="font-size: 0.78rem; color: var(--text-muted);">Demo temporal: solo prueba visual sin descargar ni guardar.</span>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <a
+            id="btnExternalDemoLink"
+            href="#demoScrollStage"
+            class="btn-secondary-action"
+            style="text-decoration: none;"
+          >
+            Ir arriba en demo
+          </a>
+          <button type="button" class="btn-primary-action" id="btnDemoAddCart">Agregar al pedido</button>
+          <button type="button" class="btn-secondary-action" id="btnCloseDemoModalFooter">Cerrar</button>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- Modal Modo Dueño -->
+  <!-- MODAL ACCESO DUEÑO + PANEL DE EDICIÓN EN TIEMPO REAL -->
   <div class="modal-backdrop" id="ownerModal" role="dialog" aria-modal="true" aria-labelledby="ownerModalTitle">
-    <div class="modal-dialog wide">
+    <div class="modal-card wide">
       <div class="modal-header">
-        <h3 class="modal-title" id="ownerModalTitle">Modo Dueño</h3>
-        <button type="button" class="btn-close-modal" id="btnCloseOwnerModal" aria-label="Cerrar Modo Dueño">✕</button>
+        <h2 class="modal-title" id="ownerModalTitle">Panel del Dueño</h2>
+        <button type="button" class="btn-close-modal" id="btnCloseOwnerModal" aria-label="Cerrar">✕</button>
       </div>
 
       <div class="modal-body">
         <div id="ownerLoginBox">
-          <p style="font-size: 0.86rem; color: var(--text-muted); margin-bottom: 10px;">
-            Clave de acceso para editar precios, fotos y textos en vivo.
-          </p>
-          <div class="form-group">
-            <label for="ownerPasswordInput" class="form-label">Contraseña</label>
-            <input type="password" id="ownerPasswordInput" class="form-input" placeholder="Ingresá la clave" autocomplete="off" />
+          <div class="form-group" style="margin-bottom: 10px;">
+            <label for="ownerPasswordInput" class="form-label">Clave de acceso</label>
+            <input type="password" id="ownerPasswordInput" class="form-input" placeholder="Ingresá la clave" />
           </div>
-          <div style="margin-top: 12px; display: flex; gap: 10px; flex-wrap: wrap;">
-            <button type="button" class="btn-primary" id="btnUnlockOwner">Entrar</button>
-          </div>
+          <button type="button" class="btn-primary-action" id="btnUnlockOwner">Ingresar</button>
         </div>
 
         <div id="ownerEditorWorkspace" style="display: none;">
           <div class="owner-tabs" id="ownerTabs">
-            <button type="button" class="owner-tab-btn active" data-owner-tab="tab-item">Ítems</button>
-            <button type="button" class="owner-tab-btn" data-owner-tab="tab-list">Lista y Estado</button>
-            <button type="button" class="owner-tab-btn" data-owner-tab="tab-brand">Textos y WhatsApp</button>
-            <button type="button" class="owner-tab-btn" data-owner-tab="tab-style">Colores y Comparativa</button>
+            <button type="button" class="owner-tab-btn active" data-owner-tab="tab-item">Ítem (Crear / Editar)</button>
+            <button type="button" class="owner-tab-btn" data-owner-tab="tab-list">Listado y Orden</button>
+            <button type="button" class="owner-tab-btn" data-owner-tab="tab-brand">Marca, Textos y Colores</button>
           </div>
 
-          <div class="owner-panel-section active" id="tab-item">
-            <input type="hidden" id="editItemId" value="" />
+          <!-- TAB 1: CREAR / EDITAR ÍTEM -->
+          <div class="owner-panel-section active" id="tab-item" style="margin-top: 12px;">
+            <input type="hidden" id="editItemId" />
             <div class="form-grid-2">
               <div class="form-group">
                 <label for="itemTitleInput" class="form-label">Título</label>
-                <input type="text" id="itemTitleInput" class="form-input" placeholder="Ej.: Full Bazar" />
+                <input type="text" id="itemTitleInput" class="form-input" placeholder="Ej: Económico Librería" />
               </div>
               <div class="form-group">
                 <label for="itemTypeSelect" class="form-label">Tipo</label>
                 <select id="itemTypeSelect" class="form-select">
-                  <option value="economico">Económico (hasta 20 prod.)</option>
+                  <option value="economico">Económico (hasta 20)</option>
                   <option value="full">Full / Pro</option>
                   <option value="herramienta">Herramienta</option>
                 </select>
@@ -1524,9 +1387,9 @@
                 </select>
               </div>
               <div class="form-group">
-                <label for="itemLevelSelect" class="form-label">Nivel (herramientas)</label>
+                <label for="itemLevelSelect" class="form-label">Nivel (si es herramienta)</label>
                 <select id="itemLevelSelect" class="form-select">
-                  <option value="none">No aplica</option>
+                  <option value="none">No aplica (catálogo)</option>
                   <option value="mayor">Nivel mayor</option>
                   <option value="intermedio">Nivel intermedio</option>
                   <option value="agil">Nivel ágil</option>
@@ -1536,139 +1399,142 @@
 
             <div class="form-grid-2">
               <div class="form-group">
-                <label for="itemPriceInput" class="form-label">Precio</label>
-                <input type="number" id="itemPriceInput" class="form-input" min="0" step="100" placeholder="25000" />
+                <label for="itemPriceInput" class="form-label">Precio (ARS)</label>
+                <input type="number" id="itemPriceInput" class="form-input" min="0" step="500" placeholder="18000" />
               </div>
               <div class="form-group">
-                <label for="itemDemoUrlInput" class="form-label">Link de demo</label>
-                <input type="text" id="itemDemoUrlInput" class="form-input" placeholder="https://..." />
+                <label for="itemDemoUrlInput" class="form-label">Enlace o etiqueta de demo</label>
+                <input type="text" id="itemDemoUrlInput" class="form-input" placeholder="#muestrario" />
               </div>
             </div>
 
             <div class="form-group">
               <label for="itemImageInput" class="form-label">URL de imagen</label>
-              <input type="text" id="itemImageInput" class="form-input" placeholder="https://..." />
+              <input type="url" id="itemImageInput" class="form-input" placeholder="https://..." />
             </div>
 
             <div class="form-group">
-              <label for="itemBulletsInput" class="form-label">Puntos clave (1 por línea, máx. 3)</label>
-              <textarea id="itemBulletsInput" class="form-textarea" placeholder="HTML descargable + localStorage&#10;Hasta 20 productos&#10;Pedido por WhatsApp"></textarea>
+              <label for="itemBulletsInput" class="form-label">Puntos clave (1 por línea, máx 3)</label>
+              <textarea id="itemBulletsInput" class="form-textarea" placeholder="Hasta 20 productos&#10;HTML descargable + localStorage&#10;Pedido directo por WhatsApp"></textarea>
             </div>
 
-            <div style="display: flex; flex-wrap: wrap; gap: 10px;">
-              <button type="button" class="btn-primary" id="btnSaveSingleItem">Guardar Ítem</button>
-              <button type="button" class="btn-demo" id="btnResetItemForm">Limpiar</button>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <button type="button" class="btn-primary-action" id="btnSaveSingleItem">Guardar Ítem</button>
+              <button type="button" class="btn-secondary-action" id="btnResetItemForm">Limpiar</button>
             </div>
           </div>
 
-          <div class="owner-panel-section" id="tab-list">
-            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
-              <span style="font-size: 0.8rem; color: var(--text-muted);">Administrá visibilidad o restaurá la vitrina base:</span>
-              <button type="button" class="btn-owner-sm danger" id="btnRestoreDefaultCatalog">Restaurar vitrina original</button>
+          <!-- TAB 2: LISTADO Y ORDEN -->
+          <div class="owner-panel-section" id="tab-list" style="margin-top: 12px;">
+            <div id="ownerItemsList"></div>
+            <div style="padding-top: 6px;">
+              <button type="button" class="btn-secondary-action" id="btnRestoreDefaultCatalog">
+                Restaurar vitrina original
+              </button>
             </div>
-            <div class="owner-items-list" id="ownerItemsList"></div>
           </div>
 
-          <div class="owner-panel-section" id="tab-brand">
+          <!-- TAB 3: MARCA, TEXTOS Y COLORES -->
+          <div class="owner-panel-section" id="tab-brand" style="margin-top: 12px;">
             <div class="form-grid-2">
               <div class="form-group">
-                <label for="cfgBrandNameInput" class="form-label">Marca</label>
+                <label for="cfgBrandNameInput" class="form-label">Nombre de marca</label>
                 <input type="text" id="cfgBrandNameInput" class="form-input" />
               </div>
               <div class="form-group">
-                <label for="cfgWhatsappInput" class="form-label">WhatsApp (código país + número)</label>
-                <input type="text" id="cfgWhatsappInput" class="form-input" placeholder="5492241000000" />
+                <label for="cfgWhatsappInput" class="form-label">WhatsApp (código país + área + número)</label>
+                <input type="text" id="cfgWhatsappInput" class="form-input" />
               </div>
             </div>
 
             <div class="form-group">
-              <label for="cfgTaglineInput" class="form-label">Subtítulo cabecera</label>
+              <label for="cfgTaglineInput" class="form-label">Subtítulo superior</label>
               <input type="text" id="cfgTaglineInput" class="form-input" />
             </div>
 
             <div class="form-group">
-              <label for="cfgHeroTitleInput" class="form-label">Título principal</label>
+              <label for="cfgHeroTitleInput" class="form-label">Título principal (Hero)</label>
               <input type="text" id="cfgHeroTitleInput" class="form-input" />
             </div>
 
             <div class="form-group">
-              <label for="cfgHeroSubtitleInput" class="form-label">Bajada principal</label>
-              <textarea id="cfgHeroSubtitleInput" class="form-textarea"></textarea>
+              <label for="cfgHeroSubtitleInput" class="form-label">Bajada principal (Hero)</label>
+              <input type="text" id="cfgHeroSubtitleInput" class="form-input" />
             </div>
 
             <div class="form-grid-2">
               <div class="form-group">
-                <label for="cfgCatalogSectionTitleInput" class="form-label">Título Catálogos</label>
+                <label for="cfgCatalogSectionTitleInput" class="form-label">Título sección catálogos</label>
                 <input type="text" id="cfgCatalogSectionTitleInput" class="form-input" />
               </div>
               <div class="form-group">
-                <label for="cfgToolsSectionTitleInput" class="form-label">Título Herramientas</label>
+                <label for="cfgToolsSectionTitleInput" class="form-label">Título sección herramientas</label>
                 <input type="text" id="cfgToolsSectionTitleInput" class="form-input" />
               </div>
             </div>
-          </div>
-
-          <div class="owner-panel-section" id="tab-style">
-            <div class="form-grid-2">
-              <div class="form-group">
-                <label for="cfgBgPageInput" class="form-label">Fondo general</label>
-                <input type="color" id="cfgBgPageInput" class="form-input" style="height: 40px; padding: 4px;" />
-              </div>
-              <div class="form-group">
-                <label for="cfgBgSurfaceInput" class="form-label">Fondo tarjetas</label>
-                <input type="color" id="cfgBgSurfaceInput" class="form-input" style="height: 40px; padding: 4px;" />
-              </div>
-            </div>
 
             <div class="form-grid-2">
               <div class="form-group">
-                <label for="cfgAccentColorInput" class="form-label">Color principal</label>
-                <input type="color" id="cfgAccentColorInput" class="form-input" style="height: 40px; padding: 4px;" />
-              </div>
-              <div class="form-group">
-                <label for="cfgTextMainInput" class="form-label">Color texto</label>
-                <input type="color" id="cfgTextMainInput" class="form-input" style="height: 40px; padding: 4px;" />
-              </div>
-            </div>
-
-            <div class="form-grid-2">
-              <div class="form-group">
-                <label for="cfgEcoLimitTextInput" class="form-label">Etiqueta Económico</label>
+                <label for="cfgEcoLimitTextInput" class="form-label">Etiqueta límite Económico</label>
                 <input type="text" id="cfgEcoLimitTextInput" class="form-input" />
               </div>
               <div class="form-group">
-                <label for="cfgProLimitTextInput" class="form-label">Etiqueta Full / Pro</label>
+                <label for="cfgProLimitTextInput" class="form-label">Etiqueta límite Full / Pro</label>
                 <input type="text" id="cfgProLimitTextInput" class="form-input" />
               </div>
             </div>
 
             <div class="form-grid-2">
               <div class="form-group">
-                <label for="cfgEcoNoteInput" class="form-label">Nota Económico</label>
+                <label for="cfgEcoNoteInput" class="form-label">Nota comparativa Económico</label>
                 <input type="text" id="cfgEcoNoteInput" class="form-input" />
               </div>
               <div class="form-group">
-                <label for="cfgProNoteInput" class="form-label">Nota Full / Pro</label>
+                <label for="cfgProNoteInput" class="form-label">Nota comparativa Full / Pro</label>
                 <input type="text" id="cfgProNoteInput" class="form-input" />
               </div>
             </div>
 
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="cfgBgPageInput" class="form-label">Color fondo página</label>
+                <input type="color" id="cfgBgPageInput" class="form-input" style="height: 38px; padding: 2px;" />
+              </div>
+              <div class="form-group">
+                <label for="cfgBgSurfaceInput" class="form-label">Color tarjetas</label>
+                <input type="color" id="cfgBgSurfaceInput" class="form-input" style="height: 38px; padding: 2px;" />
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="cfgAccentColorInput" class="form-label">Color acento / botones</label>
+                <input type="color" id="cfgAccentColorInput" class="form-input" style="height: 38px; padding: 2px;" />
+              </div>
+              <div class="form-group">
+                <label for="cfgTextMainInput" class="form-label">Color texto principal</label>
+                <input type="color" id="cfgTextMainInput" class="form-input" style="height: 38px; padding: 2px;" />
+              </div>
+            </div>
+
             <div>
-              <button type="button" class="btn-demo" id="btnResetThemeColors">Restaurar colores</button>
+              <button type="button" class="btn-secondary-action" id="btnResetThemeColors">
+                Restaurar colores base
+              </button>
             </div>
           </div>
         </div>
       </div>
 
       <div class="modal-footer">
-        <button type="button" class="btn-demo" id="btnCancelOwnerModal">Cancelar</button>
-        <button type="button" class="btn-primary" id="btnSaveAndCloseOwner">
-          Guardar y Cerrar
-        </button>
+        <button type="button" class="btn-secondary-action" id="btnCancelOwnerModal">Cerrar</button>
+        <button type="button" class="btn-primary-action" id="btnSaveAndCloseOwner">Guardar y Salir</button>
       </div>
     </div>
   </div>
-  <script type="module">
+
+  <div class="toast-banner" id="toastBanner" role="status" aria-live="polite"></div>
+<script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
     import {
       getFirestore,
@@ -1677,9 +1543,6 @@
       setDoc
     } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-    // ---------------------------------------------------------------------
-    // 1. CONFIGURACIÓN REAL DE FIREBASE Y CLAVE DE DUEÑO
-    // ---------------------------------------------------------------------
     const FIREBASE_CONFIG = {
       apiKey: "AIzaSyAMm8773jmHLE64bbrWgAi_MU-JP5p1EJ0",
       authDomain: "esteticaapp-20c2a.firebaseapp.com",
@@ -1718,7 +1581,6 @@
         theme: { ...DEFAULT_THEME }
       },
       items: [
-        // --- CATÁLOGOS ECONÓMICOS (HASTA 20 PRODUCTOS) ---
         {
           id: "eco-bazar",
           title: "Económico Bazar",
@@ -1815,8 +1677,6 @@
             "Pedido directo por WhatsApp"
           ]
         },
-
-        // --- CATÁLOGOS FULL / PRO (MAYOR CAPACIDAD + BUSCADOR / FILTROS / CARRITO COMPLETO) ---
         {
           id: "full-bazar",
           title: "Full / Pro Bazar",
@@ -1913,8 +1773,6 @@
             "HTML descargable sin cuotas"
           ]
         },
-
-        // --- HERRAMIENTAS (HTML, CSS, JS + LOCALSTORAGE) — DE MAYOR A MENOR NIVEL ---
         {
           id: "tool-margenes",
           title: "Calculadora de Márgenes y Ganancias",
@@ -2182,7 +2040,6 @@
       return Boolean(
         cfg &&
         cfg.apiKey &&
-        !cfg.apiKey.startsWith("AIzaSyAMm8773jmHLE64bbrWgAi_MU-JP5p1EJ0_PLACEHOLDER") &&
         cfg.projectId &&
         cfg.projectId.length > 2
       );
@@ -2565,28 +2422,86 @@
       );
     }
 
+    // Demo temporal en pestaña emergente: solo visual y editable en memoria (sin guardar ni descargar)
     function openDemoModal(itemId) {
       const item = appState.items.find((i) => i.id === itemId);
       if (!item) return;
 
       activeDemoItemId = item.id;
-      els.demoModalTitle.textContent = item.title;
+      els.demoModalTitle.textContent = `Demo: ${item.title}`;
       const pointsHtml = (item.bullets || [])
         .map((b) => `<li>${escapeHtml(b)}</li>`)
         .join("");
 
+      const defaultClientStore = `Mi Negocio · ${item.rubro}`;
+      const defaultSampleA = item.type === "herramienta" ? "Registro 01 · Ejemplo" : "Producto Muestra 01";
+      const defaultSampleB = item.type === "herramienta" ? "Registro 02 · Ejemplo" : "Producto Muestra 02";
+
       els.demoModalBody.innerHTML = `
-        <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" style="width: 100%; max-height: 220px; object-fit: cover; border-radius: 10px;" />
-        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
-          <span class="chip-badge chip-rubro">${escapeHtml(item.rubro)}</span>
-          <strong style="font-size: 1.08rem; color: var(--accent-hover);">${formatMoney(item.price)}</strong>
+        <div class="demo-scroll-stage" id="demoScrollStage">
+          <div class="demo-site-topbar">
+            <div>
+              <strong id="liveDemoStoreTitle">${escapeHtml(defaultClientStore)}</strong>
+              <div style="font-size: 0.72rem; color: #5eead4;" id="liveDemoSubTag">${escapeHtml(item.title)} · Demo temporal</div>
+            </div>
+            <span class="chip-badge chip-rubro">${formatMoney(item.price)}</span>
+          </div>
+
+          <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" style="width: 100%; height: 150px; object-fit: cover; border-radius: 10px;" />
+
+          <div class="demo-owner-box">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;">
+              <strong style="font-size: 0.8rem; color: #92400e;">Acceso Dueño (prueba visual en vivo)</strong>
+              <span style="font-size: 0.72rem; color: #92400e;">No guarda ni descarga</span>
+            </div>
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="liveDemoStoreInput" class="form-label">Nombre de su web</label>
+                <input type="text" id="liveDemoStoreInput" class="form-input" value="${escapeHtml(defaultClientStore)}" />
+              </div>
+              <div class="form-group">
+                <label for="liveDemoItemInput" class="form-label">Primer ítem o dato</label>
+                <input type="text" id="liveDemoItemInput" class="form-input" value="${escapeHtml(defaultSampleA)}" />
+              </div>
+            </div>
+          </div>
+
+          <div class="demo-sample-grid">
+            <div class="demo-sample-card">
+              <strong id="liveDemoCard1">${escapeHtml(defaultSampleA)}</strong>
+              <span style="color: var(--text-muted);">Vista previa de ejemplo</span>
+            </div>
+            <div class="demo-sample-card">
+              <strong>${escapeHtml(defaultSampleB)}</strong>
+              <span style="color: var(--text-muted);">Vista previa de ejemplo</span>
+            </div>
+          </div>
+
+          <ul class="compare-list">${pointsHtml}</ul>
+          <div class="compare-note">${escapeHtml(getTechLine(item))}</div>
         </div>
-        <ul class="compare-list">${pointsHtml}</ul>
-        <div class="compare-note">${escapeHtml(getTechLine(item))}</div>
       `;
 
-      const rawUrl = (item.demoUrl || "").trim();
-      els.btnExternalDemoLink.href = rawUrl && rawUrl.startsWith("http") ? rawUrl : "#muestrario";
+      const storeInput = document.getElementById("liveDemoStoreInput");
+      const itemInput = document.getElementById("liveDemoItemInput");
+      const storeTitleEl = document.getElementById("liveDemoStoreTitle");
+      const card1El = document.getElementById("liveDemoCard1");
+
+      if (storeInput && storeTitleEl) {
+        storeInput.addEventListener("input", () => {
+          storeTitleEl.textContent = storeInput.value.trim() || defaultClientStore;
+        });
+      }
+      if (itemInput && card1El) {
+        itemInput.addEventListener("input", () => {
+          card1El.textContent = itemInput.value.trim() || defaultSampleA;
+        });
+      }
+
+      els.btnExternalDemoLink.removeAttribute("download");
+      els.btnExternalDemoLink.setAttribute("target", "_blank");
+      els.btnExternalDemoLink.setAttribute("rel", "noopener noreferrer");
+      els.btnExternalDemoLink.href = "#demoScrollStage";
       els.demoModal.classList.add("open");
     }
 
@@ -2973,4 +2888,3 @@
   </script>
 </body>
 </html>
-    
