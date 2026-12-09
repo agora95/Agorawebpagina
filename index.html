@@ -429,11 +429,6 @@
       color: #5b21b6;
     }
 
-    .chip-tool-intermedio {
-      background: #dcfce7;
-      color: #166534;
-    }
-
     .chip-tool-agil {
       background: #e0f2fe;
       color: #075985;
@@ -1133,8 +1128,7 @@
       </div>
     </div>
   </header>
-
-  <main class="container">
+<main class="container">
     <section class="hero-section">
       <div class="hero-card">
         <div>
@@ -1262,7 +1256,7 @@
       <button type="button" class="btn-open-cart-bar" id="btnOpenCartFloating">Ver Pedido</button>
     </div>
   </div>
-  <!-- MODAL CARRITO / PEDIDO WHATSAPP -->
+<!-- MODAL CARRITO / PEDIDO WHATSAPP -->
   <div class="modal-backdrop" id="cartModal" role="dialog" aria-modal="true" aria-labelledby="cartModalTitle">
     <div class="modal-card">
       <div class="modal-header">
@@ -1315,14 +1309,7 @@
       <div class="modal-footer">
         <span style="font-size: 0.78rem; color: var(--text-muted);">Demo temporal: solo prueba visual sin descargar ni guardar.</span>
         <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-          <a
-            id="btnExternalDemoLink"
-            href="#demoScrollStage"
-            class="btn-secondary-action"
-            style="text-decoration: none;"
-          >
-            Ir arriba en demo
-          </a>
+          <button type="button" class="btn-secondary-action" id="btnResetDemoView">Reiniciar prueba</button>
           <button type="button" class="btn-primary-action" id="btnDemoAddCart">Agregar al pedido</button>
           <button type="button" class="btn-secondary-action" id="btnCloseDemoModalFooter">Cerrar</button>
         </div>
@@ -1391,7 +1378,6 @@
                 <select id="itemLevelSelect" class="form-select">
                   <option value="none">No aplica (catálogo)</option>
                   <option value="mayor">Nivel mayor</option>
-                  <option value="intermedio">Nivel intermedio</option>
                   <option value="agil">Nivel ágil</option>
                 </select>
               </div>
@@ -1403,8 +1389,8 @@
                 <input type="number" id="itemPriceInput" class="form-input" min="0" step="500" placeholder="18000" />
               </div>
               <div class="form-group">
-                <label for="itemDemoUrlInput" class="form-label">Enlace o etiqueta de demo</label>
-                <input type="text" id="itemDemoUrlInput" class="form-input" placeholder="#muestrario" />
+                <label for="itemDemoUrlInput" class="form-label">Etiqueta de demo</label>
+                <input type="text" id="itemDemoUrlInput" class="form-input" placeholder="Demo interactiva" />
               </div>
             </div>
 
@@ -1589,7 +1575,7 @@
           level: "none",
           price: 18000,
           image: "https://http2.mlstatic.com/D_NQ_NP_976319-MLA95937241733_102025-O.webp",
-          demoUrl: "#muestrario",
+          demoUrl: "Demo interactiva",
           visible: true,
           bullets: [
             "Hasta 20 productos (salto a Full o abono)",
@@ -1605,7 +1591,7 @@
           level: "none",
           price: 18000,
           image: "https://img.magnific.com/foto-gratis/tienda-ropa-tienda-ropa-perchas-tienda-boutique-moderna_1150-8886.jpg?semt=ais_hybrid&w=740&q=80",
-          demoUrl: "#muestrario",
+          demoUrl: "Demo interactiva",
           visible: true,
           bullets: [
             "Hasta 20 prendas y talles",
@@ -1621,7 +1607,7 @@
           level: "none",
           price: 18000,
           image: "https://delocosrestaurant.com/wp-content/uploads/2025/09/evolucion-de-las-hamburguesas.jpg",
-          demoUrl: "#muestrario",
+          demoUrl: "Demo interactiva",
           visible: true,
           bullets: [
             "Hasta 20 platos o combos",
@@ -1637,7 +1623,7 @@
           level: "none",
           price: 18000,
           image: "https://noticias.bidcom.com.ar/wp-content/uploads/2023/09/smartphone-tablets-portatil-mesa-madera-1-1.jpg",
-          demoUrl: "#muestrario",
+          demoUrl: "Demo interactiva",
           visible: true,
           bullets: [
             "Hasta 20 equipos o accesorios",
@@ -1653,7 +1639,7 @@
           level: "none",
           price: 18000,
           image: "https://encrypted-tbn2.gstatic.com/licensed-image?q=tbn:ANd9GcRHKVOOdQRg1JBb1SdeCBlsIZT_e0q51YO6lP6rqxd9XdOYfr4UyT0AnJr1DQrHaoTaKUGKDymaaFi1d_w",
-          demoUrl: "#muestrario",
+          demoUrl: "Demo interactiva",
           visible: true,
           bullets: [
             "Hasta 20 servicios o tratamientos",
@@ -1669,7 +1655,7 @@
           level: "none",
           price: 18000,
           image: "https://mecaluxar.cdnwm.com/blog/img/control-de-stock-deposito.1.1.jpg",
-          demoUrl: "#muestrario",
+          demoUrl: "Demo interactiva",
           visible: true,
           bullets: [
             "Hasta 20 artículos clave",
@@ -1685,7 +1671,7 @@
           level: "none",
           price: 34000,
           image: "https://mecaluxar.cdnwm.com/blog/img/control-de-stock-deposito.1.1.jpg",
-          demoUrl: "#muestrario",
+          demoUrl: "Demo interactiva",
           visible: true,
           bullets: [
             "Más productos + buscador y filtros",
@@ -1701,7 +1687,7 @@
           level: "none",
           price: 34000,
           image: "https://img.magnific.com/foto-gratis/tienda-ropa-tienda-ropa-perchas-tienda-boutique-moderna_1150-8886.jpg?semt=ais_hybrid&w=740&q=80",
-          demoUrl: "#muestrario",
+          demoUrl: "Demo interactiva",
           visible: true,
           bullets: [
             "Amplia carga + filtros por categoría",
@@ -1717,7 +1703,7 @@
           level: "none",
           price: 34000,
           image: "https://encrypted-tbn3.gstatic.com/licensed-image?q=tbn:ANd9GcROHh9mrtLxzHqr643cdYxJRmuWhwcjcNVjV-wQ4U2ObfmrL9g3k5kScB1N8fX05GvJ2UBNy3KziE5wF84",
-          demoUrl: "#muestrario",
+          demoUrl: "Demo interactiva",
           visible: true,
           bullets: [
             "Carta amplia + buscador y rubros",
@@ -1733,7 +1719,7 @@
           level: "none",
           price: 34000,
           image: "https://encrypted-tbn2.gstatic.com/licensed-image?q=tbn:ANd9GcTUcFi89pnwdlOn5TexSGZ_ndWT8mgOVM1qwwgiDp-NrG7FJbWaSSOaWZV-Wfu4UoTODTHqHqhPPyiGZQ0",
-          demoUrl: "#muestrario",
+          demoUrl: "Demo interactiva",
           visible: true,
           bullets: [
             "Catálogo amplio + buscador y filtros",
@@ -1749,7 +1735,7 @@
           level: "none",
           price: 36000,
           image: "https://template.canva.com/EAHAgXTVmR8/1/0/1131w-XeXbtx-Aok8.jpg",
-          demoUrl: "#muestrario",
+          demoUrl: "Demo interactiva",
           visible: true,
           bullets: [
             "Combos, reservas y selección rápida",
@@ -1765,7 +1751,7 @@
           level: "none",
           price: 34000,
           image: "https://es.smartsheet.com/sites/default/files/IC-Photography-Order-Form-Template-27221_ES.png",
-          demoUrl: "#muestrario",
+          demoUrl: "Demo interactiva",
           visible: true,
           bullets: [
             "Amplio surtido + búsqueda instantánea",
@@ -1781,7 +1767,7 @@
           level: "mayor",
           price: 15000,
           image: "https://static.vecteezy.com/system/resources/previews/086/536/481/non_2x/financial-professional-hands-calculating-numbers-on-a-desktop-calculator-while-writing-on-a-document-form-managing-finances-planning-budget-and-preparing-tax-reports-at-an-office-desk-photo.jpg",
-          demoUrl: "#herramientas",
+          demoUrl: "Demo interactiva",
           visible: true,
           bullets: [
             "Costo, margen y precio final al instante",
@@ -1797,7 +1783,7 @@
           level: "mayor",
           price: 15000,
           image: "https://encrypted-tbn1.gstatic.com/licensed-image?q=tbn:ANd9GcTcOgir0HmaJ7A2-DV81uSlquFkYStXdpKNgXRGn7kAsLKx10BJcxbzadcIpODhW5NcsQluQkc6Mxtc-ZI",
-          demoUrl: "#herramientas",
+          demoUrl: "Demo interactiva",
           visible: true,
           bullets: [
             "Cuotas, recargos y descuentos claros",
@@ -1813,60 +1799,12 @@
           level: "mayor",
           price: 16000,
           image: "https://es.smartsheet.com/sites/default/files/IC-Photography-Order-Form-Template-27221_ES.png",
-          demoUrl: "#herramientas",
+          demoUrl: "Demo interactiva",
           visible: true,
           bullets: [
             "Presupuestos por ítem y cantidad",
             "HTML + CSS + JS con localStorage",
             "Listo para enviar por WhatsApp"
-          ]
-        },
-        {
-          id: "tool-pedidos",
-          title: "Tablero de Pedidos y Tareas",
-          type: "herramienta",
-          rubro: "Gestión",
-          level: "intermedio",
-          price: 12000,
-          image: "https://http2.mlstatic.com/D_NQ_NP_976319-MLA95937241733_102025-O.webp",
-          demoUrl: "#herramientas",
-          visible: true,
-          bullets: [
-            "Pedidos y tareas del día ordenados",
-            "HTML + CSS + JS con localStorage",
-            "Sin base de datos para el cliente"
-          ]
-        },
-        {
-          id: "tool-gastos",
-          title: "Control de Gastos y Caja Chica",
-          type: "herramienta",
-          rubro: "Gestión",
-          level: "intermedio",
-          price: 12000,
-          image: "https://static.vecteezy.com/system/resources/previews/086/536/481/non_2x/financial-professional-hands-calculating-numbers-on-a-desktop-calculator-while-writing-on-a-document-form-managing-finances-planning-budget-and-preparing-tax-reports-at-an-office-desk-photo.jpg",
-          demoUrl: "#herramientas",
-          visible: true,
-          bullets: [
-            "Ingresos, gastos y caja del día",
-            "HTML + CSS + JS con localStorage",
-            "Sin base de datos para el cliente"
-          ]
-        },
-        {
-          id: "tool-stock",
-          title: "Planificador de Stock y Reposición",
-          type: "herramienta",
-          rubro: "Gestión",
-          level: "intermedio",
-          price: 12000,
-          image: "https://mecaluxar.cdnwm.com/blog/img/control-de-stock-deposito.1.1.jpg",
-          demoUrl: "#herramientas",
-          visible: true,
-          bullets: [
-            "Stock actual, mínimo y reposición",
-            "HTML + CSS + JS con localStorage",
-            "Sin base de datos para el cliente"
           ]
         },
         {
@@ -1877,7 +1815,7 @@
           level: "agil",
           price: 9000,
           image: "https://template.canva.com/EAHAgXTVmR8/1/0/1131w-XeXbtx-Aok8.jpg",
-          demoUrl: "#herramientas",
+          demoUrl: "Demo interactiva",
           visible: true,
           bullets: [
             "Turnos y entregas por horario",
@@ -1893,7 +1831,7 @@
           level: "agil",
           price: 9000,
           image: "https://es.smartsheet.com/sites/default/files/IC-Photography-Order-Form-Template-27221_ES.png",
-          demoUrl: "#herramientas",
+          demoUrl: "Demo interactiva",
           visible: true,
           bullets: [
             "Control rápido de apertura y cierre",
@@ -1938,8 +1876,8 @@
       demoModal: document.getElementById("demoModal"),
       demoModalTitle: document.getElementById("demoModalTitle"),
       demoModalBody: document.getElementById("demoModalBody"),
+      btnResetDemoView: document.getElementById("btnResetDemoView"),
       btnDemoAddCart: document.getElementById("btnDemoAddCart"),
-      btnExternalDemoLink: document.getElementById("btnExternalDemoLink"),
       ownerModal: document.getElementById("ownerModal"),
       ownerLoginBox: document.getElementById("ownerLoginBox"),
       ownerPasswordInput: document.getElementById("ownerPasswordInput"),
@@ -2071,7 +2009,7 @@
       if (localSaved) {
         appState = {
           brand: { ...DEFAULT_STATE.brand, ...localSaved.brand },
-          items: localSaved.items
+          items: localSaved.items.filter((it) => it.level !== "intermedio")
         };
       }
       renderAll();
@@ -2099,7 +2037,7 @@
               if (remoteData && Array.isArray(remoteData.items) && remoteData.items.length > 0 && remoteData.brand) {
                 appState = {
                   brand: { ...DEFAULT_STATE.brand, ...remoteData.brand },
-                  items: remoteData.items
+                  items: remoteData.items.filter((it) => it.level !== "intermedio")
                 };
                 writeLocalBackup(appState);
                 renderAll();
@@ -2166,7 +2104,6 @@
       }
       const levelMap = {
         mayor: `<span class="chip-badge chip-tool-mayor">Nivel mayor</span>`,
-        intermedio: `<span class="chip-badge chip-tool-intermedio">Nivel intermedio</span>`,
         agil: `<span class="chip-badge chip-tool-agil">Nivel ágil</span>`
       };
       return levelMap[item.level] || `<span class="chip-badge chip-tool-agil">Herramienta</span>`;
@@ -2257,12 +2194,11 @@
     function renderToolsSection() {
       const levelOrder = [
         { key: "mayor", label: "Nivel mayor", tag: "Márgenes · Cuotas · Presupuestos" },
-        { key: "intermedio", label: "Nivel intermedio", tag: "Pedidos · Caja · Stock" },
         { key: "agil", label: "Nivel ágil", tag: "Agenda · Checklists" }
       ];
 
       const tools = appState.items.filter(
-        (it) => it.type === "herramienta" && (isOwnerAuthenticated || it.visible !== false)
+        (it) => it.type === "herramienta" && it.level !== "intermedio" && (isOwnerAuthenticated || it.visible !== false)
       );
 
       let html = "";
@@ -2422,7 +2358,7 @@
       );
     }
 
-    // Demo temporal en pestaña emergente: solo visual y editable en memoria (sin guardar ni descargar)
+    // Demo temporal en pestaña emergente: disponible para TODOS los ítems (sin descargar ni guardar)
     function openDemoModal(itemId) {
       const item = appState.items.find((i) => i.id === itemId);
       if (!item) return;
@@ -2451,8 +2387,8 @@
 
           <div class="demo-owner-box">
             <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;">
-              <strong style="font-size: 0.8rem; color: #92400e;">Acceso Dueño (prueba visual en vivo)</strong>
-              <span style="font-size: 0.72rem; color: #92400e;">No guarda ni descarga</span>
+              <strong style="font-size: 0.8rem; color: #92400e;">Prueba visual en vivo (solo en esta pestaña)</strong>
+              <span style="font-size: 0.72rem; color: #92400e;">No descarga ni guarda</span>
             </div>
             <div class="form-grid-2">
               <div class="form-group">
@@ -2469,11 +2405,11 @@
           <div class="demo-sample-grid">
             <div class="demo-sample-card">
               <strong id="liveDemoCard1">${escapeHtml(defaultSampleA)}</strong>
-              <span style="color: var(--text-muted);">Vista previa de ejemplo</span>
+              <span style="color: var(--text-muted); display: block; margin-top: 2px;">Vista previa de ejemplo</span>
             </div>
             <div class="demo-sample-card">
               <strong>${escapeHtml(defaultSampleB)}</strong>
-              <span style="color: var(--text-muted);">Vista previa de ejemplo</span>
+              <span style="color: var(--text-muted); display: block; margin-top: 2px;">Vista previa de ejemplo</span>
             </div>
           </div>
 
@@ -2498,10 +2434,6 @@
         });
       }
 
-      els.btnExternalDemoLink.removeAttribute("download");
-      els.btnExternalDemoLink.setAttribute("target", "_blank");
-      els.btnExternalDemoLink.setAttribute("rel", "noopener noreferrer");
-      els.btnExternalDemoLink.href = "#demoScrollStage";
       els.demoModal.classList.add("open");
     }
 
@@ -2593,9 +2525,9 @@
       els.itemTitleInput.value = item.title;
       els.itemTypeSelect.value = item.type;
       els.itemRubroInput.value = item.rubro;
-      els.itemLevelSelect.value = item.level || "none";
+      els.itemLevelSelect.value = item.level === "intermedio" ? "mayor" : (item.level || "none");
       els.itemPriceInput.value = item.price;
-      els.itemDemoUrlInput.value = item.demoUrl || "";
+      els.itemDemoUrlInput.value = item.demoUrl || "Demo interactiva";
       els.itemImageInput.value = item.image || "";
       els.itemBulletsInput.value = (item.bullets || []).join("\n");
 
@@ -2641,7 +2573,7 @@
         rubro: els.itemRubroInput.value,
         level: typeVal === "herramienta" ? els.itemLevelSelect.value : "none",
         price: Math.max(0, Number(els.itemPriceInput.value) || 0),
-        demoUrl: (els.itemDemoUrlInput.value || "#muestrario").trim(),
+        demoUrl: (els.itemDemoUrlInput.value || "Demo interactiva").trim(),
         image: (els.itemImageInput.value || "https://http2.mlstatic.com/D_NQ_NP_976319-MLA95937241733_102025-O.webp").trim(),
         visible: true,
         bullets: bulletsArr.length
@@ -2814,6 +2746,12 @@
       };
       document.getElementById("btnCloseDemoModal").addEventListener("click", closeDemo);
       document.getElementById("btnCloseDemoModalFooter").addEventListener("click", closeDemo);
+      els.btnResetDemoView.addEventListener("click", () => {
+        if (activeDemoItemId) {
+          openDemoModal(activeDemoItemId);
+          showToast("Demo reiniciada.");
+        }
+      });
       els.btnDemoAddCart.addEventListener("click", () => {
         if (activeDemoItemId) {
           addToCart(activeDemoItemId);
