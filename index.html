@@ -8,13 +8,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
-    /* =====================================================================
-       ÁGORA PROGRAMACIÓN WEB — ESTILOS COMPLETOS
-       ===================================================================== */
     :root {
-      --bg-page: #f4f6f9;
+      --bg-page: #f1f5f9;
       --bg-surface: #ffffff;
-      --bg-subtle: #eef2f6;
+      --bg-subtle: #e2e8f0;
       --bg-dark: #0f172a;
       --bg-dark-soft: #1e293b;
       --text-main: #0f172a;
@@ -30,8 +27,8 @@
       --border: #e2e8f0;
       --border-strong: #cbd5e1;
       --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
-      --shadow-md: 0 10px 25px rgba(15, 23, 42, 0.08);
-      --shadow-lg: 0 20px 45px rgba(15, 23, 42, 0.14);
+      --shadow-md: 0 10px 24px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 20px 45px rgba(15, 23, 42, 0.15);
       --radius-sm: 8px;
       --radius-md: 14px;
       --radius-lg: 20px;
@@ -55,7 +52,7 @@
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--bg-page);
       color: var(--text-main);
-      line-height: 1.5;
+      line-height: 1.45;
       overflow-x: hidden;
       padding-bottom: 96px;
     }
@@ -99,7 +96,7 @@
     .sync-status-bar {
       background-color: var(--bg-dark);
       color: var(--text-light);
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
 
@@ -141,7 +138,7 @@
       gap: 6px;
       padding: 5px 11px;
       border-radius: var(--radius-sm);
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 600;
       color: #e2e8f0;
       background-color: rgba(255, 255, 255, 0.08);
@@ -168,8 +165,8 @@
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 14px;
-      padding-top: 13px;
-      padding-bottom: 13px;
+      padding-top: 12px;
+      padding-bottom: 12px;
     }
 
     .brand-block {
@@ -188,18 +185,18 @@
       display: grid;
       place-items: center;
       font-weight: 800;
-      font-size: 1.1rem;
+      font-size: 1.08rem;
       flex-shrink: 0;
     }
 
     .brand-title {
-      font-size: 1.12rem;
+      font-size: 1.1rem;
       font-weight: 800;
       color: var(--text-main);
     }
 
     .brand-tagline {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--text-muted);
       font-weight: 500;
     }
@@ -208,13 +205,13 @@
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 6px;
     }
 
     .nav-link {
       padding: 7px 12px;
       border-radius: var(--radius-sm);
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 600;
       color: var(--text-muted);
       transition: all var(--transition);
@@ -236,11 +233,11 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 10px 16px;
+      padding: 9px 15px;
       border-radius: var(--radius-pill);
       background-color: var(--whatsapp);
       color: #ffffff;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 700;
       box-shadow: 0 4px 12px rgba(22, 163, 74, 0.25);
       transition: background-color var(--transition), transform var(--transition);
@@ -256,11 +253,11 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 10px 16px;
+      padding: 9px 15px;
       border-radius: var(--radius-pill);
       background-color: var(--bg-dark);
       color: #ffffff;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 700;
       transition: background-color var(--transition), transform var(--transition);
       white-space: nowrap;
@@ -286,19 +283,19 @@
     }
 
     .hero-section {
-      padding-top: 28px;
-      padding-bottom: 20px;
+      padding-top: 24px;
+      padding-bottom: 18px;
     }
 
     .hero-card {
       background: linear-gradient(125deg, var(--bg-dark) 0%, #16243b 60%, #0f3d39 100%);
       color: var(--text-light);
       border-radius: var(--radius-lg);
-      padding: 28px 26px;
+      padding: 26px 24px;
       box-shadow: var(--shadow-md);
       display: grid;
-      grid-template-columns: 1.3fr 1fr;
-      gap: 24px;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 22px;
       align-items: center;
     }
 
@@ -310,32 +307,32 @@
       border-radius: var(--radius-pill);
       background-color: rgba(20, 184, 166, 0.18);
       color: #5eead4;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.04em;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .hero-title {
-      font-size: clamp(1.7rem, 3vw, 2.35rem);
+      font-size: clamp(1.65rem, 3vw, 2.25rem);
       font-weight: 800;
       color: #ffffff;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .hero-subtitle {
       color: #cbd5e1;
-      font-size: 0.94rem;
-      max-width: 52ch;
-      margin-bottom: 18px;
+      font-size: 0.92rem;
+      max-width: 48ch;
+      margin-bottom: 16px;
     }
 
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .btn-primary {
@@ -343,11 +340,11 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 10px 17px;
+      padding: 10px 16px;
       border-radius: var(--radius-sm);
       background-color: var(--accent);
       color: #ffffff;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 700;
       transition: background-color var(--transition), transform var(--transition);
     }
@@ -362,11 +359,11 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 10px 17px;
+      padding: 10px 16px;
       border-radius: var(--radius-sm);
       background-color: rgba(255, 255, 255, 0.12);
       color: #ffffff;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 600;
       border: 1px solid rgba(255, 255, 255, 0.18);
       transition: background-color var(--transition);
@@ -379,8 +376,8 @@
     .hero-pillars {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px 16px;
-      font-size: 0.82rem;
+      gap: 6px 14px;
+      font-size: 0.8rem;
       color: #e2e8f0;
     }
 
@@ -393,26 +390,33 @@
     .hero-visual-stack {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 12px;
+      gap: 10px;
     }
 
     .hero-mini-card {
-      background-color: rgba(255, 255, 255, 0.07);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      background-color: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
       border-radius: var(--radius-md);
       overflow: hidden;
+      cursor: pointer;
+      transition: transform var(--transition), border-color var(--transition);
+    }
+
+    .hero-mini-card:hover {
+      transform: translateY(-2px);
+      border-color: #5eead4;
     }
 
     .hero-mini-card img {
       width: 100%;
-      height: 108px;
+      height: 102px;
       object-fit: cover;
     }
 
     .hero-mini-caption {
-      padding: 8px 11px;
-      font-size: 0.78rem;
-      font-weight: 600;
+      padding: 7px 10px;
+      font-size: 0.76rem;
+      font-weight: 700;
       color: #f1f5f9;
       display: flex;
       justify-content: space-between;
@@ -421,8 +425,8 @@
     }
 
     .section-block {
-      padding-top: 24px;
-      padding-bottom: 24px;
+      padding-top: 22px;
+      padding-bottom: 22px;
     }
 
     .section-header {
@@ -431,36 +435,36 @@
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 10px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .section-title {
-      font-size: 1.4rem;
+      font-size: 1.35rem;
       font-weight: 800;
       color: var(--text-main);
     }
 
     .section-sub {
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       color: var(--text-muted);
     }
 
     .compare-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 18px;
+      gap: 16px;
     }
 
     .compare-card {
       background-color: var(--bg-surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 22px;
+      padding: 20px;
       box-shadow: var(--shadow-sm);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 16px;
+      gap: 14px;
     }
 
     .compare-card.featured {
@@ -474,14 +478,14 @@
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
     .tag-tier {
       display: inline-block;
       padding: 4px 10px;
       border-radius: var(--radius-pill);
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.04em;
@@ -500,15 +504,15 @@
     .compare-list {
       list-style: none;
       display: grid;
-      gap: 8px;
-      margin-top: 10px;
+      gap: 6px;
+      margin-top: 8px;
     }
 
     .compare-list li {
       display: flex;
       align-items: flex-start;
       gap: 8px;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       color: var(--text-main);
     }
 
@@ -516,16 +520,17 @@
       content: "•";
       color: var(--accent);
       font-weight: 900;
-      font-size: 1.05rem;
+      font-size: 1rem;
       line-height: 1.2;
       flex-shrink: 0;
     }
 
     .compare-note {
-      background-color: var(--bg-subtle);
+      background-color: #f8fafc;
+      border: 1px solid var(--border);
       border-radius: var(--radius-sm);
-      padding: 10px 12px;
-      font-size: 0.82rem;
+      padding: 8px 12px;
+      font-size: 0.8rem;
       color: var(--text-muted);
       font-weight: 600;
     }
@@ -539,8 +544,8 @@
       background-color: var(--bg-surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 11px 14px;
-      margin-bottom: 18px;
+      padding: 10px 14px;
+      margin-bottom: 16px;
       box-shadow: var(--shadow-sm);
     }
 
@@ -552,12 +557,12 @@
     }
 
     .filter-btn {
-      padding: 7px 14px;
+      padding: 7px 13px;
       border-radius: var(--radius-pill);
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 700;
       color: var(--text-muted);
-      background-color: var(--bg-subtle);
+      background-color: #f1f5f9;
       transition: all var(--transition);
       white-space: nowrap;
     }
@@ -576,8 +581,8 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      font-size: 0.84rem;
-      font-weight: 600;
+      font-size: 0.82rem;
+      font-weight: 700;
       color: var(--text-muted);
     }
 
@@ -586,15 +591,15 @@
       border-radius: var(--radius-sm);
       border: 1px solid var(--border-strong);
       background-color: var(--bg-surface);
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 600;
       color: var(--text-main);
     }
 
     .catalog-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
-      gap: 18px;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 16px;
     }
 
     .item-card {
@@ -616,8 +621,8 @@
 
     .item-media {
       position: relative;
-      height: 170px;
-      background-color: var(--bg-subtle);
+      height: 162px;
+      background-color: #e2e8f0;
       overflow: hidden;
     }
 
@@ -642,9 +647,9 @@
 
     .chip-badge {
       display: inline-block;
-      padding: 4px 10px;
+      padding: 4px 9px;
       border-radius: var(--radius-pill);
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.03em;
@@ -652,40 +657,40 @@
     }
 
     .chip-eco {
-      background-color: rgba(15, 23, 42, 0.86);
+      background-color: rgba(15, 23, 42, 0.88);
       color: #f8fafc;
     }
 
     .chip-pro {
-      background-color: rgba(13, 148, 136, 0.92);
+      background-color: rgba(13, 148, 136, 0.94);
       color: #ffffff;
     }
 
     .chip-tool-mayor {
-      background-color: rgba(15, 23, 42, 0.9);
+      background-color: rgba(15, 23, 42, 0.92);
       color: #5eead4;
     }
 
     .chip-tool-intermedio {
-      background-color: rgba(217, 119, 6, 0.92);
+      background-color: rgba(217, 119, 6, 0.94);
       color: #ffffff;
     }
 
     .chip-tool-agil {
-      background-color: rgba(30, 41, 59, 0.88);
+      background-color: rgba(30, 41, 59, 0.9);
       color: #e2e8f0;
     }
 
     .chip-rubro {
-      background-color: rgba(255, 255, 255, 0.92);
+      background-color: rgba(255, 255, 255, 0.94);
       color: #0f172a;
     }
 
     .item-body {
-      padding: 16px;
+      padding: 15px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
       flex: 1;
     }
 
@@ -693,17 +698,17 @@
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
     }
 
     .item-title {
-      font-size: 1.02rem;
+      font-size: 0.98rem;
       font-weight: 800;
       color: var(--text-main);
     }
 
     .item-price {
-      font-size: 1.05rem;
+      font-size: 1rem;
       font-weight: 800;
       color: var(--accent-hover);
       white-space: nowrap;
@@ -712,8 +717,8 @@
     .item-points {
       list-style: none;
       display: grid;
-      gap: 5px;
-      font-size: 0.84rem;
+      gap: 4px;
+      font-size: 0.82rem;
       color: var(--text-muted);
     }
 
@@ -724,17 +729,18 @@
     }
 
     .item-tech-line {
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 700;
       color: var(--text-muted);
-      background-color: var(--bg-subtle);
-      padding: 6px 10px;
+      background-color: #f8fafc;
+      border: 1px solid var(--border);
+      padding: 5px 9px;
       border-radius: var(--radius-sm);
     }
 
     .item-actions {
       display: grid;
-      grid-template-columns: 1fr 1.25fr;
+      grid-template-columns: 1fr 1.2fr;
       gap: 8px;
       margin-top: auto;
       padding-top: 4px;
@@ -744,18 +750,18 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 9px 12px;
+      padding: 8px 10px;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border-strong);
       background-color: var(--bg-surface);
       color: var(--text-main);
-      font-size: 0.83rem;
+      font-size: 0.82rem;
       font-weight: 700;
       transition: background-color var(--transition), border-color var(--transition);
     }
 
     .btn-demo:hover {
-      background-color: var(--bg-subtle);
+      background-color: #f1f5f9;
       border-color: var(--text-muted);
     }
 
@@ -763,11 +769,11 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 9px 12px;
+      padding: 8px 10px;
       border-radius: var(--radius-sm);
       background-color: var(--accent);
       color: #ffffff;
-      font-size: 0.83rem;
+      font-size: 0.82rem;
       font-weight: 700;
       transition: background-color var(--transition);
     }
@@ -800,7 +806,7 @@
     .btn-owner-sm {
       padding: 5px 9px;
       border-radius: 6px;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 700;
       background-color: #ffffff;
       border: 1px solid var(--border-strong);
@@ -808,7 +814,7 @@
     }
 
     .btn-owner-sm:hover {
-      background-color: var(--bg-subtle);
+      background-color: #f1f5f9;
     }
 
     .btn-owner-sm.danger {
@@ -818,8 +824,8 @@
     }
 
     .level-group-header {
-      margin-top: 20px;
-      margin-bottom: 12px;
+      margin-top: 18px;
+      margin-bottom: 10px;
       padding-bottom: 6px;
       border-bottom: 1px solid var(--border);
       display: flex;
@@ -830,13 +836,13 @@
     }
 
     .level-group-title {
-      font-size: 1.04rem;
+      font-size: 1.02rem;
       font-weight: 800;
       color: var(--text-main);
     }
 
     .level-group-tag {
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 700;
       color: var(--accent-hover);
       background-color: var(--accent-soft);
@@ -848,10 +854,10 @@
       background-color: var(--bg-surface);
       border: 1px dashed var(--border-strong);
       border-radius: var(--radius-md);
-      padding: 24px 18px;
+      padding: 22px 16px;
       text-align: center;
       color: var(--text-muted);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
     }
 
     .modal-backdrop {
@@ -901,7 +907,7 @@
     }
 
     .modal-header {
-      padding: 15px 20px;
+      padding: 14px 18px;
       border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
@@ -911,7 +917,7 @@
     }
 
     .modal-title {
-      font-size: 1.1rem;
+      font-size: 1.06rem;
       font-weight: 800;
       color: var(--text-main);
     }
@@ -920,9 +926,9 @@
       width: 34px;
       height: 34px;
       border-radius: 50%;
-      background-color: var(--bg-subtle);
+      background-color: #f1f5f9;
       color: var(--text-main);
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       font-weight: 700;
       display: grid;
       place-items: center;
@@ -934,16 +940,16 @@
     }
 
     .modal-body {
-      padding: 18px 20px;
+      padding: 16px 18px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 13px;
+      gap: 12px;
       flex: 1;
     }
 
     .modal-footer {
-      padding: 13px 20px;
+      padding: 12px 18px;
       border-top: 1px solid var(--border);
       background-color: #f8fafc;
       display: flex;
@@ -958,7 +964,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 11px 12px;
+      padding: 10px 12px;
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
       background-color: var(--bg-surface);
@@ -970,13 +976,13 @@
     }
 
     .cart-item-name {
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 700;
       color: var(--text-main);
     }
 
     .cart-item-meta {
-      font-size: 0.79rem;
+      font-size: 0.78rem;
       color: var(--text-muted);
     }
 
@@ -992,7 +998,7 @@
       height: 28px;
       border-radius: 7px;
       border: 1px solid var(--border-strong);
-      background-color: var(--bg-subtle);
+      background-color: #f1f5f9;
       font-weight: 800;
       font-size: 0.9rem;
       display: grid;
@@ -1013,7 +1019,7 @@
     .btn-remove-item {
       padding: 5px 8px;
       border-radius: 7px;
-      font-size: 0.77rem;
+      font-size: 0.76rem;
       font-weight: 700;
       color: var(--danger);
       background-color: var(--danger-soft);
@@ -1023,11 +1029,11 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 11px 14px;
+      padding: 10px 14px;
       border-radius: var(--radius-md);
-      background-color: var(--bg-subtle);
+      background-color: #f1f5f9;
       font-weight: 800;
-      font-size: 1.02rem;
+      font-size: 1rem;
     }
 
     .form-group {
@@ -1037,7 +1043,7 @@
     }
 
     .form-label {
-      font-size: 0.81rem;
+      font-size: 0.8rem;
       font-weight: 700;
       color: var(--text-main);
     }
@@ -1050,12 +1056,12 @@
       border-radius: var(--radius-sm);
       border: 1px solid var(--border-strong);
       background-color: #ffffff;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       color: #0f172a;
     }
 
     .form-textarea {
-      min-height: 70px;
+      min-height: 66px;
       resize: vertical;
     }
 
@@ -1074,11 +1080,11 @@
     }
 
     .owner-tab-btn {
-      padding: 7px 13px;
+      padding: 7px 12px;
       border-radius: var(--radius-sm);
-      font-size: 0.83rem;
+      font-size: 0.82rem;
       font-weight: 700;
-      background-color: var(--bg-subtle);
+      background-color: #f1f5f9;
       color: var(--text-muted);
     }
 
@@ -1116,7 +1122,7 @@
       border-radius: var(--radius-sm);
       background-color: #f8fafc;
       color: #0f172a;
-      font-size: 0.84rem;
+      font-size: 0.83rem;
     }
 
     .floating-cart-bar {
@@ -1143,7 +1149,7 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 700;
       min-width: 0;
     }
@@ -1155,10 +1161,10 @@
       z-index: 95;
       background-color: var(--bg-dark);
       color: #ffffff;
-      padding: 10px 15px;
+      padding: 10px 14px;
       border-radius: var(--radius-sm);
       box-shadow: var(--shadow-md);
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 600;
       border-left: 4px solid var(--accent);
       display: none;
@@ -1178,7 +1184,7 @@
 
     @media (max-width: 600px) {
       .hero-card {
-        padding: 20px 16px;
+        padding: 18px 16px;
       }
 
       .hero-visual-stack {
@@ -1195,12 +1201,11 @@
 </head>
 <body>
 
-  <!-- Barra superior de estado y acceso a Modo Dueño -->
   <div class="sync-status-bar">
     <div class="container sync-status-inner">
       <div class="sync-pill" id="syncStatusPill">
         <span class="sync-dot" id="syncStatusDot"></span>
-        <span id="syncStatusText">Respaldo local listo — Agregá firebaseConfig para tiempo real</span>
+        <span id="syncStatusText">Respaldo local activo</span>
       </div>
       <div class="sync-actions">
         <button type="button" class="btn-ghost-light" id="btnOpenOwnerModal">
@@ -1210,14 +1215,13 @@
     </div>
   </div>
 
-  <!-- Cabecera -->
   <header class="site-header">
     <div class="container header-inner">
       <a href="#top" class="brand-block" id="top">
         <div class="brand-mark" aria-hidden="true">ÁP</div>
         <div>
           <div class="brand-title" id="brandNameDisplay">Ágora Programación Web</div>
-          <div class="brand-tagline" id="brandTaglineDisplay">HTML descargable + localStorage · Sin base de datos</div>
+          <div class="brand-tagline" id="brandTaglineDisplay">HTML descargable + localStorage · Sin cuotas</div>
         </div>
       </a>
 
@@ -1239,15 +1243,14 @@
   </header>
 
   <main>
-    <!-- Hero breve y directo -->
     <section class="hero-section">
       <div class="container">
         <div class="hero-card">
           <div>
-            <div class="hero-kicker">HTML + localStorage · Sin cuotas</div>
+            <div class="hero-kicker">HTML + localStorage · Sin base de datos</div>
             <h1 class="hero-title" id="heroTitleDisplay">Catálogos y herramientas listos para vender</h1>
             <p class="hero-subtitle" id="heroSubtitleDisplay">
-              Archivos HTML descargables con localStorage para tu cliente. Pedidos directo por WhatsApp.
+              Archivos HTML descargables con localStorage. Pedidos directo por WhatsApp.
             </p>
             <div class="hero-actions">
               <a href="#muestrario" class="btn-primary">Ver Catálogos</a>
@@ -1256,37 +1259,37 @@
             <div class="hero-pillars">
               <span>HTML descargable</span>
               <span>localStorage</span>
-              <span>Sin base de datos</span>
+              <span>Sin cuotas</span>
             </div>
           </div>
 
           <div class="hero-visual-stack" aria-label="4 rubros principales">
-            <div class="hero-mini-card">
-              <img src="https://http2.mlstatic.com/D_NQ_NP_976319-MLA95937241733_102025-O.webp" alt="Organizador y frascos en mesada de bazar" />
+            <div class="hero-mini-card" data-quick-rubro="Bazar">
+              <img src="https://http2.mlstatic.com/D_NQ_NP_976319-MLA95937241733_102025-O.webp" alt="Bazar y hogar" />
               <div class="hero-mini-caption">
                 <span>Bazar</span>
-                <span>Hasta 20 / Full</span>
+                <span>Ver ▸</span>
               </div>
             </div>
-            <div class="hero-mini-card">
-              <img src="https://img.magnific.com/foto-gratis/tienda-ropa-tienda-ropa-perchas-tienda-boutique-moderna_1150-8886.jpg?semt=ais_hybrid&w=740&q=80" alt="Prendas en perchas de tienda de indumentaria" />
+            <div class="hero-mini-card" data-quick-rubro="Indumentaria">
+              <img src="https://img.magnific.com/foto-gratis/tienda-ropa-tienda-ropa-perchas-tienda-boutique-moderna_1150-8886.jpg?semt=ais_hybrid&w=740&q=80" alt="Indumentaria" />
               <div class="hero-mini-caption">
                 <span>Indumentaria</span>
-                <span>Hasta 20 / Full</span>
+                <span>Ver ▸</span>
               </div>
             </div>
-            <div class="hero-mini-card">
-              <img src="https://delocosrestaurant.com/wp-content/uploads/2025/09/evolucion-de-las-hamburguesas.jpg" alt="Hamburguesa y papas fritas en plato" />
+            <div class="hero-mini-card" data-quick-rubro="Comidas">
+              <img src="https://delocosrestaurant.com/wp-content/uploads/2025/09/evolucion-de-las-hamburguesas.jpg" alt="Comidas y gastronomía" />
               <div class="hero-mini-caption">
                 <span>Comidas</span>
-                <span>Hasta 20 / Full</span>
+                <span>Ver ▸</span>
               </div>
             </div>
-            <div class="hero-mini-card">
-              <img src="https://noticias.bidcom.com.ar/wp-content/uploads/2023/09/smartphone-tablets-portatil-mesa-madera-1-1.jpg" alt="Celular, tablets y notebook sobre escritorio" />
+            <div class="hero-mini-card" data-quick-rubro="Tecnología">
+              <img src="https://noticias.bidcom.com.ar/wp-content/uploads/2023/09/smartphone-tablets-portatil-mesa-madera-1-1.jpg" alt="Tecnología" />
               <div class="hero-mini-caption">
                 <span>Tecnología</span>
-                <span>Hasta 20 / Full</span>
+                <span>Ver ▸</span>
               </div>
             </div>
           </div>
@@ -1294,13 +1297,12 @@
       </div>
     </section>
 
-    <!-- Comparativa directa: Económico vs. Full / Pro -->
     <section class="section-block" id="comparativa">
       <div class="container">
         <div class="section-header">
           <div>
             <h2 class="section-title">Económico vs. Full / Pro</h2>
-            <p class="section-sub">HTML descargable con localStorage: sin base de datos ni cuotas para el cliente.</p>
+            <p class="section-sub">HTML descargable + localStorage · Sin cuotas mensuales.</p>
           </div>
         </div>
 
@@ -1311,15 +1313,15 @@
                 <span class="tag-tier tag-eco">Económico</span>
                 <strong id="ecoBadgeLimit">Hasta 20 productos</strong>
               </div>
-              <h3>Base ágil para empezar</h3>
+              <h3>Salida rápida</h3>
               <ul class="compare-list">
                 <li><strong>Hasta 20 productos</strong> (más de 20: salto a Full / Pro o abono).</li>
-                <li><strong>HTML descargable + localStorage</strong> sin cuotas.</li>
+                <li><strong>HTML descargable + localStorage</strong> sin base de datos.</li>
                 <li><strong>Pedido directo</strong> por WhatsApp.</li>
               </ul>
             </div>
             <div class="compare-note">
-              Para catálogos chicos y salida rápida.
+              Ideal para arrancar con catálogo chico.
             </div>
           </article>
 
@@ -1329,28 +1331,26 @@
                 <span class="tag-tier tag-pro">Full / Pro</span>
                 <strong id="proBadgeLimit">Más capacidad + Buscador</strong>
               </div>
-              <h3>Más productos, filtros y carrito</h3>
+              <h3>Más ítems, filtros y carrito</h3>
               <ul class="compare-list">
-                <li><strong>Mayor capacidad</strong> sin tope de 20 ítems.</li>
-                <li><strong>Buscador, filtros</strong> y más personalización.</li>
-                <li><strong>Carrito más completo</strong> + HTML descargable con localStorage.</li>
+                <li><strong>Amplia carga</strong> sin tope de 20 ítems.</li>
+                <li><strong>Buscador y filtros</strong> por categoría.</li>
+                <li><strong>Carrito completo</strong> + HTML descargable con localStorage.</li>
               </ul>
             </div>
             <div class="compare-note">
-              Para mayor variedad, categorías y carrito ampliado.
+              Para tiendas con más variedad y opciones.
             </div>
           </article>
         </div>
       </div>
     </section>
-
-    <!-- Filtros y Muestras -->
     <section class="section-block" id="muestrario">
       <div class="container">
         <div class="section-header">
           <div>
             <h2 class="section-title">Catálogos por Rubro</h2>
-            <p class="section-sub">Bazar, Indumentaria, Comidas y Tecnología · HTML + localStorage.</p>
+            <p class="section-sub">Elegí tu rubro o versión · HTML descargable + localStorage.</p>
           </div>
         </div>
 
@@ -1370,6 +1370,9 @@
               <option value="Indumentaria">Indumentaria</option>
               <option value="Comidas">Comidas</option>
               <option value="Tecnología">Tecnología</option>
+              <option value="Estética">Estética y Turnos</option>
+              <option value="Ferretería">Ferretería / Hogar</option>
+              <option value="Eventos">Eventos y Sorteos</option>
               <option value="Gestión">Gestión</option>
             </select>
           </div>
@@ -1379,13 +1382,12 @@
       </div>
     </section>
 
-    <!-- Herramientas ordenadas de mayor a menor nivel -->
     <section class="section-block" id="herramientas">
       <div class="container">
         <div class="section-header">
           <div>
             <h2 class="section-title">Herramientas de Gestión</h2>
-            <p class="section-sub">HTML, CSS, JS y localStorage · De mayor a menor nivel.</p>
+            <p class="section-sub">HTML, CSS, JS y localStorage · Ordenadas de mayor a menor nivel.</p>
           </div>
         </div>
 
@@ -1393,10 +1395,9 @@
       </div>
     </section>
   </main>
-<!-- Aviso flotante -->
+
   <div class="toast-banner" id="toastBanner" role="status" aria-live="polite"></div>
 
-  <!-- Barra flotante de Carrito -->
   <div class="floating-cart-bar" id="floatingCartBar">
     <div class="floating-cart-summary">
       <span class="badge-count" id="cartCountFloating">0</span>
@@ -1430,7 +1431,7 @@
 
         <div class="form-group">
           <label for="buyerNoteInput" class="form-label">Notas del pedido</label>
-          <textarea id="buyerNoteInput" class="form-textarea" placeholder="Ej.: Rubro, colores o aclaración..."></textarea>
+          <textarea id="buyerNoteInput" class="form-textarea" placeholder="Ej.: Rubro, colores o consulta..."></textarea>
         </div>
       </div>
 
@@ -1453,6 +1454,7 @@
       <div class="modal-body" id="demoModalBody"></div>
       <div class="modal-footer">
         <button type="button" class="btn-demo" id="btnCloseDemoModalFooter">Cerrar</button>
+        <button type="button" class="btn-wa" id="btnDemoAddCart">Agregar al carrito</button>
         <a href="#" class="btn-primary" id="btnExternalDemoLink" target="_blank" rel="noopener noreferrer">
           Abrir demo
         </a>
@@ -1470,8 +1472,8 @@
 
       <div class="modal-body">
         <div id="ownerLoginBox">
-          <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 10px;">
-            Clave de acceso para editar todo en vivo.
+          <p style="font-size: 0.86rem; color: var(--text-muted); margin-bottom: 10px;">
+            Clave de acceso para editar precios, fotos y textos en vivo.
           </p>
           <div class="form-group">
             <label for="ownerPasswordInput" class="form-label">Contraseña</label>
@@ -1515,6 +1517,9 @@
                   <option value="Indumentaria">Indumentaria</option>
                   <option value="Comidas">Comidas</option>
                   <option value="Tecnología">Tecnología</option>
+                  <option value="Estética">Estética</option>
+                  <option value="Ferretería">Ferretería</option>
+                  <option value="Eventos">Eventos</option>
                   <option value="Gestión">Gestión</option>
                 </select>
               </div>
@@ -1546,7 +1551,7 @@
             </div>
 
             <div class="form-group">
-              <label for="itemBulletsInput" class="form-label">Puntos clave (1 por línea, máx. 4)</label>
+              <label for="itemBulletsInput" class="form-label">Puntos clave (1 por línea, máx. 3)</label>
               <textarea id="itemBulletsInput" class="form-textarea" placeholder="HTML descargable + localStorage&#10;Hasta 20 productos&#10;Pedido por WhatsApp"></textarea>
             </div>
 
@@ -1557,6 +1562,10 @@
           </div>
 
           <div class="owner-panel-section" id="tab-list">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+              <span style="font-size: 0.8rem; color: var(--text-muted);">Administrá visibilidad o restaurá la vitrina base:</span>
+              <button type="button" class="btn-owner-sm danger" id="btnRestoreDefaultCatalog">Restaurar vitrina original</button>
+            </div>
             <div class="owner-items-list" id="ownerItemsList"></div>
           </div>
 
@@ -1659,7 +1668,7 @@
       </div>
     </div>
   </div>
-<script type="module">
+  <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
     import {
       getFirestore,
@@ -1669,24 +1678,25 @@
     } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     // ---------------------------------------------------------------------
-    // 1. CONFIGURACIÓN DE FIREBASE Y CLAVE DE DUEÑO
+    // 1. CONFIGURACIÓN REAL DE FIREBASE Y CLAVE DE DUEÑO
     // ---------------------------------------------------------------------
     const FIREBASE_CONFIG = {
-      apiKey: "TU_API_KEY",
-      authDomain: "TU_PROYECTO.firebaseapp.com",
-      projectId: "TU_PROYECTO_ID",
-      storageBucket: "TU_PROYECTO.appspot.com",
-      messagingSenderId: "TU_SENDER_ID",
-      appId: "TU_APP_ID"
+      apiKey: "AIzaSyAMm8773jmHLE64bbrWgAi_MU-JP5p1EJ0",
+      authDomain: "esteticaapp-20c2a.firebaseapp.com",
+      projectId: "esteticaapp-20c2a",
+      storageBucket: "esteticaapp-20c2a.firebasestorage.app",
+      messagingSenderId: "41611430042",
+      appId: "1:41611430042:web:697efef0a0060b28ecb723",
+      measurementId: "G-C9KNEWYPPD"
     };
 
     const FIRESTORE_DOC_PATH = ["agora_vitrina", "configuracion_principal"];
     const OWNER_ACCESS_KEY = "A.G2026";
-    const LOCAL_BACKUP_KEY = "agora_vitrina_backup_v2";
-    const LOCAL_CART_KEY = "agora_vitrina_cart_v2";
+    const LOCAL_BACKUP_KEY = "agora_vitrina_backup_v3";
+    const LOCAL_CART_KEY = "agora_vitrina_cart_v3";
 
     const DEFAULT_THEME = {
-      bgPage: "#f4f6f9",
+      bgPage: "#f1f5f9",
       bgSurface: "#ffffff",
       accent: "#0d9488",
       textMain: "#0f172a"
@@ -1695,20 +1705,20 @@
     const DEFAULT_STATE = {
       brand: {
         name: "Ágora Programación Web",
-        tagline: "HTML descargable + localStorage · Sin base de datos",
+        tagline: "HTML descargable + localStorage · Sin cuotas",
         whatsapp: "5492241000000",
         heroTitle: "Catálogos y herramientas listos para vender",
-        heroSubtitle: "Archivos HTML descargables con localStorage para tu cliente. Pedidos directo por WhatsApp.",
+        heroSubtitle: "Archivos HTML descargables con localStorage. Pedidos directo por WhatsApp.",
         catalogSectionTitle: "Catálogos por Rubro",
         toolsSectionTitle: "Herramientas de Gestión",
         ecoBadgeLimit: "Hasta 20 productos",
         proBadgeLimit: "Más capacidad + Buscador",
-        ecoNote: "Para catálogos chicos y salida rápida.",
-        proNote: "Para mayor variedad, categorías y carrito ampliado.",
+        ecoNote: "Ideal para arrancar con catálogo chico.",
+        proNote: "Para tiendas con más variedad y opciones.",
         theme: { ...DEFAULT_THEME }
       },
       items: [
-        // --- ECONÓMICOS (HASTA 20 PRODUCTOS) — 4 RUBROS ---
+        // --- CATÁLOGOS ECONÓMICOS (HASTA 20 PRODUCTOS) ---
         {
           id: "eco-bazar",
           title: "Económico Bazar",
@@ -1717,12 +1727,12 @@
           level: "none",
           price: 18000,
           image: "https://http2.mlstatic.com/D_NQ_NP_976319-MLA95937241733_102025-O.webp",
-          demoUrl: "#demo-eco-bazar",
+          demoUrl: "#muestrario",
           visible: true,
           bullets: [
             "Hasta 20 productos (salto a Full o abono)",
-            "HTML descargable + localStorage sin cuotas",
-            "Pedido por WhatsApp"
+            "HTML descargable + localStorage",
+            "Pedido directo por WhatsApp"
           ]
         },
         {
@@ -1733,12 +1743,12 @@
           level: "none",
           price: 18000,
           image: "https://img.magnific.com/foto-gratis/tienda-ropa-tienda-ropa-perchas-tienda-boutique-moderna_1150-8886.jpg?semt=ais_hybrid&w=740&q=80",
-          demoUrl: "#demo-eco-indumentaria",
+          demoUrl: "#muestrario",
           visible: true,
           bullets: [
             "Hasta 20 prendas y talles",
             "HTML descargable + localStorage",
-            "Sin base de datos externa"
+            "Sin base de datos ni cuotas"
           ]
         },
         {
@@ -1749,12 +1759,12 @@
           level: "none",
           price: 18000,
           image: "https://delocosrestaurant.com/wp-content/uploads/2025/09/evolucion-de-las-hamburguesas.jpg",
-          demoUrl: "#demo-eco-comidas",
+          demoUrl: "#muestrario",
           visible: true,
           bullets: [
             "Hasta 20 platos o combos",
             "HTML descargable + localStorage",
-            "Pedido directo a WhatsApp"
+            "Pedido rápido a WhatsApp"
           ]
         },
         {
@@ -1765,7 +1775,7 @@
           level: "none",
           price: 18000,
           image: "https://noticias.bidcom.com.ar/wp-content/uploads/2023/09/smartphone-tablets-portatil-mesa-madera-1-1.jpg",
-          demoUrl: "#demo-eco-tecnologia",
+          demoUrl: "#muestrario",
           visible: true,
           bullets: [
             "Hasta 20 equipos o accesorios",
@@ -1773,8 +1783,40 @@
             "Listo para compartir en redes"
           ]
         },
+        {
+          id: "eco-estetica",
+          title: "Económico Estética y Turnos",
+          type: "economico",
+          rubro: "Estética",
+          level: "none",
+          price: 18000,
+          image: "https://encrypted-tbn2.gstatic.com/licensed-image?q=tbn:ANd9GcRHKVOOdQRg1JBb1SdeCBlsIZT_e0q51YO6lP6rqxd9XdOYfr4UyT0AnJr1DQrHaoTaKUGKDymaaFi1d_w",
+          demoUrl: "#muestrario",
+          visible: true,
+          bullets: [
+            "Hasta 20 servicios o tratamientos",
+            "HTML descargable + localStorage",
+            "Consulta de turnos por WhatsApp"
+          ]
+        },
+        {
+          id: "eco-ferreteria",
+          title: "Económico Ferretería / Hogar",
+          type: "economico",
+          rubro: "Ferretería",
+          level: "none",
+          price: 18000,
+          image: "https://mecaluxar.cdnwm.com/blog/img/control-de-stock-deposito.1.1.jpg",
+          demoUrl: "#muestrario",
+          visible: true,
+          bullets: [
+            "Hasta 20 artículos clave",
+            "HTML descargable + localStorage",
+            "Pedido directo por WhatsApp"
+          ]
+        },
 
-        // --- FULL / PRO (MAYOR CAPACIDAD + BUSCADOR / FILTROS / CARRITO COMPLETO) — 4 RUBROS ---
+        // --- CATÁLOGOS FULL / PRO (MAYOR CAPACIDAD + BUSCADOR / FILTROS / CARRITO COMPLETO) ---
         {
           id: "full-bazar",
           title: "Full / Pro Bazar",
@@ -1783,12 +1825,12 @@
           level: "none",
           price: 34000,
           image: "https://mecaluxar.cdnwm.com/blog/img/control-de-stock-deposito.1.1.jpg",
-          demoUrl: "#demo-full-bazar",
+          demoUrl: "#muestrario",
           visible: true,
           bullets: [
             "Más productos + buscador y filtros",
-            "Más opciones y carrito completo",
-            "HTML descargable + localStorage"
+            "Carrito completo + localStorage",
+            "HTML descargable sin cuotas"
           ]
         },
         {
@@ -1798,8 +1840,8 @@
           rubro: "Indumentaria",
           level: "none",
           price: 34000,
-          image: "https://encrypted-tbn2.gstatic.com/licensed-image?q=tbn:ANd9GcRHKVOOdQRg1JBb1SdeCBlsIZT_e0q51YO6lP6rqxd9XdOYfr4UyT0AnJr1DQrHaoTaKUGKDymaaFi1d_w",
-          demoUrl: "#demo-full-indumentaria",
+          image: "https://img.magnific.com/foto-gratis/tienda-ropa-tienda-ropa-perchas-tienda-boutique-moderna_1150-8886.jpg?semt=ais_hybrid&w=740&q=80",
+          demoUrl: "#muestrario",
           visible: true,
           bullets: [
             "Amplia carga + filtros por categoría",
@@ -1815,7 +1857,7 @@
           level: "none",
           price: 34000,
           image: "https://encrypted-tbn3.gstatic.com/licensed-image?q=tbn:ANd9GcROHh9mrtLxzHqr643cdYxJRmuWhwcjcNVjV-wQ4U2ObfmrL9g3k5kScB1N8fX05GvJ2UBNy3KziE5wF84",
-          demoUrl: "#demo-full-comidas",
+          demoUrl: "#muestrario",
           visible: true,
           bullets: [
             "Carta amplia + buscador y rubros",
@@ -1831,12 +1873,44 @@
           level: "none",
           price: 34000,
           image: "https://encrypted-tbn2.gstatic.com/licensed-image?q=tbn:ANd9GcTUcFi89pnwdlOn5TexSGZ_ndWT8mgOVM1qwwgiDp-NrG7FJbWaSSOaWZV-Wfu4UoTODTHqHqhPPyiGZQ0",
-          demoUrl: "#demo-full-tecnologia",
+          demoUrl: "#muestrario",
           visible: true,
           bullets: [
             "Catálogo amplio + buscador y filtros",
-            "Más detalle técnico y carrito completo",
+            "Más detalle y carrito completo",
             "HTML descargable + localStorage"
+          ]
+        },
+        {
+          id: "full-eventos-sorteo",
+          title: "Full / Pro Eventos y Sorteos",
+          type: "full",
+          rubro: "Eventos",
+          level: "none",
+          price: 36000,
+          image: "https://template.canva.com/EAHAgXTVmR8/1/0/1131w-XeXbtx-Aok8.jpg",
+          demoUrl: "#muestrario",
+          visible: true,
+          bullets: [
+            "Combos, reservas y selección rápida",
+            "Buscador, filtros y carrito completo",
+            "HTML descargable + localStorage"
+          ]
+        },
+        {
+          id: "full-ferreteria",
+          title: "Full / Pro Ferretería / Hogar",
+          type: "full",
+          rubro: "Ferretería",
+          level: "none",
+          price: 34000,
+          image: "https://es.smartsheet.com/sites/default/files/IC-Photography-Order-Form-Template-27221_ES.png",
+          demoUrl: "#muestrario",
+          visible: true,
+          bullets: [
+            "Amplio surtido + búsqueda instantánea",
+            "Carrito completo + localStorage",
+            "HTML descargable sin cuotas"
           ]
         },
 
@@ -1849,7 +1923,7 @@
           level: "mayor",
           price: 15000,
           image: "https://static.vecteezy.com/system/resources/previews/086/536/481/non_2x/financial-professional-hands-calculating-numbers-on-a-desktop-calculator-while-writing-on-a-document-form-managing-finances-planning-budget-and-preparing-tax-reports-at-an-office-desk-photo.jpg",
-          demoUrl: "#demo-tool-margenes",
+          demoUrl: "#herramientas",
           visible: true,
           bullets: [
             "Costo, margen y precio final al instante",
@@ -1865,7 +1939,7 @@
           level: "mayor",
           price: 15000,
           image: "https://encrypted-tbn1.gstatic.com/licensed-image?q=tbn:ANd9GcTcOgir0HmaJ7A2-DV81uSlquFkYStXdpKNgXRGn7kAsLKx10BJcxbzadcIpODhW5NcsQluQkc6Mxtc-ZI",
-          demoUrl: "#demo-tool-cuotas",
+          demoUrl: "#herramientas",
           visible: true,
           bullets: [
             "Cuotas, recargos y descuentos claros",
@@ -1881,12 +1955,12 @@
           level: "mayor",
           price: 16000,
           image: "https://es.smartsheet.com/sites/default/files/IC-Photography-Order-Form-Template-27221_ES.png",
-          demoUrl: "#demo-tool-cotizador",
+          demoUrl: "#herramientas",
           visible: true,
           bullets: [
             "Presupuestos por ítem y cantidad",
             "HTML + CSS + JS con localStorage",
-            "Listo para pasar por WhatsApp"
+            "Listo para enviar por WhatsApp"
           ]
         },
         {
@@ -1897,7 +1971,7 @@
           level: "intermedio",
           price: 12000,
           image: "https://http2.mlstatic.com/D_NQ_NP_976319-MLA95937241733_102025-O.webp",
-          demoUrl: "#demo-tool-pedidos",
+          demoUrl: "#herramientas",
           visible: true,
           bullets: [
             "Pedidos y tareas del día ordenados",
@@ -1913,7 +1987,7 @@
           level: "intermedio",
           price: 12000,
           image: "https://static.vecteezy.com/system/resources/previews/086/536/481/non_2x/financial-professional-hands-calculating-numbers-on-a-desktop-calculator-while-writing-on-a-document-form-managing-finances-planning-budget-and-preparing-tax-reports-at-an-office-desk-photo.jpg",
-          demoUrl: "#demo-tool-gastos",
+          demoUrl: "#herramientas",
           visible: true,
           bullets: [
             "Ingresos, gastos y caja del día",
@@ -1929,7 +2003,7 @@
           level: "intermedio",
           price: 12000,
           image: "https://mecaluxar.cdnwm.com/blog/img/control-de-stock-deposito.1.1.jpg",
-          demoUrl: "#demo-tool-stock",
+          demoUrl: "#herramientas",
           visible: true,
           bullets: [
             "Stock actual, mínimo y reposición",
@@ -1945,10 +2019,10 @@
           level: "agil",
           price: 9000,
           image: "https://template.canva.com/EAHAgXTVmR8/1/0/1131w-XeXbtx-Aok8.jpg",
-          demoUrl: "#demo-tool-agenda",
+          demoUrl: "#herramientas",
           visible: true,
           bullets: [
-            "Turnos y entregas por franja horaria",
+            "Turnos y entregas por horario",
             "HTML + CSS + JS con localStorage",
             "Sin base de datos para el cliente"
           ]
@@ -1961,7 +2035,7 @@
           level: "agil",
           price: 9000,
           image: "https://es.smartsheet.com/sites/default/files/IC-Photography-Order-Form-Template-27221_ES.png",
-          demoUrl: "#demo-tool-checklist",
+          demoUrl: "#herramientas",
           visible: true,
           bullets: [
             "Control rápido de apertura y cierre",
@@ -1976,6 +2050,7 @@
     let cart = [];
     let activeFilter = "todos";
     let activeRubro = "todos";
+    let activeDemoItemId = null;
     let isOwnerAuthenticated = false;
     let firestoreDb = null;
     let isFirestoreConnected = false;
@@ -2005,6 +2080,7 @@
       demoModal: document.getElementById("demoModal"),
       demoModalTitle: document.getElementById("demoModalTitle"),
       demoModalBody: document.getElementById("demoModalBody"),
+      btnDemoAddCart: document.getElementById("btnDemoAddCart"),
       btnExternalDemoLink: document.getElementById("btnExternalDemoLink"),
       ownerModal: document.getElementById("ownerModal"),
       ownerLoginBox: document.getElementById("ownerLoginBox"),
@@ -2024,6 +2100,7 @@
       itemBulletsInput: document.getElementById("itemBulletsInput"),
       btnSaveSingleItem: document.getElementById("btnSaveSingleItem"),
       btnResetItemForm: document.getElementById("btnResetItemForm"),
+      btnRestoreDefaultCatalog: document.getElementById("btnRestoreDefaultCatalog"),
       cfgBrandNameInput: document.getElementById("cfgBrandNameInput"),
       cfgWhatsappInput: document.getElementById("cfgWhatsappInput"),
       cfgTaglineInput: document.getElementById("cfgTaglineInput"),
@@ -2053,7 +2130,7 @@
       clearTimeout(showToast._timer);
       showToast._timer = setTimeout(() => {
         els.toastBanner.classList.remove("show");
-      }, 2600);
+      }, 2400);
     }
 
     function buildWhatsappUrl(phone, text) {
@@ -2066,7 +2143,7 @@
         const raw = localStorage.getItem(LOCAL_BACKUP_KEY);
         if (!raw) return null;
         const parsed = JSON.parse(raw);
-        if (parsed && Array.isArray(parsed.items) && parsed.brand) {
+        if (parsed && Array.isArray(parsed.items) && parsed.items.length > 0 && parsed.brand) {
           return parsed;
         }
       } catch (err) {
@@ -2105,9 +2182,9 @@
       return Boolean(
         cfg &&
         cfg.apiKey &&
-        !cfg.apiKey.startsWith("TU_") &&
+        !cfg.apiKey.startsWith("AIzaSyAMm8773jmHLE64bbrWgAi_MU-JP5p1EJ0_PLACEHOLDER") &&
         cfg.projectId &&
-        !cfg.projectId.startsWith("TU_")
+        cfg.projectId.length > 2
       );
     }
 
@@ -2120,7 +2197,7 @@
         try {
           const docRef = doc(firestoreDb, FIRESTORE_DOC_PATH[0], FIRESTORE_DOC_PATH[1]);
           await setDoc(docRef, nextState, { merge: true });
-          showToast("Guardado en tiempo real.");
+          showToast("Guardado en Firebase.");
           return;
         } catch (err) {
           console.error("Error Firestore:", err);
@@ -2144,7 +2221,7 @@
 
       if (!hasValidFirebaseConfig(FIREBASE_CONFIG)) {
         els.syncStatusDot.classList.remove("online");
-        els.syncStatusText.textContent = "Respaldo local activo · Agregá firebaseConfig para tiempo real";
+        els.syncStatusText.textContent = "Respaldo local activo";
         return;
       }
 
@@ -2162,7 +2239,7 @@
 
             if (snap.exists()) {
               const remoteData = snap.data();
-              if (remoteData && Array.isArray(remoteData.items) && remoteData.brand) {
+              if (remoteData && Array.isArray(remoteData.items) && remoteData.items.length > 0 && remoteData.brand) {
                 appState = {
                   brand: { ...DEFAULT_STATE.brand, ...remoteData.brand },
                   items: remoteData.items
@@ -2240,14 +2317,14 @@
 
     function getTechLine(item) {
       if (item.type === "economico" || item.type === "full") {
-        return "HTML descargable + localStorage · Sin base de datos ni cuotas";
+        return "HTML descargable + localStorage · Sin cuotas";
       }
       return "HTML + CSS + JS + localStorage · Sin base de datos";
     }
 
     function renderItemCard(item, index, totalCount) {
       const bulletsHtml = (item.bullets || [])
-        .slice(0, 4)
+        .slice(0, 3)
         .map((b) => `<li>${escapeHtml(b)}</li>`)
         .join("");
 
@@ -2282,7 +2359,7 @@
           </div>
 
           <div class="owner-card-controls">
-            <span style="font-size: 0.74rem; font-weight: 700; color: #92400e;">
+            <span style="font-size: 0.72rem; font-weight: 700; color: #92400e;">
               ${item.visible === false ? "OCULTO" : "VISIBLE"}
             </span>
             <div class="owner-mini-actions">
@@ -2361,7 +2438,8 @@
         renderOwnerItemsList();
       }
     }
-function addToCart(itemId) {
+
+    function addToCart(itemId) {
       const found = appState.items.find((i) => i.id === itemId);
       if (!found) return;
 
@@ -2491,7 +2569,8 @@ function addToCart(itemId) {
       const item = appState.items.find((i) => i.id === itemId);
       if (!item) return;
 
-      els.demoModalTitle.textContent = `Demo: ${item.title}`;
+      activeDemoItemId = item.id;
+      els.demoModalTitle.textContent = item.title;
       const pointsHtml = (item.bullets || [])
         .map((b) => `<li>${escapeHtml(b)}</li>`)
         .join("");
@@ -2638,7 +2717,7 @@ function addToCart(itemId) {
         .split("\n")
         .map((line) => line.trim())
         .filter(Boolean)
-        .slice(0, 4);
+        .slice(0, 3);
 
       const record = {
         id: existingId || `item-${Date.now()}`,
@@ -2652,7 +2731,7 @@ function addToCart(itemId) {
         visible: true,
         bullets: bulletsArr.length
           ? bulletsArr
-          : ["HTML descargable + localStorage", "Sin base de datos ni cuotas"]
+          : ["HTML descargable + localStorage", "Sin cuotas mensuales"]
       };
 
       const nextItems = [...appState.items];
@@ -2704,7 +2783,7 @@ function addToCart(itemId) {
             <div class="owner-list-row">
               <div style="min-width: 0;">
                 <strong>${escapeHtml(item.title)}</strong>
-                <div style="font-size: 0.75rem; color: var(--text-muted);">
+                <div style="font-size: 0.74rem; color: var(--text-muted);">
                   ${escapeHtml(item.rubro)} · ${formatMoney(item.price)} · ${isVis ? "Visible" : "Oculto"}
                 </div>
               </div>
@@ -2738,6 +2817,16 @@ function addToCart(itemId) {
     }
 
     function bindEvents() {
+      document.querySelectorAll(".hero-mini-card[data-quick-rubro]").forEach((card) => {
+        card.addEventListener("click", () => {
+          const chosenRubro = card.dataset.quickRubro;
+          activeRubro = chosenRubro;
+          els.rubroFilterSelect.value = chosenRubro;
+          renderCatalogsSection();
+          document.getElementById("muestrario").scrollIntoView({ behavior: "smooth" });
+        });
+      });
+
       els.mainFilterTabs.addEventListener("click", (e) => {
         const btn = e.target.closest(".filter-btn");
         if (!btn) return;
@@ -2804,9 +2893,18 @@ function addToCart(itemId) {
         showToast("Carrito vaciado.");
       });
 
-      const closeDemo = () => els.demoModal.classList.remove("open");
+      const closeDemo = () => {
+        activeDemoItemId = null;
+        els.demoModal.classList.remove("open");
+      };
       document.getElementById("btnCloseDemoModal").addEventListener("click", closeDemo);
       document.getElementById("btnCloseDemoModalFooter").addEventListener("click", closeDemo);
+      els.btnDemoAddCart.addEventListener("click", () => {
+        if (activeDemoItemId) {
+          addToCart(activeDemoItemId);
+          closeDemo();
+        }
+      });
 
       document.getElementById("btnOpenOwnerModal").addEventListener("click", openOwnerModal);
       document.getElementById("btnCloseOwnerModal").addEventListener("click", () => {
@@ -2834,6 +2932,14 @@ function addToCart(itemId) {
 
       els.btnSaveSingleItem.addEventListener("click", saveSingleItemFromForm);
       els.btnResetItemForm.addEventListener("click", resetItemForm);
+
+      els.btnRestoreDefaultCatalog.addEventListener("click", () => {
+        const fresh = structuredClone(DEFAULT_STATE);
+        persistStateEverywhere(fresh);
+        fillBrandInputsFromState();
+        renderOwnerItemsList();
+        showToast("Vitrina original restaurada.");
+      });
 
       document.getElementById("btnResetThemeColors").addEventListener("click", () => {
         document.getElementById("cfgBgPageInput").value = DEFAULT_THEME.bgPage;
@@ -2864,27 +2970,7 @@ function addToCart(itemId) {
     cart = readLocalCart();
     bindEvents();
     initRealtimeSync();
-  // Import the functions you need from the SDKs you need
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
-  import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-analytics.js";
-  // TODO: Add SDKs for Firebase products that you want to use
-  // https://firebase.google.com/docs/web/setup#available-libraries
-
-  // Your web app's Firebase configuration
-  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
-  const firebaseConfig = {
-    apiKey: "AIzaSyAMm8773jmHLE64bbrWgAi_MU-JP5p1EJ0",
-    authDomain: "esteticaapp-20c2a.firebaseapp.com",
-    projectId: "esteticaapp-20c2a",
-    storageBucket: "esteticaapp-20c2a.firebasestorage.app",
-    messagingSenderId: "41611430042",
-    appId: "1:41611430042:web:697efef0a0060b28ecb723",
-    measurementId: "G-C9KNEWYPPD"
-  };
-
-  // Initialize Firebase
-  const app = initializeApp(firebaseConfig);
-  const analytics = getAnalytics(app);
   </script>
 </body>
-</html>     
+</html>
+    
