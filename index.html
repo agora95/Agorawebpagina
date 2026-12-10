@@ -50,7 +50,7 @@
       padding: 0 16px;
     }
 
-    /* HEADER */
+    /* HEADER CON LOGO ÁGORA */
     .site-header {
       position: sticky;
       top: 0;
@@ -65,16 +65,42 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      min-height: 68px;
+      min-height: 70px;
       padding: 8px 0;
     }
 
     .brand-block {
       display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .agora-header-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+    }
+
+    .agora-header-mark svg {
+      width: 34px;
+      height: 34px;
+      display: block;
+    }
+
+    .brand-text-col {
+      display: flex;
       flex-direction: column;
       gap: 2px;
       min-width: 0;
-      flex: 1;
     }
 
     .brand-title-row {
@@ -85,7 +111,7 @@
     }
 
     .brand-name {
-      font-size: 1.08rem;
+      font-size: 1.06rem;
       font-weight: 800;
       letter-spacing: -0.02em;
       color: var(--text-main);
@@ -118,7 +144,7 @@
     }
 
     .brand-tagline {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--text-muted);
       white-space: nowrap;
       overflow: hidden;
@@ -172,40 +198,76 @@
       background: #e2e8f0;
     }
 
-    /* HERO COMPACTO */
+    /* PORTADA ÉPICA ÁGORA */
     .hero-section {
       padding: 22px 0 12px;
     }
 
     .hero-card {
-      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 82% 22%, rgba(20, 184, 166, 0.24), transparent 46%),
+        radial-gradient(circle at 15% 85%, rgba(14, 165, 233, 0.16), transparent 45%),
+        linear-gradient(135deg, #070d19 0%, #0f172a 55%, #13253a 100%);
       color: #ffffff;
-      border-radius: var(--radius-lg);
-      padding: 22px;
-      box-shadow: var(--shadow-md);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 20px;
+      padding: 26px;
+      box-shadow: 0 20px 42px rgba(2, 6, 23, 0.22);
       display: grid;
-      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-      gap: 18px;
+      grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
+      gap: 20px;
       align-items: center;
     }
 
-    .hero-card > div {
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 28px 28px;
+      pointer-events: none;
+    }
+
+    .hero-main-col,
+    .hero-right-col {
+      position: relative;
+      z-index: 2;
       min-width: 0;
     }
 
-    .hero-title {
-      font-size: clamp(1.35rem, 2.6vw, 1.95rem);
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.72rem;
       font-weight: 800;
-      line-height: 1.2;
-      letter-spacing: -0.02em;
-      margin-bottom: 8px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #5eead4;
+      background: rgba(13, 148, 136, 0.18);
+      border: 1px solid rgba(94, 234, 212, 0.35);
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .hero-title {
+      font-size: clamp(1.42rem, 2.8vw, 2.1rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      margin-bottom: 10px;
       overflow-wrap: break-word;
     }
 
     .hero-subtitle {
-      font-size: 0.92rem;
+      font-size: 0.94rem;
       color: #cbd5e1;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
       max-width: 560px;
       overflow-wrap: break-word;
     }
@@ -217,29 +279,93 @@
     }
 
     .btn-hero-primary {
-      background: var(--accent);
+      background: linear-gradient(135deg, #0d9488 0%, #14b8a6 100%);
       color: #ffffff;
       text-decoration: none;
-      font-weight: 700;
+      font-weight: 800;
       font-size: 0.88rem;
-      padding: 10px 16px;
+      padding: 10px 18px;
       border-radius: var(--radius-sm);
       border: none;
       cursor: pointer;
       white-space: nowrap;
+      box-shadow: 0 8px 20px rgba(13, 148, 136, 0.35);
     }
 
     .btn-hero-secondary {
-      background: rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.09);
       color: #ffffff;
       text-decoration: none;
       font-weight: 700;
       font-size: 0.88rem;
       padding: 10px 16px;
       border-radius: var(--radius-sm);
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.22);
       cursor: pointer;
       white-space: nowrap;
+    }
+
+    .hero-right-col {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .hero-logo-showcase {
+      background: rgba(248, 250, 252, 0.97);
+      color: #0f172a;
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      box-shadow: 0 12px 24px rgba(2, 6, 23, 0.28);
+    }
+
+    .hero-logo-box {
+      width: 54px;
+      height: 54px;
+      border-radius: 12px;
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .hero-logo-box svg {
+      width: 44px;
+      height: 44px;
+      display: block;
+    }
+
+    .hero-logo-meta {
+      min-width: 0;
+    }
+
+    .hero-logo-brand {
+      font-size: 0.98rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      color: #0f172a;
+      line-height: 1.15;
+    }
+
+    .hero-logo-sub {
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #0f766e;
+      margin-top: 2px;
+    }
+
+    .hero-logo-desc {
+      font-size: 0.72rem;
+      color: #475569;
+      margin-top: 1px;
     }
 
     .hero-rubros-grid {
@@ -250,25 +376,26 @@
     }
 
     .hero-mini-card {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.15);
       border-radius: var(--radius-md);
-      padding: 12px;
+      padding: 11px 12px;
       cursor: pointer;
-      transition: transform 0.15s ease, background 0.15s ease;
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
       text-align: left;
       min-width: 0;
       overflow: hidden;
     }
 
     .hero-mini-card:hover {
-      background: rgba(255, 255, 255, 0.14);
+      background: rgba(20, 184, 166, 0.16);
+      border-color: rgba(94, 234, 212, 0.45);
       transform: translateY(-2px);
     }
 
     .hero-mini-label {
       display: block;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 700;
       color: #ffffff;
       margin-bottom: 2px;
@@ -277,7 +404,7 @@
 
     .hero-mini-sub {
       display: block;
-      font-size: 0.75rem;
+      font-size: 0.73rem;
       color: #cbd5e1;
       overflow-wrap: break-word;
     }
@@ -1052,10 +1179,7 @@
       flex-wrap: wrap;
     }
 
-    /* =====================================================================
-       SIMULADOR INTERACTIVO DE PRODUCTO TERMINADO (SCROLL TÁCTIL + PC)
-       SIN BOTONES DE DESCARGA, GUARDAR NI EXPORTAR CÓDIGO
-       ===================================================================== */
+    /* SIMULADOR INTERACTIVO DE PRODUCTO TERMINADO */
     .demo-studio-wrap {
       display: flex;
       flex-direction: column;
@@ -1185,7 +1309,6 @@
       color: #0f172a;
     }
 
-    /* APP TERMINADA DENTRO DE LA DEMO */
     .finished-app-header {
       position: sticky;
       top: 0;
@@ -1419,7 +1542,6 @@
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     }
 
-    /* HERRAMIENTAS INTERACTIVAS EN DEMO */
     .tool-sim-card {
       background: #ffffff;
       border: 1px solid #e2e8f0;
@@ -1523,7 +1645,7 @@
         grid-template-columns: minmax(0, 1fr);
       }
       .brand-tagline {
-        max-width: 210px;
+        max-width: 190px;
       }
       .btn-header-wa {
         display: none;
@@ -1535,14 +1657,25 @@
   <header class="site-header">
     <div class="container header-inner">
       <div class="brand-block">
-        <div class="brand-title-row">
-          <span class="brand-name" id="brandNameDisplay">Ágora Programación Web</span>
-          <span class="sync-pill" id="syncStatusPill">
-            <span class="sync-dot" id="syncStatusDot"></span>
-            <span id="syncStatusText">Sincronizando...</span>
-          </span>
+        <div class="agora-header-mark" aria-hidden="true">
+          <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M92 22H22V98H98V44" stroke="#0f172a" stroke-width="6" stroke-linecap="square" stroke-linejoin="miter"/>
+            <path d="M84 16H104V36" stroke="#0f172a" stroke-width="6" stroke-linecap="square" stroke-linejoin="miter"/>
+            <path d="M62 84C45 84 35 72 35 56C35 40 46 29 61 29C71 29 78 34 81 41L73 45C71 40 67 37 61 37C51 37 44 45 44 56C44 67 51 75 62 75C71 75 76 70 77 62H61V54H86C86 72 76 84 62 84Z" stroke="#0f172a" stroke-width="5" stroke-linejoin="round"/>
+            <path d="M81 41L99 21" stroke="#0f172a" stroke-width="6" stroke-linecap="square"/>
+          </svg>
         </div>
-        <span class="brand-tagline" id="brandTaglineDisplay">HTML descargable + localStorage · Sin cuotas</span>
+
+        <div class="brand-text-col">
+          <div class="brand-title-row">
+            <span class="brand-name" id="brandNameDisplay">Ágora Programación Web</span>
+            <span class="sync-pill" id="syncStatusPill">
+              <span class="sync-dot" id="syncStatusDot"></span>
+              <span id="syncStatusText">Sincronizando...</span>
+            </span>
+          </div>
+          <span class="brand-tagline" id="brandTaglineDisplay">Desarrollo &amp; Soluciones Digitales · HTML + localStorage</span>
+        </div>
       </div>
 
       <div class="header-actions">
@@ -1564,34 +1697,53 @@
   <main class="container">
     <section class="hero-section">
       <div class="hero-card">
-        <div>
-          <h1 class="hero-title" id="heroTitleDisplay">Catálogos y herramientas listos para vender</h1>
+        <div class="hero-main-col">
+          <span class="hero-kicker">Desarrollo &amp; Soluciones Digitales · HTML + localStorage</span>
+          <h1 class="hero-title" id="heroTitleDisplay">Tu negocio en web, listo para vender sin cuotas</h1>
           <p class="hero-subtitle" id="heroSubtitleDisplay">
-            Archivos HTML descargables con localStorage. Pedidos directo por WhatsApp.
+            Catálogos interactivos y herramientas de gestión en HTML descargable. Guardado local con localStorage y pedidos directos por WhatsApp.
           </p>
           <div class="hero-cta-row">
-            <a href="#muestrario" class="btn-hero-primary">Ver Catálogos</a>
+            <a href="#muestrario" class="btn-hero-primary">Explorar Catálogos</a>
             <a href="#herramientas" class="btn-hero-secondary">Ver Herramientas</a>
           </div>
         </div>
 
-        <div class="hero-rubros-grid">
-          <button type="button" class="hero-mini-card" data-quick-rubro="Bazar">
-            <span class="hero-mini-label">Bazar y Hogar</span>
-            <span class="hero-mini-sub">Económico y Full / Pro</span>
-          </button>
-          <button type="button" class="hero-mini-card" data-quick-rubro="Indumentaria">
-            <span class="hero-mini-label">Indumentaria</span>
-            <span class="hero-mini-sub">Talles y carrito rápido</span>
-          </button>
-          <button type="button" class="hero-mini-card" data-quick-rubro="Comidas">
-            <span class="hero-mini-label">Comidas y Carta</span>
-            <span class="hero-mini-sub">Pedidos por WhatsApp</span>
-          </button>
-          <button type="button" class="hero-mini-card" data-quick-rubro="Tecnología">
-            <span class="hero-mini-label">Tecnología y Más</span>
-            <span class="hero-mini-sub">Estética, ferretería y gestión</span>
-          </button>
+        <div class="hero-right-col">
+          <div class="hero-logo-showcase">
+            <div class="hero-logo-box" aria-hidden="true">
+              <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M92 22H22V98H98V44" stroke="#0f172a" stroke-width="6" stroke-linecap="square" stroke-linejoin="miter"/>
+                <path d="M84 16H104V36" stroke="#0f172a" stroke-width="6" stroke-linecap="square" stroke-linejoin="miter"/>
+                <path d="M62 84C45 84 35 72 35 56C35 40 46 29 61 29C71 29 78 34 81 41L73 45C71 40 67 37 61 37C51 37 44 45 44 56C44 67 51 75 62 75C71 75 76 70 77 62H61V54H86C86 72 76 84 62 84Z" stroke="#0f172a" stroke-width="5" stroke-linejoin="round"/>
+                <path d="M81 41L99 21" stroke="#0f172a" stroke-width="6" stroke-linecap="square"/>
+              </svg>
+            </div>
+            <div class="hero-logo-meta">
+              <div class="hero-logo-brand">ÁGORA</div>
+              <div class="hero-logo-sub">PROGRAMACIÓN WEB</div>
+              <div class="hero-logo-desc">Desarrollo &amp; Soluciones Digitales</div>
+            </div>
+          </div>
+
+          <div class="hero-rubros-grid">
+            <button type="button" class="hero-mini-card" data-quick-rubro="Bazar">
+              <span class="hero-mini-label">Bazar y Hogar</span>
+              <span class="hero-mini-sub">Económico y Full / Pro</span>
+            </button>
+            <button type="button" class="hero-mini-card" data-quick-rubro="Indumentaria">
+              <span class="hero-mini-label">Indumentaria</span>
+              <span class="hero-mini-sub">Talles y carrito rápido</span>
+            </button>
+            <button type="button" class="hero-mini-card" data-quick-rubro="Comidas">
+              <span class="hero-mini-label">Comidas y Carta</span>
+              <span class="hero-mini-sub">Pedidos por WhatsApp</span>
+            </button>
+            <button type="button" class="hero-mini-card" data-quick-rubro="Tecnología">
+              <span class="hero-mini-label">Tecnología y Más</span>
+              <span class="hero-mini-sub">Estética, ferretería y gestión</span>
+            </button>
+          </div>
         </div>
       </div>
     </section>
@@ -1675,7 +1827,7 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span>Ágora Programación Web · Catálogos y herramientas HTML + localStorage</span>
+      <span>Ágora Programación Web · Desarrollo &amp; Soluciones Digitales</span>
       <button type="button" class="btn-owner-trigger" id="btnOpenOwnerModal">Acceso Dueño</button>
     </div>
   </footer>
@@ -1989,10 +2141,10 @@
     const DEFAULT_STATE = {
       brand: {
         name: "Ágora Programación Web",
-        tagline: "HTML descargable + localStorage · Sin cuotas",
+        tagline: "Desarrollo & Soluciones Digitales · HTML + localStorage",
         whatsapp: "5492241000000",
-        heroTitle: "Catálogos y herramientas listos para vender",
-        heroSubtitle: "Archivos HTML descargables con localStorage. Pedidos directo por WhatsApp.",
+        heroTitle: "Tu negocio en web, listo para vender sin cuotas",
+        heroSubtitle: "Catálogos interactivos y herramientas de gestión en HTML descargable. Guardado local con localStorage y pedidos directos por WhatsApp.",
         catalogSectionTitle: "Catálogos por Rubro",
         toolsSectionTitle: "Herramientas de Gestión",
         ecoBadgeLimit: "Hasta 20 productos",
