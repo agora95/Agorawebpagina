@@ -22,7 +22,7 @@
       --radius-sm: 8px;
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -30,6 +30,7 @@
 
     html {
       scroll-behavior: smooth;
+      overflow-x: hidden;
     }
 
     body {
@@ -38,6 +39,7 @@
       color: var(--text-main);
       line-height: 1.5;
       padding-bottom: 92px;
+      overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -53,7 +55,7 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(255, 255, 255, 0.94);
+      background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border-color);
     }
@@ -72,6 +74,7 @@
       flex-direction: column;
       gap: 2px;
       min-width: 0;
+      flex: 1;
     }
 
     .brand-title-row {
@@ -99,6 +102,7 @@
       border: 1px solid var(--border-color);
       padding: 2px 8px;
       border-radius: 999px;
+      max-width: 100%;
     }
 
     .sync-dot {
@@ -106,6 +110,7 @@
       height: 7px;
       border-radius: 50%;
       background: #94a3b8;
+      flex-shrink: 0;
     }
 
     .sync-dot.online {
@@ -139,7 +144,8 @@
       font-size: 0.86rem;
       font-weight: 700;
       cursor: pointer;
-      transition: background 0.18s ease, transform 0.15s ease;
+      white-space: nowrap;
+      transition: background 0.18s ease;
     }
 
     .btn-header-cart:hover {
@@ -158,6 +164,7 @@
       font-size: 0.86rem;
       font-weight: 700;
       text-decoration: none;
+      white-space: nowrap;
       transition: background 0.18s ease;
     }
 
@@ -177,17 +184,22 @@
       padding: 22px;
       box-shadow: var(--shadow-md);
       display: grid;
-      grid-template-columns: 1.25fr 1fr;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
       gap: 18px;
       align-items: center;
     }
 
+    .hero-card > div {
+      min-width: 0;
+    }
+
     .hero-title {
-      font-size: clamp(1.35rem, 2.8vw, 1.95rem);
+      font-size: clamp(1.35rem, 2.6vw, 1.95rem);
       font-weight: 800;
       line-height: 1.2;
       letter-spacing: -0.02em;
       margin-bottom: 8px;
+      overflow-wrap: break-word;
     }
 
     .hero-subtitle {
@@ -195,6 +207,7 @@
       color: #cbd5e1;
       margin-bottom: 14px;
       max-width: 560px;
+      overflow-wrap: break-word;
     }
 
     .hero-cta-row {
@@ -213,6 +226,7 @@
       border-radius: var(--radius-sm);
       border: none;
       cursor: pointer;
+      white-space: nowrap;
     }
 
     .btn-hero-secondary {
@@ -225,12 +239,14 @@
       border-radius: var(--radius-sm);
       border: 1px solid rgba(255, 255, 255, 0.2);
       cursor: pointer;
+      white-space: nowrap;
     }
 
     .hero-rubros-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 10px;
+      min-width: 0;
     }
 
     .hero-mini-card {
@@ -241,6 +257,8 @@
       cursor: pointer;
       transition: transform 0.15s ease, background 0.15s ease;
       text-align: left;
+      min-width: 0;
+      overflow: hidden;
     }
 
     .hero-mini-card:hover {
@@ -254,12 +272,14 @@
       font-weight: 700;
       color: #ffffff;
       margin-bottom: 2px;
+      overflow-wrap: break-word;
     }
 
     .hero-mini-sub {
       display: block;
       font-size: 0.75rem;
-      color: #94a3b8;
+      color: #cbd5e1;
+      overflow-wrap: break-word;
     }
 
     /* FILTROS */
@@ -281,6 +301,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
+      min-width: 0;
     }
 
     .filter-btn {
@@ -305,6 +326,7 @@
       display: flex;
       align-items: center;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
     .rubro-select-label {
@@ -366,6 +388,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      min-width: 0;
       transition: transform 0.16s ease, box-shadow 0.16s ease;
     }
 
@@ -394,9 +417,10 @@
       left: 10px;
       right: 10px;
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
       gap: 6px;
+      flex-wrap: wrap;
       pointer-events: none;
     }
 
@@ -407,6 +431,10 @@
       padding: 3px 9px;
       border-radius: 999px;
       letter-spacing: 0.01em;
+      max-width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .chip-eco {
@@ -420,7 +448,7 @@
     }
 
     .chip-rubro {
-      background: rgba(15, 23, 42, 0.82);
+      background: rgba(15, 23, 42, 0.86);
       color: #ffffff;
     }
 
@@ -440,6 +468,7 @@
       flex-direction: column;
       flex: 1;
       gap: 10px;
+      min-width: 0;
     }
 
     .item-top-row {
@@ -447,20 +476,24 @@
       align-items: flex-start;
       justify-content: space-between;
       gap: 8px;
+      min-width: 0;
     }
 
     .item-title {
-      font-size: 1rem;
+      font-size: 0.98rem;
       font-weight: 800;
       line-height: 1.25;
       color: var(--text-main);
+      min-width: 0;
+      overflow-wrap: break-word;
     }
 
     .item-price {
-      font-size: 1.02rem;
+      font-size: 0.98rem;
       font-weight: 800;
       color: var(--accent-dark);
       white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .item-points {
@@ -470,6 +503,10 @@
       gap: 4px;
       font-size: 0.82rem;
       color: var(--text-muted);
+    }
+
+    .item-points li {
+      overflow-wrap: break-word;
     }
 
     .item-points li::before {
@@ -485,13 +522,14 @@
       background: var(--bg-subtle);
       border: 1px dashed #cbd5e1;
       border-radius: var(--radius-sm);
-      padding: 5px 8px;
+      padding: 6px 8px;
       margin-top: auto;
+      overflow-wrap: break-word;
     }
 
     .item-actions {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       gap: 8px;
       padding-top: 4px;
     }
@@ -505,6 +543,9 @@
       font-size: 0.82rem;
       font-weight: 700;
       cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .btn-demo:hover {
@@ -520,6 +561,7 @@
       font-size: 0.82rem;
       font-weight: 700;
       cursor: pointer;
+      white-space: nowrap;
     }
 
     .btn-add-cart:hover {
@@ -603,6 +645,7 @@
       border-radius: var(--radius-md);
       padding: 18px;
       box-shadow: var(--shadow-sm);
+      min-width: 0;
     }
 
     .compare-card.featured {
@@ -614,6 +657,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+      flex-wrap: wrap;
       margin-bottom: 10px;
     }
 
@@ -709,6 +753,7 @@
       gap: 10px;
       font-size: 0.88rem;
       font-weight: 700;
+      min-width: 0;
     }
 
     .floating-cart-badge {
@@ -718,6 +763,7 @@
       border-radius: 999px;
       font-size: 0.78rem;
       font-weight: 800;
+      white-space: nowrap;
     }
 
     .btn-open-cart-bar {
@@ -729,6 +775,7 @@
       font-size: 0.86rem;
       font-weight: 800;
       cursor: pointer;
+      white-space: nowrap;
     }
 
     /* MODALES */
@@ -787,6 +834,7 @@
       font-size: 1rem;
       font-weight: 700;
       cursor: pointer;
+      flex-shrink: 0;
     }
 
     .modal-body {
@@ -882,6 +930,7 @@
       display: flex;
       flex-direction: column;
       gap: 4px;
+      min-width: 0;
     }
 
     .form-label {
@@ -992,7 +1041,7 @@
       flex-wrap: wrap;
     }
 
-    /* SIMULADOR INTERACTIVO DE DEMO (HTML TERMINADO DE PRUEBA) */
+    /* SIMULADOR INTERACTIVO DE DEMO */
     .demo-sim-shell {
       max-height: 66vh;
       overflow-y: auto;
@@ -1046,17 +1095,13 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 8px;
+      min-width: 0;
     }
 
     .demo-prod-title {
       font-size: 0.86rem;
       font-weight: 800;
       color: var(--text-main);
-    }
-
-    .demo-prod-sub {
-      font-size: 0.74rem;
-      color: var(--text-muted);
     }
 
     .demo-prod-price {
@@ -1096,6 +1141,7 @@
       border: 1px solid var(--border-color);
       border-radius: 10px;
       padding: 10px;
+      min-width: 0;
     }
 
     .demo-kpi-label {
@@ -1157,7 +1203,7 @@
 
     @media (max-width: 900px) {
       .hero-card {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
       }
       .catalog-grid,
       .demo-products-grid,
@@ -1172,7 +1218,7 @@
       .form-grid-2,
       .demo-products-grid,
       .demo-kpi-row {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
       }
       .brand-tagline {
         max-width: 210px;
@@ -1211,7 +1257,9 @@
           Pedido (<span id="cartCountTop">0</span>)
         </button>
       </div>
-      <main class="container">
+    </div>
+  </header>
+  <main class="container">
     <section class="hero-section">
       <div class="hero-card">
         <div>
@@ -1339,7 +1387,9 @@
       <button type="button" class="btn-open-cart-bar" id="btnOpenCartFloating">Ver Pedido</button>
     </div>
   </div>
-      <!-- MODAL CARRITO / PEDIDO WHATSAPP -->
+Bloque 3 de 4 — Ventanas Emergentes (Pedido, Demo Simulada Completa y Panel Dueño)
+HTML
+  <!-- MODAL CARRITO / PEDIDO WHATSAPP -->
   <div class="modal-backdrop" id="cartModal" role="dialog" aria-modal="true" aria-labelledby="cartModalTitle">
     <div class="modal-card">
       <div class="modal-header">
@@ -1603,8 +1653,6 @@
   </div>
 
   <div class="toast-banner" id="toastBanner" role="status" aria-live="polite"></div>
-    </div>
-  </header>
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
     import {
@@ -2445,6 +2493,270 @@
       );
     }
 
+    function getSampleProductsByRubro(rubro) {
+      const catalogsByRubro = {
+        Bazar: [
+          { id: "p1", name: "Set Jarra + 4 Vasos Vidrio", tag: "Hogar", price: 14500 },
+          { id: "p2", name: "Organizador Alacena Acrílico", tag: "Cocina", price: 9800 },
+          { id: "p3", name: "Mate Imperial + Bombilla Acero", tag: "Destacado", price: 22000 }
+        ],
+        Indumentaria: [
+          { id: "p1", name: "Remera Oversize Algodón", tag: "Talles S–XL", price: 19500 },
+          { id: "p2", name: "Campera Rompeviento Liviana", tag: "Temporada", price: 38000 },
+          { id: "p3", name: "Jogging Cargo Gabardina", tag: "Clásico", price: 29000 }
+        ],
+        Comidas: [
+          { id: "p1", name: "Burger Doble Cheddar + Papas", tag: "Combo", price: 13500 },
+          { id: "p2", name: "Pizza Especial de la Casa", tag: "Al horno", price: 15000 },
+          { id: "p3", name: "Empanadas x6 (Carne / JyQ)", tag: "Pedido rápido", price: 9600 }
+        ],
+        Tecnología: [
+          { id: "p1", name: "Auricular Inalámbrico TWS", tag: "Audio", price: 24000 },
+          { id: "p2", name: "Cargador Carga Rápida 25W", tag: "Accesorios", price: 16500 },
+          { id: "p3", name: "Smartband Deportivo Resistente", tag: "Oferta", price: 32000 }
+        ],
+        Estética: [
+          { id: "p1", name: "Limpieza Facial Profunda", tag: "Turno 45 min", price: 21000 },
+          { id: "p2", name: "Perfilado y Laminado Cejas", tag: "Estética", price: 14000 },
+          { id: "p3", name: "Service Manicura + Semi", tag: "Agendable", price: 17500 }
+        ],
+        Ferretería: [
+          { id: "p1", name: "Taladro Percutor 650W", tag: "Herramientas", price: 68000 },
+          { id: "p2", name: "Cinta Aisladora + Juego Destornilladores", tag: "Obra", price: 12500 },
+          { id: "p3", name: "Llave de Paso + Grifería", tag: "Sanitarios", price: 26000 }
+        ],
+        Eventos: [
+          { id: "p1", name: "Combo Animación + Juegos", tag: "Cumpleaños", price: 85000 },
+          { id: "p2", name: "Rifa / Sorteo 500 Números", tag: "Interactivo", price: 45000 },
+          { id: "p3", name: "Pack Candy Bar + Ambientación", tag: "Eventos", price: 62000 }
+        ]
+      };
+
+      return catalogsByRubro[rubro] || [
+        { id: "p1", name: "Ítem Destacado 01", tag: "Principal", price: 15000 },
+        { id: "p2", name: "Ítem Destacado 02", tag: "Popular", price: 22000 },
+        { id: "p3", name: "Ítem Destacado 03", tag: "Promo", price: 18500 }
+      ];
+    }
+
+    function renderCatalogDemoSimulation(item) {
+      const isFull = item.type === "full";
+      const sampleProducts = getSampleProductsByRubro(item.rubro);
+      const defaultStoreName = `${item.rubro} de Ejemplo`;
+      const simQuantities = { p1: 1, p2: 0, p3: 0 };
+
+      els.demoModalBody.innerHTML = `
+        <div class="demo-sim-shell">
+          <div class="demo-personalize-bar">
+            <strong style="font-size: 0.78rem; color: #92400e;">Probá cómo queda terminado para el negocio (solo en esta ventana):</strong>
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="simStoreInput" class="form-label">Nombre del negocio en la demo</label>
+                <input type="text" id="simStoreInput" class="form-input" value="${escapeHtml(defaultStoreName)}" />
+              </div>
+              <div class="form-group">
+                <label for="simSearchInput" class="form-label">Buscar en el catálogo simulado</label>
+                <input type="text" id="simSearchInput" class="form-input" placeholder="Escribí para filtrar..." />
+              </div>
+            </div>
+          </div>
+
+          <div class="demo-live-app">
+            <div class="demo-live-header">
+              <div>
+                <div style="font-size: 1rem; font-weight: 800;" id="simStoreHeading">${escapeHtml(defaultStoreName)}</div>
+                <div style="font-size: 0.75rem; color: #99f6e4;">
+                  ${escapeHtml(item.title)} · ${isFull ? "Buscador activo + carrito completo" : "Hasta 20 productos + carrito WhatsApp"}
+                </div>
+              </div>
+              <span class="chip-badge chip-rubro">${isFull ? "Full / Pro" : "Económico"}</span>
+            </div>
+
+            <div class="demo-live-body">
+              <div class="demo-products-grid" id="simProductsGrid"></div>
+
+              <div class="demo-cart-preview">
+                <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;">
+                  <strong style="font-size: 0.86rem; color: #0f172a;">Carrito en vivo del cliente (prueba)</strong>
+                  <strong id="simCartTotalText" style="font-size: 0.92rem; color: var(--accent-dark);">$0</strong>
+                </div>
+                <div id="simCartSummaryText" style="font-size: 0.78rem; color: var(--text-muted);">
+                  Sumá cantidades arriba para ver cómo se arma el pedido por WhatsApp.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const productsGridEl = document.getElementById("simProductsGrid");
+      const searchInputEl = document.getElementById("simSearchInput");
+      const storeInputEl = document.getElementById("simStoreInput");
+      const storeHeadingEl = document.getElementById("simStoreHeading");
+      const cartTotalEl = document.getElementById("simCartTotalText");
+      const cartSummaryEl = document.getElementById("simCartSummaryText");
+
+      function updateSimCart() {
+        let total = 0;
+        const parts = [];
+        sampleProducts.forEach((p) => {
+          const q = simQuantities[p.id] || 0;
+          if (q > 0) {
+            total += q * p.price;
+            parts.push(`${q}x ${p.name}`);
+          }
+        });
+        cartTotalEl.textContent = formatMoney(total);
+        cartSummaryEl.textContent = parts.length
+          ? `Pedido listo para enviar: ${parts.join(" · ")}`
+          : "Sumá cantidades arriba para ver cómo se arma el pedido por WhatsApp.";
+      }
+
+      function renderSimProducts() {
+        const qText = (searchInputEl.value || "").trim().toLowerCase();
+        const list = qText
+          ? sampleProducts.filter((p) => p.name.toLowerCase().includes(qText) || p.tag.toLowerCase().includes(qText))
+          : sampleProducts;
+
+        if (list.length === 0) {
+          productsGridEl.innerHTML = `<div class="empty-state-box" style="grid-column: 1 / -1;">Sin coincidencias en la prueba.</div>`;
+          return;
+        }
+
+        productsGridEl.innerHTML = list
+          .map((p) => {
+            const qty = simQuantities[p.id] || 0;
+            return `
+              <div class="demo-prod-card">
+                <div>
+                  <span class="chip-badge chip-rubro" style="margin-bottom: 6px;">${escapeHtml(p.tag)}</span>
+                  <div class="demo-prod-title">${escapeHtml(p.name)}</div>
+                  <div class="demo-prod-price" style="margin-top: 4px;">${formatMoney(p.price)}</div>
+                </div>
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 6px; padding-top: 6px;">
+                  <button type="button" class="qty-btn" data-sim-dec="${escapeHtml(p.id)}">−</button>
+                  <span class="qty-value">${qty}</span>
+                  <button type="button" class="qty-btn" data-sim-inc="${escapeHtml(p.id)}">+</button>
+                </div>
+              </div>
+            `;
+          })
+          .join("");
+      }
+
+      productsGridEl.addEventListener("click", (e) => {
+        const incBtn = e.target.closest("[data-sim-inc]");
+        const decBtn = e.target.closest("[data-sim-dec]");
+        if (incBtn) {
+          const id = incBtn.dataset.simInc;
+          simQuantities[id] = (simQuantities[id] || 0) + 1;
+          renderSimProducts();
+          updateSimCart();
+        } else if (decBtn) {
+          const id = decBtn.dataset.simDec;
+          simQuantities[id] = Math.max(0, (simQuantities[id] || 0) - 1);
+          renderSimProducts();
+          updateSimCart();
+        }
+      });
+
+      searchInputEl.addEventListener("input", renderSimProducts);
+      storeInputEl.addEventListener("input", () => {
+        storeHeadingEl.textContent = storeInputEl.value.trim() || defaultStoreName;
+      });
+
+      renderSimProducts();
+      updateSimCart();
+    }
+
+    function renderToolDemoSimulation(item) {
+      els.demoModalBody.innerHTML = `
+        <div class="demo-sim-shell">
+          <div class="demo-live-app">
+            <div class="demo-live-header">
+              <div>
+                <div style="font-size: 1rem; font-weight: 800;">${escapeHtml(item.title)}</div>
+                <div style="font-size: 0.75rem; color: #99f6e4;">Simulación funcional · Probá valores en tiempo real</div>
+              </div>
+              <span class="chip-badge chip-rubro">${escapeHtml(getTypeBadgeTextPlain(item))}</span>
+            </div>
+
+            <div class="demo-live-body">
+              <div class="demo-tool-panel">
+                <div class="form-grid-2">
+                  <div class="form-group">
+                    <label for="toolValAInput" class="form-label">Monto o costo base ($)</label>
+                    <input type="number" id="toolValAInput" class="form-input" value="25000" min="0" step="500" />
+                  </div>
+                  <div class="form-group">
+                    <label for="toolValBInput" class="form-label">Porcentaje o recargo (ej: 30)</label>
+                    <input type="number" id="toolValBInput" class="form-input" value="30" min="0" max="300" step="5" />
+                  </div>
+                </div>
+
+                <div class="demo-kpi-row">
+                  <div class="demo-kpi-box">
+                    <span class="demo-kpi-label">Base ingresada</span>
+                    <span class="demo-kpi-val" id="toolKpiBase">$25.000</span>
+                  </div>
+                  <div class="demo-kpi-box">
+                    <span class="demo-kpi-label">Resultado / Diferencia</span>
+                    <span class="demo-kpi-val" id="toolKpiDiff" style="color: var(--accent-dark);">$7.500</span>
+                  </div>
+                  <div class="demo-kpi-box">
+                    <span class="demo-kpi-label">Total calculado</span>
+                    <span class="demo-kpi-val" id="toolKpiFinal">$32.500</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const aEl = document.getElementById("toolValAInput");
+      const bEl = document.getElementById("toolValBInput");
+      const baseOut = document.getElementById("toolKpiBase");
+      const diffOut = document.getElementById("toolKpiDiff");
+      const finalOut = document.getElementById("toolKpiFinal");
+
+      function recalcTool() {
+        const base = Math.max(0, Number(aEl.value) || 0);
+        const pctOrCount = Math.max(0, Number(bEl.value) || 0);
+        const diff = Math.round(base * (pctOrCount / 100));
+        const total = base + diff;
+        baseOut.textContent = formatMoney(base);
+        diffOut.textContent = formatMoney(diff);
+        finalOut.textContent = formatMoney(total);
+      }
+
+      aEl.addEventListener("input", recalcTool);
+      bEl.addEventListener("input", recalcTool);
+      recalcTool();
+    }
+
+    function getTypeBadgeTextPlain(item) {
+      if (item.level === "mayor") return "Nivel mayor";
+      if (item.level === "agil") return "Nivel ágil";
+      return "Herramienta";
+    }
+
+    function openDemoModal(itemId) {
+      const item = appState.items.find((i) => i.id === itemId);
+      if (!item) return;
+
+      activeDemoItemId = item.id;
+      els.demoModalTitle.textContent = `Demo en vivo: ${item.title}`;
+
+      if (item.type === "herramienta") {
+        renderToolDemoSimulation(item);
+      } else {
+        renderCatalogDemoSimulation(item);
+      }
+
+      els.demoModal.classList.add("open");
+    }
+
     function openOwnerModal() {
       els.ownerModal.classList.add("open");
       if (isOwnerAuthenticated) {
@@ -2669,270 +2981,6 @@
       els.ownerPasswordInput.value = "";
       els.ownerModal.classList.remove("open");
       renderAll();
-    }
-    function getSampleProductsByRubro(rubro) {
-      const catalogsByRubro = {
-        Bazar: [
-          { id: "p1", name: "Set Jarra + 4 Vasos Vidrio", tag: "Hogar", price: 14500 },
-          { id: "p2", name: "Organizador Alacena Acrílico", tag: "Cocina", price: 9800 },
-          { id: "p3", name: "Mate Imperial + Bombilla Acero", tag: "Destacado", price: 22000 }
-        ],
-        Indumentaria: [
-          { id: "p1", name: "Remera Oversize Algodón", tag: "Talles S–XL", price: 19500 },
-          { id: "p2", name: "Campera Rompeviento Liviana", tag: "Temporada", price: 38000 },
-          { id: "p3", name: "Jogging Cargo Gabardina", tag: "Clásico", price: 29000 }
-        ],
-        Comidas: [
-          { id: "p1", name: "Burger Doble Cheddar + Papas", tag: "Combo", price: 13500 },
-          { id: "p2", name: "Pizza Especial de la Casa", tag: "Al horno", price: 15000 },
-          { id: "p3", name: "Empanadas x6 (Carne / JyQ)", tag: "Pedido rápido", price: 9600 }
-        ],
-        Tecnología: [
-          { id: "p1", name: "Auricular Inalámbrico TWS", tag: "Audio", price: 24000 },
-          { id: "p2", name: "Cargador Carga Rápida 25W", tag: "Accesorios", price: 16500 },
-          { id: "p3", name: "Smartband Deportivo Resistente", tag: "Oferta", price: 32000 }
-        ],
-        Estética: [
-          { id: "p1", name: "Limpieza Facial Profunda", tag: "Turno 45 min", price: 21000 },
-          { id: "p2", name: "Perfilado y Laminado Cejas", tag: "Estética", price: 14000 },
-          { id: "p3", name: "Service Manicura + Semi", tag: "Agendable", price: 17500 }
-        ],
-        Ferretería: [
-          { id: "p1", name: "Taladro Percutor 650W", tag: "Herramientas", price: 68000 },
-          { id: "p2", name: "Cinta Aisladora + Juego Destornilladores", tag: "Obra", price: 12500 },
-          { id: "p3", name: "Llave de Paso + Grifería", tag: "Sanitarios", price: 26000 }
-        ],
-        Eventos: [
-          { id: "p1", name: "Combo Animación + Juegos", tag: "Cumpleaños", price: 85000 },
-          { id: "p2", name: "Rifa / Sorteo 500 Números", tag: "Interactivo", price: 45000 },
-          { id: "p3", name: "Pack Candy Bar + Ambientación", tag: "Eventos", price: 62000 }
-        ]
-      };
-
-      return catalogsByRubro[rubro] || [
-        { id: "p1", name: "Ítem Destacado 01", tag: "Principal", price: 15000 },
-        { id: "p2", name: "Ítem Destacado 02", tag: "Popular", price: 22000 },
-        { id: "p3", name: "Ítem Destacado 03", tag: "Promo", price: 18500 }
-      ];
-    }
-
-    function renderCatalogDemoSimulation(item) {
-      const isFull = item.type === "full";
-      const sampleProducts = getSampleProductsByRubro(item.rubro);
-      const defaultStoreName = `${item.rubro} de Ejemplo`;
-      const simQuantities = { p1: 1, p2: 0, p3: 0 };
-
-      els.demoModalBody.innerHTML = `
-        <div class="demo-sim-shell">
-          <div class="demo-personalize-bar">
-            <strong style="font-size: 0.78rem; color: #92400e;">Probá cómo queda terminado para el negocio (solo en esta ventana):</strong>
-            <div class="form-grid-2">
-              <div class="form-group">
-                <label for="simStoreInput" class="form-label">Nombre del negocio en la demo</label>
-                <input type="text" id="simStoreInput" class="form-input" value="${escapeHtml(defaultStoreName)}" />
-              </div>
-              <div class="form-group">
-                <label for="simSearchInput" class="form-label">Buscar en el catálogo simulado</label>
-                <input type="text" id="simSearchInput" class="form-input" placeholder="Escribí para filtrar..." />
-              </div>
-            </div>
-          </div>
-
-          <div class="demo-live-app">
-            <div class="demo-live-header">
-              <div>
-                <div style="font-size: 1rem; font-weight: 800;" id="simStoreHeading">${escapeHtml(defaultStoreName)}</div>
-                <div style="font-size: 0.75rem; color: #99f6e4;">
-                  ${escapeHtml(item.title)} · ${isFull ? "Buscador activo + carrito completo" : "Hasta 20 productos + carrito WhatsApp"}
-                </div>
-              </div>
-              <span class="chip-badge chip-rubro">${isFull ? "Full / Pro" : "Económico"}</span>
-            </div>
-
-            <div class="demo-live-body">
-              <div class="demo-products-grid" id="simProductsGrid"></div>
-
-              <div class="demo-cart-preview">
-                <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;">
-                  <strong style="font-size: 0.86rem; color: #0f172a;">Carrito en vivo del cliente (prueba)</strong>
-                  <strong id="simCartTotalText" style="font-size: 0.92rem; color: var(--accent-dark);">$0</strong>
-                </div>
-                <div id="simCartSummaryText" style="font-size: 0.78rem; color: var(--text-muted);">
-                  Sumá cantidades arriba para ver cómo se arma el pedido por WhatsApp.
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      `;
-
-      const productsGridEl = document.getElementById("simProductsGrid");
-      const searchInputEl = document.getElementById("simSearchInput");
-      const storeInputEl = document.getElementById("simStoreInput");
-      const storeHeadingEl = document.getElementById("simStoreHeading");
-      const cartTotalEl = document.getElementById("simCartTotalText");
-      const cartSummaryEl = document.getElementById("simCartSummaryText");
-
-      function updateSimCart() {
-        let total = 0;
-        const parts = [];
-        sampleProducts.forEach((p) => {
-          const q = simQuantities[p.id] || 0;
-          if (q > 0) {
-            total += q * p.price;
-            parts.push(`${q}x ${p.name}`);
-          }
-        });
-        cartTotalEl.textContent = formatMoney(total);
-        cartSummaryEl.textContent = parts.length
-          ? `Pedido listo para enviar: ${parts.join(" · ")}`
-          : "Sumá cantidades arriba para ver cómo se arma el pedido por WhatsApp.";
-      }
-
-      function renderSimProducts() {
-        const qText = (searchInputEl.value || "").trim().toLowerCase();
-        const list = qText
-          ? sampleProducts.filter((p) => p.name.toLowerCase().includes(qText) || p.tag.toLowerCase().includes(qText))
-          : sampleProducts;
-
-        if (list.length === 0) {
-          productsGridEl.innerHTML = `<div class="empty-state-box" style="grid-column: 1 / -1;">Sin coincidencias en la prueba.</div>`;
-          return;
-        }
-
-        productsGridEl.innerHTML = list
-          .map((p) => {
-            const qty = simQuantities[p.id] || 0;
-            return `
-              <div class="demo-prod-card">
-                <div>
-                  <span class="chip-badge chip-rubro" style="margin-bottom: 6px;">${escapeHtml(p.tag)}</span>
-                  <div class="demo-prod-title">${escapeHtml(p.name)}</div>
-                  <div class="demo-prod-price" style="margin-top: 4px;">${formatMoney(p.price)}</div>
-                </div>
-                <div style="display: flex; align-items: center; justify-content: space-between; gap: 6px; padding-top: 6px;">
-                  <button type="button" class="qty-btn" data-sim-dec="${escapeHtml(p.id)}">−</button>
-                  <span class="qty-value">${qty}</span>
-                  <button type="button" class="qty-btn" data-sim-inc="${escapeHtml(p.id)}">+</button>
-                </div>
-              </div>
-            `;
-          })
-          .join("");
-      }
-
-      productsGridEl.addEventListener("click", (e) => {
-        const incBtn = e.target.closest("[data-sim-inc]");
-        const decBtn = e.target.closest("[data-sim-dec]");
-        if (incBtn) {
-          const id = incBtn.dataset.simInc;
-          simQuantities[id] = (simQuantities[id] || 0) + 1;
-          renderSimProducts();
-          updateSimCart();
-        } else if (decBtn) {
-          const id = decBtn.dataset.simDec;
-          simQuantities[id] = Math.max(0, (simQuantities[id] || 0) - 1);
-          renderSimProducts();
-          updateSimCart();
-        }
-      });
-
-      searchInputEl.addEventListener("input", renderSimProducts);
-      storeInputEl.addEventListener("input", () => {
-        storeHeadingEl.textContent = storeInputEl.value.trim() || defaultStoreName;
-      });
-
-      renderSimProducts();
-      updateSimCart();
-    }
-
-    function renderToolDemoSimulation(item) {
-      els.demoModalBody.innerHTML = `
-        <div class="demo-sim-shell">
-          <div class="demo-live-app">
-            <div class="demo-live-header">
-              <div>
-                <div style="font-size: 1rem; font-weight: 800;">${escapeHtml(item.title)}</div>
-                <div style="font-size: 0.75rem; color: #99f6e4;">Simulación funcional · Probá valores en tiempo real</div>
-              </div>
-              <span class="chip-badge chip-rubro">${escapeHtml(getTypeBadgeTextPlain(item))}</span>
-            </div>
-
-            <div class="demo-live-body">
-              <div class="demo-tool-panel">
-                <div class="form-grid-2">
-                  <div class="form-group">
-                    <label for="toolValAInput" class="form-label">Monto o costo base ($)</label>
-                    <input type="number" id="toolValAInput" class="form-input" value="25000" min="0" step="500" />
-                  </div>
-                  <div class="form-group">
-                    <label for="toolValBInput" class="form-label">Porcentaje o cuotas (ej: 30)</label>
-                    <input type="number" id="toolValBInput" class="form-input" value="30" min="0" max="300" step="5" />
-                  </div>
-                </div>
-
-                <div class="demo-kpi-row">
-                  <div class="demo-kpi-box">
-                    <span class="demo-kpi-label">Base ingresada</span>
-                    <span class="demo-kpi-val" id="toolKpiBase">$25.000</span>
-                  </div>
-                  <div class="demo-kpi-box">
-                    <span class="demo-kpi-label">Resultado / Diferencia</span>
-                    <span class="demo-kpi-val" id="toolKpiDiff" style="color: var(--accent-dark);">$7.500</span>
-                  </div>
-                  <div class="demo-kpi-box">
-                    <span class="demo-kpi-label">Total calculado</span>
-                    <span class="demo-kpi-val" id="toolKpiFinal">$32.500</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      `;
-
-      const aEl = document.getElementById("toolValAInput");
-      const bEl = document.getElementById("toolValBInput");
-      const baseOut = document.getElementById("toolKpiBase");
-      const diffOut = document.getElementById("toolKpiDiff");
-      const finalOut = document.getElementById("toolKpiFinal");
-
-      function recalcTool() {
-        const base = Math.max(0, Number(aEl.value) || 0);
-        const pctOrCount = Math.max(0, Number(bEl.value) || 0);
-        const diff = Math.round(base * (pctOrCount / 100));
-        const total = base + diff;
-        baseOut.textContent = formatMoney(base);
-        diffOut.textContent = formatMoney(diff);
-        finalOut.textContent = formatMoney(total);
-      }
-
-      aEl.addEventListener("input", recalcTool);
-      bEl.addEventListener("input", recalcTool);
-      recalcTool();
-    }
-
-    function getTypeBadgeTextPlain(item) {
-      if (item.level === "mayor") return "Nivel mayor";
-      if (item.level === "agil") return "Nivel ágil";
-      return "Herramienta";
-    }
-
-    // Abre la simulación interactiva completa de la demo para cualquier ítem
-    function openDemoModal(itemId) {
-      const item = appState.items.find((i) => i.id === itemId);
-      if (!item) return;
-
-      activeDemoItemId = item.id;
-      els.demoModalTitle.textContent = `Demo en vivo: ${item.title}`;
-
-      if (item.type === "herramienta") {
-        renderToolDemoSimulation(item);
-      } else {
-        renderCatalogDemoSimulation(item);
-      }
-
-      els.demoModal.classList.add("open");
     }
 
     function bindEvents() {
