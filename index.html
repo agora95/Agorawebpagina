@@ -535,9 +535,9 @@
     }
 
     .btn-demo {
-      background: var(--bg-subtle);
-      color: var(--text-main);
-      border: 1px solid var(--border-color);
+      background: #0f172a;
+      color: #ffffff;
+      border: 1px solid #0f172a;
       border-radius: var(--radius-sm);
       padding: 8px 10px;
       font-size: 0.82rem;
@@ -546,10 +546,11 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      transition: background 0.16s ease;
     }
 
     .btn-demo:hover {
-      background: #e2e8f0;
+      background: #1e293b;
     }
 
     .btn-add-cart {
@@ -783,11 +784,11 @@
       position: fixed;
       inset: 0;
       z-index: 90;
-      background: rgba(15, 23, 42, 0.62);
+      background: rgba(15, 23, 42, 0.68);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 14px;
+      padding: 12px;
     }
 
     .modal-backdrop.open {
@@ -797,7 +798,7 @@
     .modal-card {
       width: 100%;
       max-width: 680px;
-      max-height: 90vh;
+      max-height: 92vh;
       background: var(--bg-surface);
       border-radius: var(--radius-lg);
       box-shadow: var(--shadow-md);
@@ -807,21 +808,24 @@
     }
 
     .modal-card.wide {
-      max-width: 960px;
+      max-width: 1020px;
     }
 
     .modal-header {
-      padding: 14px 18px;
+      padding: 13px 18px;
       border-bottom: 1px solid var(--border-color);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
+      background: #ffffff;
     }
 
     .modal-title {
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       font-weight: 800;
+      min-width: 0;
+      overflow-wrap: break-word;
     }
 
     .btn-close-modal {
@@ -838,15 +842,16 @@
     }
 
     .modal-body {
-      padding: 16px 18px;
+      padding: 14px 16px;
       overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
       display: flex;
       flex-direction: column;
       gap: 14px;
     }
 
     .modal-footer {
-      padding: 12px 18px;
+      padding: 11px 16px;
       border-top: 1px solid var(--border-color);
       background: var(--bg-subtle);
       display: flex;
@@ -926,6 +931,12 @@
       gap: 10px;
     }
 
+    .form-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
     .form-group {
       display: flex;
       flex-direction: column;
@@ -934,7 +945,7 @@
     }
 
     .form-label {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
       color: var(--text-muted);
     }
@@ -946,7 +957,7 @@
       border: 1px solid var(--border-color);
       border-radius: var(--radius-sm);
       padding: 8px 10px;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-family: inherit;
       background: #ffffff;
       color: var(--text-main);
@@ -977,8 +988,8 @@
       color: var(--text-main);
       border: 1px solid var(--border-color);
       border-radius: var(--radius-sm);
-      padding: 9px 14px;
-      font-size: 0.84rem;
+      padding: 8px 13px;
+      font-size: 0.82rem;
       font-weight: 700;
       cursor: pointer;
     }
@@ -988,8 +999,8 @@
       color: #ffffff;
       border: none;
       border-radius: var(--radius-sm);
-      padding: 9px 14px;
-      font-size: 0.84rem;
+      padding: 8px 13px;
+      font-size: 0.82rem;
       font-weight: 800;
       cursor: pointer;
     }
@@ -1041,196 +1052,422 @@
       flex-wrap: wrap;
     }
 
-    /* DEMO INTERACTIVA REAL (SOLO VISTA Y PRUEBA EN VIVO; SIN GUARDAR NI DESCARGAR) */
-    .demo-sim-shell {
-      max-height: 68vh;
-      overflow-y: auto;
-      background: #e2e8f0;
-      border: 1px solid #cbd5e1;
-      border-radius: var(--radius-md);
-      padding: 14px;
+    /* =====================================================================
+       SIMULADOR INTERACTIVO DE PRODUCTO TERMINADO (SCROLL TÁCTIL + PC)
+       SIN BOTONES DE DESCARGA, GUARDAR NI EXPORTAR CÓDIGO
+       ===================================================================== */
+    .demo-studio-wrap {
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
       user-select: none;
     }
 
-    .demo-sim-shell input,
-    .demo-sim-shell select,
-    .demo-sim-shell textarea {
+    .demo-studio-wrap input,
+    .demo-studio-wrap select,
+    .demo-studio-wrap textarea {
       user-select: text;
     }
 
-    .demo-personalize-bar {
+    .demo-studio-toolbar {
       background: #fffbeb;
       border: 1px solid #fde68a;
       border-radius: 12px;
-      padding: 12px;
+      padding: 10px 12px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
     }
 
-    .demo-live-app {
-      background: #ffffff;
-      border: 1px solid var(--border-color);
-      border-radius: 14px;
-      overflow: hidden;
-      box-shadow: var(--shadow-md);
-    }
-
-    .demo-live-topbar {
-      background: #ffffff;
-      border-bottom: 1px solid var(--border-color);
-      padding: 12px 16px;
+    .demo-studio-bar-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
     }
 
-    .demo-brand-badge-wrap {
+    .demo-viewport-toggles {
+      display: inline-flex;
+      background: #fef3c7;
+      border: 1px solid #fcd34d;
+      border-radius: 8px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .demo-vp-btn {
+      border: none;
+      background: transparent;
+      color: #92400e;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .demo-vp-btn.active {
+      background: #92400e;
+      color: #ffffff;
+    }
+
+    .demo-device-stage {
+      background: #cbd5e1;
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      overflow: hidden;
+    }
+
+    .demo-device-frame {
+      width: 100%;
+      max-width: 100%;
+      background: #ffffff;
+      border-radius: 16px;
+      border: 2px solid #0f172a;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.22);
+      overflow: hidden;
+      transition: max-width 0.22s ease;
+    }
+
+    .demo-device-frame.mobile-preview {
+      max-width: 400px;
+      border-radius: 26px;
+      border-width: 6px;
+    }
+
+    .demo-browser-chrome {
+      background: #0f172a;
+      color: #94a3b8;
+      padding: 7px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.72rem;
+    }
+
+    .demo-browser-dots {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .demo-browser-dots span {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .demo-browser-url {
+      background: rgba(255, 255, 255, 0.1);
+      color: #e2e8f0;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 240px;
+    }
+
+    .demo-scrollable-canvas {
+      max-height: 60vh;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-y;
+      background: #f8fafc;
+      color: #0f172a;
+    }
+
+    /* APP TERMINADA DENTRO DE LA DEMO */
+    .finished-app-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid #e2e8f0;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .finished-brand-left {
       display: flex;
       align-items: center;
       gap: 10px;
       min-width: 0;
     }
 
-    .demo-logo-box {
+    .finished-logo-svg {
       width: 42px;
       height: 42px;
-      border-radius: 10px;
-      background: var(--accent-soft);
-      color: var(--accent-dark);
-      border: 1px solid #99f6e4;
+      border-radius: 11px;
+      flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-weight: 800;
-      font-size: 0.9rem;
       overflow: hidden;
-      flex-shrink: 0;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.14);
     }
 
-    .demo-logo-box img {
+    .finished-logo-svg svg,
+    .finished-logo-svg img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
       display: block;
+      object-fit: cover;
     }
 
-    .demo-live-hero {
-      background: linear-gradient(135deg, #0f172a 0%, #134e4a 100%);
+    .finished-store-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      line-height: 1.15;
+      color: #0f172a;
+    }
+
+    .finished-store-sub {
+      font-size: 0.72rem;
+      color: #64748b;
+    }
+
+    .finished-cover {
+      position: relative;
+      min-height: 155px;
+      background-size: cover;
+      background-position: center;
       color: #ffffff;
+      display: flex;
+      align-items: flex-end;
       padding: 16px;
+    }
+
+    .finished-cover-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.35) 0%, rgba(15, 23, 42, 0.86) 100%);
+    }
+
+    .finished-cover-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
     }
 
-    .demo-live-body {
-      padding: 14px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .demo-products-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px;
-    }
-
-    .demo-prod-card {
-      border: 1px solid var(--border-color);
-      border-radius: 10px;
-      padding: 10px;
-      background: var(--bg-subtle);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 8px;
-      min-width: 0;
-    }
-
-    .demo-prod-title {
-      font-size: 0.86rem;
+    .finished-cover-pill {
+      align-self: flex-start;
+      font-size: 0.68rem;
       font-weight: 800;
-      color: var(--text-main);
+      padding: 3px 9px;
+      border-radius: 999px;
+      color: #ffffff;
     }
 
-    .demo-prod-price {
-      font-size: 0.9rem;
+    .finished-cover-title {
+      font-size: 1.18rem;
       font-weight: 800;
-      color: var(--accent-dark);
+      line-height: 1.2;
     }
 
-    .demo-cart-preview {
-      background: #f0fdfa;
-      border: 1px solid #99f6e4;
-      border-radius: 10px;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+    .finished-cover-desc {
+      font-size: 0.78rem;
+      color: #e2e8f0;
     }
 
-    .demo-tool-panel {
-      background: var(--bg-subtle);
-      border: 1px solid var(--border-color);
-      border-radius: 12px;
+    .finished-body {
       padding: 14px;
       display: flex;
       flex-direction: column;
       gap: 12px;
     }
 
-    .demo-kpi-row {
+    .finished-cat-pills {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .finished-cat-btn {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .finished-cat-btn.active {
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    .finished-items-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 10px;
     }
 
-    .demo-kpi-box {
+    .demo-device-frame.mobile-preview .finished-items-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .finished-prod-card {
       background: #ffffff;
-      border: 1px solid var(--border-color);
-      border-radius: 10px;
-      padding: 10px;
-      min-width: 0;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
     }
 
-    .demo-kpi-label {
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--text-muted);
+    .finished-prod-thumb {
+      height: 98px;
+      background: #e2e8f0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .finished-prod-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
       display: block;
     }
 
-    .demo-kpi-val {
-      font-size: 1.02rem;
+    .finished-prod-tag {
+      position: absolute;
+      top: 7px;
+      left: 7px;
+      background: rgba(15, 23, 42, 0.82);
+      color: #ffffff;
+      font-size: 0.66rem;
       font-weight: 800;
-      color: var(--text-main);
-      margin-top: 2px;
-      display: block;
+      padding: 2px 7px;
+      border-radius: 999px;
     }
 
-    .demo-list-items {
+    .finished-prod-info {
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .finished-prod-name {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.25;
+    }
+
+    .finished-prod-detail {
+      font-size: 0.73rem;
+      color: #64748b;
+    }
+
+    .finished-prod-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-top: auto;
+      padding-top: 6px;
+    }
+
+    .finished-prod-price {
+      font-size: 0.9rem;
+      font-weight: 800;
+    }
+
+    .finished-checkout-box {
+      background: #ffffff;
+      border: 2px solid #0f172a;
+      border-radius: 12px;
+      padding: 12px;
       display: flex;
       flex-direction: column;
       gap: 8px;
     }
 
-    .demo-list-row {
+    .finished-wa-preview {
+      background: #dcfce7;
+      border: 1px solid #86efac;
+      color: #14532d;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 0.75rem;
+      white-space: pre-line;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    /* HERRAMIENTAS INTERACTIVAS EN DEMO */
+    .tool-sim-card {
       background: #ffffff;
-      border: 1px solid var(--border-color);
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .tool-kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .tool-kpi-tile {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
       border-radius: 10px;
-      padding: 9px 12px;
+      padding: 9px;
+      text-align: center;
+    }
+
+    .tool-kpi-tile small {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: #64748b;
+    }
+
+    .tool-kpi-tile strong {
+      display: block;
+      font-size: 0.98rem;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+
+    .tool-row-item {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      font-size: 0.82rem;
+      gap: 8px;
+      padding: 8px 10px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      font-size: 0.8rem;
       flex-wrap: wrap;
     }
 
@@ -1271,8 +1508,7 @@
         grid-template-columns: minmax(0, 1fr);
       }
       .catalog-grid,
-      .demo-products-grid,
-      .demo-kpi-row {
+      .form-grid-3 {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
@@ -1281,8 +1517,9 @@
       .catalog-grid,
       .compare-grid,
       .form-grid-2,
-      .demo-products-grid,
-      .demo-kpi-row {
+      .form-grid-3,
+      .finished-items-grid,
+      .tool-kpi-strip {
         grid-template-columns: minmax(0, 1fr);
       }
       .brand-tagline {
@@ -1503,7 +1740,9 @@
       </div>
       <div class="modal-body" id="demoModalBody"></div>
       <div class="modal-footer">
-        <span style="font-size: 0.78rem; color: var(--text-muted);">Demo interactiva en vivo: probá cómo queda listo sin guardar ni descargar.</span>
+        <span style="font-size: 0.78rem; color: var(--text-muted);">
+          Vista demo interactiva · Probá cómo queda terminado en celular y PC (sin descargar ni guardar).
+        </span>
         <div style="display: flex; gap: 8px; flex-wrap: wrap;">
           <button type="button" class="btn-secondary-action" id="btnResetDemoView">Reiniciar demo</button>
           <button type="button" class="btn-primary-action" id="btnDemoAddCart">Agregar al pedido</button>
@@ -1771,7 +2010,7 @@
           level: "none",
           price: 18000,
           image: "https://http2.mlstatic.com/D_NQ_NP_976319-MLA95937241733_102025-O.webp",
-          demoUrl: "Demo interactiva",
+          demoUrl: "Ver Demo",
           visible: true,
           bullets: [
             "Hasta 20 productos (salto a Full o abono)",
@@ -1787,7 +2026,7 @@
           level: "none",
           price: 18000,
           image: "https://img.magnific.com/foto-gratis/tienda-ropa-tienda-ropa-perchas-tienda-boutique-moderna_1150-8886.jpg?semt=ais_hybrid&w=740&q=80",
-          demoUrl: "Demo interactiva",
+          demoUrl: "Ver Demo",
           visible: true,
           bullets: [
             "Hasta 20 prendas y talles",
@@ -1803,7 +2042,7 @@
           level: "none",
           price: 18000,
           image: "https://delocosrestaurant.com/wp-content/uploads/2025/09/evolucion-de-las-hamburguesas.jpg",
-          demoUrl: "Demo interactiva",
+          demoUrl: "Ver Demo",
           visible: true,
           bullets: [
             "Hasta 20 platos o combos",
@@ -1819,7 +2058,7 @@
           level: "none",
           price: 18000,
           image: "https://noticias.bidcom.com.ar/wp-content/uploads/2023/09/smartphone-tablets-portatil-mesa-madera-1-1.jpg",
-          demoUrl: "Demo interactiva",
+          demoUrl: "Ver Demo",
           visible: true,
           bullets: [
             "Hasta 20 equipos o accesorios",
@@ -1835,7 +2074,7 @@
           level: "none",
           price: 18000,
           image: "https://encrypted-tbn2.gstatic.com/licensed-image?q=tbn:ANd9GcRHKVOOdQRg1JBb1SdeCBlsIZT_e0q51YO6lP6rqxd9XdOYfr4UyT0AnJr1DQrHaoTaKUGKDymaaFi1d_w",
-          demoUrl: "Demo interactiva",
+          demoUrl: "Ver Demo",
           visible: true,
           bullets: [
             "Hasta 20 servicios o tratamientos",
@@ -1851,7 +2090,7 @@
           level: "none",
           price: 18000,
           image: "https://mecaluxar.cdnwm.com/blog/img/control-de-stock-deposito.1.1.jpg",
-          demoUrl: "Demo interactiva",
+          demoUrl: "Ver Demo",
           visible: true,
           bullets: [
             "Hasta 20 artículos clave",
@@ -1867,7 +2106,7 @@
           level: "none",
           price: 34000,
           image: "https://mecaluxar.cdnwm.com/blog/img/control-de-stock-deposito.1.1.jpg",
-          demoUrl: "Demo interactiva",
+          demoUrl: "Ver Demo",
           visible: true,
           bullets: [
             "Más productos + buscador y filtros",
@@ -1883,7 +2122,7 @@
           level: "none",
           price: 34000,
           image: "https://img.magnific.com/foto-gratis/tienda-ropa-tienda-ropa-perchas-tienda-boutique-moderna_1150-8886.jpg?semt=ais_hybrid&w=740&q=80",
-          demoUrl: "Demo interactiva",
+          demoUrl: "Ver Demo",
           visible: true,
           bullets: [
             "Amplia carga + filtros por categoría",
@@ -1899,7 +2138,7 @@
           level: "none",
           price: 34000,
           image: "https://encrypted-tbn3.gstatic.com/licensed-image?q=tbn:ANd9GcROHh9mrtLxzHqr643cdYxJRmuWhwcjcNVjV-wQ4U2ObfmrL9g3k5kScB1N8fX05GvJ2UBNy3KziE5wF84",
-          demoUrl: "Demo interactiva",
+          demoUrl: "Ver Demo",
           visible: true,
           bullets: [
             "Carta amplia + buscador y rubros",
@@ -1915,7 +2154,7 @@
           level: "none",
           price: 34000,
           image: "https://encrypted-tbn2.gstatic.com/licensed-image?q=tbn:ANd9GcTUcFi89pnwdlOn5TexSGZ_ndWT8mgOVM1qwwgiDp-NrG7FJbWaSSOaWZV-Wfu4UoTODTHqHqhPPyiGZQ0",
-          demoUrl: "Demo interactiva",
+          demoUrl: "Ver Demo",
           visible: true,
           bullets: [
             "Catálogo amplio + buscador y filtros",
@@ -1931,7 +2170,7 @@
           level: "none",
           price: 36000,
           image: "https://template.canva.com/EAHAgXTVmR8/1/0/1131w-XeXbtx-Aok8.jpg",
-          demoUrl: "Demo interactiva",
+          demoUrl: "Ver Demo",
           visible: true,
           bullets: [
             "Combos, reservas y selección rápida",
@@ -1947,7 +2186,7 @@
           level: "none",
           price: 34000,
           image: "https://es.smartsheet.com/sites/default/files/IC-Photography-Order-Form-Template-27221_ES.png",
-          demoUrl: "Demo interactiva",
+          demoUrl: "Ver Demo",
           visible: true,
           bullets: [
             "Amplio surtido + búsqueda instantánea",
@@ -1963,7 +2202,7 @@
           level: "mayor",
           price: 15000,
           image: "https://static.vecteezy.com/system/resources/previews/086/536/481/non_2x/financial-professional-hands-calculating-numbers-on-a-desktop-calculator-while-writing-on-a-document-form-managing-finances-planning-budget-and-preparing-tax-reports-at-an-office-desk-photo.jpg",
-          demoUrl: "Demo interactiva",
+          demoUrl: "Ver Demo",
           visible: true,
           bullets: [
             "Costo, margen y precio final al instante",
@@ -1979,7 +2218,7 @@
           level: "mayor",
           price: 15000,
           image: "https://encrypted-tbn1.gstatic.com/licensed-image?q=tbn:ANd9GcTcOgir0HmaJ7A2-DV81uSlquFkYStXdpKNgXRGn7kAsLKx10BJcxbzadcIpODhW5NcsQluQkc6Mxtc-ZI",
-          demoUrl: "Demo interactiva",
+          demoUrl: "Ver Demo",
           visible: true,
           bullets: [
             "Cuotas, recargos y descuentos claros",
@@ -1995,7 +2234,7 @@
           level: "mayor",
           price: 16000,
           image: "https://es.smartsheet.com/sites/default/files/IC-Photography-Order-Form-Template-27221_ES.png",
-          demoUrl: "Demo interactiva",
+          demoUrl: "Ver Demo",
           visible: true,
           bullets: [
             "Presupuestos por ítem y cantidad",
@@ -2011,7 +2250,7 @@
           level: "agil",
           price: 9000,
           image: "https://template.canva.com/EAHAgXTVmR8/1/0/1131w-XeXbtx-Aok8.jpg",
-          demoUrl: "Demo interactiva",
+          demoUrl: "Ver Demo",
           visible: true,
           bullets: [
             "Turnos y entregas por horario",
@@ -2027,7 +2266,7 @@
           level: "agil",
           price: 9000,
           image: "https://es.smartsheet.com/sites/default/files/IC-Photography-Order-Form-Template-27221_ES.png",
-          demoUrl: "Demo interactiva",
+          demoUrl: "Ver Demo",
           visible: true,
           bullets: [
             "Control rápido de apertura y cierre",
@@ -2037,6 +2276,136 @@
         }
       ]
     };
+
+    const DEMO_PRESETS_BY_ID = {
+      "eco-bazar": {
+        storeName: "Casa Norte Bazar & Hogar",
+        accentColor: "#0284c7",
+        coverTitle: "Todo para tu cocina y hogar con pedido rápido",
+        coverDesc: "Elegí cantidades, armá el pedido en segundos y mandalo directo por WhatsApp.",
+        coverImage: "https://http2.mlstatic.com/D_NQ_NP_976319-MLA95937241733_102025-O.webp",
+        categories: ["Todos", "Cocina", "Hogar", "Mate"],
+        products: [
+          { id: "b1", name: "Jarra Térmica Acero 1.2L", cat: "Hogar", detail: "Conserva frío y calor · Manija ergonómica", price: 18500, img: "https://http2.mlstatic.com/D_NQ_NP_976319-MLA95937241733_102025-O.webp" },
+          { id: "b2", name: "Set 6 Copas Vidrio Labrado", cat: "Cocina", detail: "Apto lavavajillas · Presentación en caja", price: 21000, img: "https://mecaluxar.cdnwm.com/blog/img/control-de-stock-deposito.1.1.jpg" },
+          { id: "b3", name: "Mate Camionero + Bombilla", cat: "Mate", detail: "Cuero cosido + interior reforzado", price: 24500, img: "https://http2.mlstatic.com/D_NQ_NP_976319-MLA95937241733_102025-O.webp" },
+          { id: "b4", name: "Organizador Giratorio Especias", cat: "Cocina", detail: "6 frascos herméticos + base 360°", price: 15200, img: "https://mecaluxar.cdnwm.com/blog/img/control-de-stock-deposito.1.1.jpg" }
+        ]
+      },
+      "eco-indumentaria": {
+        storeName: "Atelier Sur Indumentaria",
+        accentColor: "#be185d",
+        coverTitle: "Nueva cápsula urbana · Talles reales",
+        coverDesc: "Mirás el look, sumás prendas al carrito y consultás stock al instante.",
+        coverImage: "https://img.magnific.com/foto-gratis/tienda-ropa-tienda-ropa-perchas-tienda-boutique-moderna_1150-8886.jpg?semt=ais_hybrid&w=740&q=80",
+        categories: ["Todos", "Remeras", "Abrigos", "Pantalones"],
+        products: [
+          { id: "i1", name: "Remera Heavy Cotton 240g", cat: "Remeras", detail: "Talles S al XXL · Algodón peinado", price: 19800, img: "https://img.magnific.com/foto-gratis/tienda-ropa-tienda-ropa-perchas-tienda-boutique-moderna_1150-8886.jpg?semt=ais_hybrid&w=740&q=80" },
+          { id: "i2", name: "Campera Puffer Liviana", cat: "Abrigos", detail: "Cierre frontal · Bolsillos internos", price: 46000, img: "https://img.magnific.com/foto-gratis/tienda-ropa-tienda-ropa-perchas-tienda-boutique-moderna_1150-8886.jpg?semt=ais_hybrid&w=740&q=80" },
+          { id: "i3", name: "Cargo Relaxed Gabardina", cat: "Pantalones", detail: "Cintura cómoda · Bolsillos laterales", price: 32500, img: "https://img.magnific.com/foto-gratis/tienda-ropa-tienda-ropa-perchas-tienda-boutique-moderna_1150-8886.jpg?semt=ais_hybrid&w=740&q=80" },
+          { id: "i4", name: "Buzo Hoodie Oversize", cat: "Abrigos", detail: "Friza invisible · Capucha doble tela", price: 35000, img: "https://img.magnific.com/foto-gratis/tienda-ropa-tienda-ropa-perchas-tienda-boutique-moderna_1150-8886.jpg?semt=ais_hybrid&w=740&q=80" }
+        ]
+      },
+      "eco-comidas": {
+        storeName: "Brasa & Masa Delivery",
+        accentColor: "#ea580c",
+        coverTitle: "Carta del día · Pedí sin vueltas",
+        coverDesc: "Armá tu combo o pedido en segundos y mandalo directo a la cocina por WhatsApp.",
+        coverImage: "https://delocosrestaurant.com/wp-content/uploads/2025/09/evolucion-de-las-hamburguesas.jpg",
+        categories: ["Todos", "Burgers", "Pizzas", "Combos"],
+        products: [
+          { id: "c1", name: "Doble Smash Bacon + Papas", cat: "Burgers", detail: "Doble medallón · Cheddar · Salsa de la casa", price: 14500, img: "https://delocosrestaurant.com/wp-content/uploads/2025/09/evolucion-de-las-hamburguesas.jpg" },
+          { id: "c2", name: "Pizza Napolitana Masa Madre", cat: "Pizzas", detail: "Muzzarella · Tomate fresco · Ajo y albahaca", price: 16200, img: "https://encrypted-tbn3.gstatic.com/licensed-image?q=tbn:ANd9GcROHh9mrtLxzHqr643cdYxJRmuWhwcjcNVjV-wQ4U2ObfmrL9g3k5kScB1N8fX05GvJ2UBNy3KziE5wF84" },
+          { id: "c3", name: "Combo Familiar Viernes", cat: "Combos", detail: "2 Burgers + Papas XL + 2 Gaseosas", price: 29900, img: "https://delocosrestaurant.com/wp-content/uploads/2025/09/evolucion-de-las-hamburguesas.jpg" },
+          { id: "c4", name: "Docena Empanadas Caseras", cat: "Pizzas", detail: "Carne cortada a cuchillo y JyQ", price: 18400, img: "https://encrypted-tbn3.gstatic.com/licensed-image?q=tbn:ANd9GcROHh9mrtLxzHqr643cdYxJRmuWhwcjcNVjV-wQ4U2ObfmrL9g3k5kScB1N8fX05GvJ2UBNy3KziE5wF84" }
+        ]
+      },
+      "eco-tecnologia": {
+        storeName: "TecnoPoint Accesorios",
+        accentColor: "#2563eb",
+        coverTitle: "Equipos y accesorios con entrega inmediata",
+        coverDesc: "Precios claros, catálogo liviano y consulta directa por WhatsApp.",
+        coverImage: "https://noticias.bidcom.com.ar/wp-content/uploads/2023/09/smartphone-tablets-portatil-mesa-madera-1-1.jpg",
+        categories: ["Todos", "Audio", "Carga", "Soporte"],
+        products: [
+          { id: "t1", name: "Auricular In-Ear ANC", cat: "Audio", detail: "Estuche carga rápida · Cancelación de ruido", price: 27500, img: "https://noticias.bidcom.com.ar/wp-content/uploads/2023/09/smartphone-tablets-portatil-mesa-madera-1-1.jpg" },
+          { id: "t2", name: "Cargador Turbo 33W + Cable", cat: "Carga", detail: "Protección térmica · Puerto USB-C", price: 16800, img: "https://encrypted-tbn2.gstatic.com/licensed-image?q=tbn:ANd9GcTUcFi89pnwdlOn5TexSGZ_ndWT8mgOVM1qwwgiDp-NrG7FJbWaSSOaWZV-Wfu4UoTODTHqHqhPPyiGZQ0" },
+          { id: "t3", name: "PowerBank 10.000 mAh", cat: "Carga", detail: "Doble salida · Indicador LED de carga", price: 29000, img: "https://noticias.bidcom.com.ar/wp-content/uploads/2023/09/smartphone-tablets-portatil-mesa-madera-1-1.jpg" },
+          { id: "t4", name: "Brazo Articulado Notebook", cat: "Soporte", detail: "Aluminio regulable en altura e inclinación", price: 21500, img: "https://encrypted-tbn2.gstatic.com/licensed-image?q=tbn:ANd9GcTUcFi89pnwdlOn5TexSGZ_ndWT8mgOVM1qwwgiDp-NrG7FJbWaSSOaWZV-Wfu4UoTODTHqHqhPPyiGZQ0" }
+        ]
+      },
+      "eco-estetica": {
+        storeName: "Aura Studio Belleza & Turnos",
+        accentColor: "#9333ea",
+        coverTitle: "Tratamientos faciales, cejas y manos",
+        coverDesc: "Seleccioná los servicios que te interesan y reservá tu turno por WhatsApp.",
+        coverImage: "https://encrypted-tbn2.gstatic.com/licensed-image?q=tbn:ANd9GcRHKVOOdQRg1JBb1SdeCBlsIZT_e0q51YO6lP6rqxd9XdOYfr4UyT0AnJr1DQrHaoTaKUGKDymaaFi1d_w",
+        categories: ["Todos", "Rostro", "Cejas", "Uñas"],
+        products: [
+          { id: "e1", name: "Higiene Facial + Hidratación", cat: "Rostro", detail: "Duración 50 min · Piel luminosa", price: 22000, img: "https://encrypted-tbn2.gstatic.com/licensed-image?q=tbn:ANd9GcRHKVOOdQRg1JBb1SdeCBlsIZT_e0q51YO6lP6rqxd9XdOYfr4UyT0AnJr1DQrHaoTaKUGKDymaaFi1d_w" },
+          { id: "e2", name: "Diseño + Laminado de Cejas", cat: "Cejas", detail: "Perfilado con pinza/hilo + nutrición", price: 15000, img: "https://encrypted-tbn2.gstatic.com/licensed-image?q=tbn:ANd9GcRHKVOOdQRg1JBb1SdeCBlsIZT_e0q51YO6lP6rqxd9XdOYfr4UyT0AnJr1DQrHaoTaKUGKDymaaFi1d_w" },
+          { id: "e3", name: "Kapping + Esmaltado Semi", cat: "Uñas", detail: "Refuerzo protector · Variedad de tonos", price: 18500, img: "https://encrypted-tbn2.gstatic.com/licensed-image?q=tbn:ANd9GcRHKVOOdQRg1JBb1SdeCBlsIZT_e0q51YO6lP6rqxd9XdOYfr4UyT0AnJr1DQrHaoTaKUGKDymaaFi1d_w" },
+          { id: "e4", name: "Lifting + Tinte de Pestañas", cat: "Cejas", detail: "Curvatura natural sin extensiones", price: 16500, img: "https://encrypted-tbn2.gstatic.com/licensed-image?q=tbn:ANd9GcRHKVOOdQRg1JBb1SdeCBlsIZT_e0q51YO6lP6rqxd9XdOYfr4UyT0AnJr1DQrHaoTaKUGKDymaaFi1d_w" }
+        ]
+      },
+      "eco-ferreteria": {
+        storeName: "Ferretería El Taller",
+        accentColor: "#d97706",
+        coverTitle: "Insumos y herramientas de uso diario",
+        coverDesc: "Pedí lo que necesitás en obra o casa y coordiná retiro o envío rápido.",
+        coverImage: "https://mecaluxar.cdnwm.com/blog/img/control-de-stock-deposito.1.1.jpg",
+        categories: ["Todos", "Eléctrico", "Herramientas", "Sanitarios"],
+        products: [
+          { id: "f1", name: "Zapatilla 6 Tomas + Térmica", cat: "Eléctrico", detail: "Cable reforzado 1.5m · Alta seguridad", price: 13800, img: "https://mecaluxar.cdnwm.com/blog/img/control-de-stock-deposito.1.1.jpg" },
+          { id: "f2", name: "Juego 7 Destornilladores CR-V", cat: "Herramientas", detail: "Punta imantada · Mango antideslizante", price: 17400, img: "https://mecaluxar.cdnwm.com/blog/img/control-de-stock-deposito.1.1.jpg" },
+          { id: "f3", name: "Flexible Acero Inoxidable 1/2\"", cat: "Sanitarios", detail: "Tuerca bronce · Resistente a presión", price: 6900, img: "https://mecaluxar.cdnwm.com/blog/img/control-de-stock-deposito.1.1.jpg" },
+          { id: "f4", name: "Cinta Métrica 5m Traba Automática", cat: "Herramientas", detail: "Cinta recubierta · Clip de cintura", price: 8400, img: "https://mecaluxar.cdnwm.com/blog/img/control-de-stock-deposito.1.1.jpg" }
+        ]
+      }
+    };
+
+    function buildLogoSvgByRubro(rubro, colorHex) {
+      const c = colorHex || "#0d9488";
+      const icons = {
+        Bazar: `<path d="M7 10h10l-1 8H8l-1-8zm2-3a3 3 0 0 1 6 0" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>`,
+        Indumentaria: `<path d="M9 6l3 2 3-2 4 3-2 3-2-1v8H9v-8l-2 1-2-3 4-3z" stroke="#fff" stroke-width="1.8" fill="none" stroke-linejoin="round"/>`,
+        Comidas: `<path d="M6 12h12M7 12a5 5 0 0 1 10 0M7 15h10v2H7z" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>`,
+        Tecnología: `<rect x="8" y="4" width="8" height="16" rx="2" stroke="#fff" stroke-width="2" fill="none"/><circle cx="12" cy="17" r="1" fill="#fff"/>`,
+        Estética: `<path d="M12 4l1.8 4.2L18 10l-4.2 1.8L12 16l-1.8-4.2L6 10l4.2-1.8L12 4z" stroke="#fff" stroke-width="1.7" fill="none"/>`,
+        Ferretería: `<path d="M14 6l4 4-7 7-4-4 7-7zm-8 11l-2 2" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>`,
+        Eventos: `<path d="M12 5v14M5 10h14M6 10h12v9H6z" stroke="#fff" stroke-width="1.8" fill="none"/>`,
+        Gestión: `<rect x="5" y="5" width="14" height="14" rx="2" stroke="#fff" stroke-width="1.8" fill="none"/><path d="M8 15v-3m4 3V9m4 6v-5" stroke="#fff" stroke-width="2" stroke-linecap="round"/>`
+      };
+      const pathMarkup = icons[rubro] || icons.Gestión;
+      return `
+        <svg viewBox="0 0 24 24" width="26" height="26" style="background:${escapeHtml(c)};width:100%;height:100%;padding:6px;border-radius:11px;" aria-hidden="true">
+          ${pathMarkup}
+        </svg>
+      `;
+    }
+
+    function getPresetForItem(item) {
+      if (DEMO_PRESETS_BY_ID[item.id]) {
+        return structuredClone(DEMO_PRESETS_BY_ID[item.id]);
+      }
+      const isFull = item.type === "full";
+      return {
+        storeName: `${item.title} · Demo`,
+        accentColor: isFull ? "#0f766e" : "#0d9488",
+        coverTitle: isFull
+          ? `${item.title} — Catálogo ampliado con buscador y filtros`
+          : `${item.title} — Presentación clara y pedido directo`,
+        coverDesc: "Probá cambiar título, logo o color en vivo, filtrar categorías y armar un carrito de prueba.",
+        coverImage: item.image || "https://http2.mlstatic.com/D_NQ_NP_976319-MLA95937241733_102025-O.webp",
+        categories: ["Todos", "Destacados", "Ofertas", "Nuevos"],
+        products: [
+          { id: "d1", name: `${item.rubro} Ítem 01`, cat: "Destacados", detail: "Presentación lista para mostrar al cliente", price: 19500, img: item.image },
+          { id: "d2", name: `${item.rubro} Ítem 02`, cat: "Ofertas", detail: "Precio editable + botón de pedido rápido", price: 24000, img: item.image },
+          { id: "d3", name: `${item.rubro} Ítem 03`, cat: "Nuevos", detail: "Carga ágil sin depender de servidores pagos", price: 31000, img: item.image },
+          { id: "d4", name: `${item.rubro} Ítem 04`, cat: "Destacados", detail: "Ideal para compartir por WhatsApp y redes", price: 16500, img: item.image }
+        ]
+      };
+    }
 
     let appState = structuredClone(DEFAULT_STATE);
     let cart = [];
@@ -2555,130 +2924,113 @@
         buildCartWhatsappMessage()
       );
     }
-
-    function getSampleProductsByRubro(rubro) {
-      const catalogsByRubro = {
-        Bazar: [
-          { id: "p1", name: "Set Jarra + 4 Vasos Vidrio", tag: "Hogar", price: 14500 },
-          { id: "p2", name: "Organizador Alacena Acrílico", tag: "Cocina", price: 9800 },
-          { id: "p3", name: "Mate Imperial + Bombilla Acero", tag: "Destacado", price: 22000 },
-          { id: "p4", name: "Tabla Bambú + Cuchillo Chef", tag: "Cocina", price: 16200 }
-        ],
-        Indumentaria: [
-          { id: "p1", name: "Remera Oversize Algodón", tag: "Talles S–XL", price: 19500 },
-          { id: "p2", name: "Campera Rompeviento Liviana", tag: "Temporada", price: 38000 },
-          { id: "p3", name: "Jogging Cargo Gabardina", tag: "Clásico", price: 29000 },
-          { id: "p4", name: "Buzo Canguro Friza", tag: "Urbano", price: 33500 }
-        ],
-        Comidas: [
-          { id: "p1", name: "Burger Doble Cheddar + Papas", tag: "Combo", price: 13500 },
-          { id: "p2", name: "Pizza Especial de la Casa", tag: "Al horno", price: 15000 },
-          { id: "p3", name: "Empanadas x6 (Carne / JyQ)", tag: "Pedido rápido", price: 9600 },
-          { id: "p4", name: "Milanesa Completa al Plato", tag: "Especial", price: 14200 }
-        ],
-        Tecnología: [
-          { id: "p1", name: "Auricular Inalámbrico TWS", tag: "Audio", price: 24000 },
-          { id: "p2", name: "Cargador Carga Rápida 25W", tag: "Accesorios", price: 16500 },
-          { id: "p3", name: "Smartband Deportivo Resistente", tag: "Oferta", price: 32000 },
-          { id: "p4", name: "Soporte Articulado Celular / PC", tag: "Escritorio", price: 11800 }
-        ],
-        Estética: [
-          { id: "p1", name: "Limpieza Facial Profunda", tag: "Turno 45 min", price: 21000 },
-          { id: "p2", name: "Perfilado y Laminado Cejas", tag: "Estética", price: 14000 },
-          { id: "p3", name: "Service Manicura + Semi", tag: "Agendable", price: 17500 },
-          { id: "p4", name: "Lifting de Pestañas + Nutrición", tag: "Mirada", price: 16000 }
-        ],
-        Ferretería: [
-          { id: "p1", name: "Taladro Percutor 650W", tag: "Herramientas", price: 68000 },
-          { id: "p2", name: "Cinta Aisladora + Juego Destornilladores", tag: "Obra", price: 12500 },
-          { id: "p3", name: "Llave de Paso + Grifería", tag: "Sanitarios", price: 26000 },
-          { id: "p4", name: "Nivel Láser de Bolsillo", tag: "Medición", price: 34000 }
-        ],
-        Eventos: [
-          { id: "p1", name: "Combo Animación + Juegos", tag: "Cumpleaños", price: 85000 },
-          { id: "p2", name: "Rifa / Sorteo 500 Números", tag: "Interactivo", price: 45000 },
-          { id: "p3", name: "Pack Candy Bar + Ambientación", tag: "Eventos", price: 62000 },
-          { id: "p4", name: "Cabina / Set Fotos Temático", tag: "Extra", price: 39000 }
-        ]
-      };
-
-      return catalogsByRubro[rubro] || [
-        { id: "p1", name: "Ítem Destacado 01", tag: "Principal", price: 15000 },
-        { id: "p2", name: "Ítem Destacado 02", tag: "Popular", price: 22000 },
-        { id: "p3", name: "Ítem Destacado 03", tag: "Promo", price: 18500 },
-        { id: "p4", name: "Ítem Destacado 04", tag: "Nuevo", price: 19900 }
-      ];
-    }
-
-    function getInitials(nameText) {
-      const parts = String(nameText || "NG").trim().split(/\s+/).filter(Boolean);
-      if (parts.length === 0) return "NG";
-      if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
-      return (parts[0][0] + parts[1][0]).toUpperCase();
-    }
-
     function renderCatalogDemoSimulation(item) {
+      const preset = getPresetForItem(item);
       const isFull = item.type === "full";
-      const sampleProducts = getSampleProductsByRubro(item.rubro);
-      const defaultStoreName = `${item.rubro} de Ejemplo`;
-      const defaultHeroBanner = isFull
-        ? "Catálogo completo con buscador, categorías y pedido directo por WhatsApp"
-        : "Catálogo ágil y claro con carrito y pedido directo por WhatsApp";
-      const simQuantities = { p1: 1, p2: 0, p3: 0, p4: 0 };
+      const simState = {
+        storeName: preset.storeName,
+        accentColor: preset.accentColor,
+        coverTitle: preset.coverTitle,
+        coverDesc: preset.coverDesc,
+        coverImage: preset.coverImage,
+        activeCat: "Todos",
+        searchText: "",
+        quantities: {}
+      };
+      preset.products.forEach((p, idx) => {
+        simState.quantities[p.id] = idx === 0 ? 1 : 0;
+      });
 
       els.demoModalBody.innerHTML = `
-        <div class="demo-sim-shell" id="demoScrollStage">
-          <div class="demo-personalize-bar">
-            <strong style="font-size: 0.78rem; color: #92400e;">Probá cómo queda terminado para el negocio (solo en esta ventana; sin descargar ni guardar):</strong>
-            <div class="form-grid-2">
-              <div class="form-group">
-                <label for="simStoreInput" class="form-label">Nombre / Logo en texto</label>
-                <input type="text" id="simStoreInput" class="form-input" value="${escapeHtml(defaultStoreName)}" />
-              </div>
-              <div class="form-group">
-                <label for="simLogoUrlInput" class="form-label">URL de logo (opcional)</label>
-                <input type="text" id="simLogoUrlInput" class="form-input" placeholder="https://... (deja vacío para iniciales)" />
+        <div class="demo-studio-wrap">
+          <div class="demo-studio-toolbar">
+            <div class="demo-studio-bar-head">
+              <strong style="font-size: 0.78rem; color: #92400e;">
+                Probá en vivo cómo queda el HTML terminado (solo vista y prueba · sin descargar ni guardar)
+              </strong>
+              <div class="demo-viewport-toggles" role="group" aria-label="Cambiar vista">
+                <button type="button" class="demo-vp-btn active" data-vp="desktop">PC / Escritorio</button>
+                <button type="button" class="demo-vp-btn" data-vp="mobile">Celular (Táctil)</button>
               </div>
             </div>
-            <div class="form-grid-2">
+
+            <div class="form-grid-3">
               <div class="form-group">
-                <label for="simHeroInput" class="form-label">Texto de portada</label>
-                <input type="text" id="simHeroInput" class="form-input" value="${escapeHtml(defaultHeroBanner)}" />
+                <label for="simStoreInput" class="form-label">Nombre del negocio</label>
+                <input type="text" id="simStoreInput" class="form-input" value="${escapeHtml(simState.storeName)}" />
               </div>
               <div class="form-group">
-                <label for="simSearchInput" class="form-label">Buscar en el catálogo terminado</label>
-                <input type="text" id="simSearchInput" class="form-input" placeholder="Escribí para filtrar productos..." />
+                <label for="simAccentInput" class="form-label">Color principal de marca</label>
+                <input type="color" id="simAccentInput" class="form-input" style="height: 36px; padding: 2px;" value="${escapeHtml(simState.accentColor)}" />
+              </div>
+              <div class="form-group">
+                <label for="simSearchInput" class="form-label">Buscar en el catálogo</label>
+                <input type="text" id="simSearchInput" class="form-input" placeholder="Ej: Jarra, Combo, Carga..." />
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="simCoverTitleInput" class="form-label">Título de portada</label>
+                <input type="text" id="simCoverTitleInput" class="form-input" value="${escapeHtml(simState.coverTitle)}" />
+              </div>
+              <div class="form-group">
+                <label for="simCoverImgInput" class="form-label">Foto de portada (URL)</label>
+                <input type="url" id="simCoverImgInput" class="form-input" value="${escapeHtml(simState.coverImage)}" />
               </div>
             </div>
           </div>
 
-          <div class="demo-live-app">
-            <div class="demo-live-topbar">
-              <div class="demo-brand-badge-wrap">
-                <div class="demo-logo-box" id="simLogoBox">${escapeHtml(getInitials(defaultStoreName))}</div>
-                <div>
-                  <div style="font-size: 0.98rem; font-weight: 800;" id="simStoreHeading">${escapeHtml(defaultStoreName)}</div>
-                  <div style="font-size: 0.72rem; color: var(--text-muted);">${escapeHtml(item.title)}</div>
+          <div class="demo-device-stage">
+            <div class="demo-device-frame" id="demoDeviceFrame">
+              <div class="demo-browser-chrome">
+                <div class="demo-browser-dots">
+                  <span style="background: #ef4444;"></span>
+                  <span style="background: #f59e0b;"></span>
+                  <span style="background: #10b981;"></span>
                 </div>
+                <span class="demo-browser-url" id="simBrowserUrl">catalogo-${escapeHtml(item.rubro.toLowerCase())}.html</span>
+                <span>${isFull ? "FULL / PRO" : "ECONÓMICO"}</span>
               </div>
-              <span class="chip-badge ${isFull ? "chip-pro" : "chip-eco"}">${isFull ? "Full / Pro" : "Económico"}</span>
-            </div>
 
-            <div class="demo-live-hero">
-              <div style="font-size: 1.05rem; font-weight: 800;" id="simHeroHeading">${escapeHtml(defaultHeroBanner)}</div>
-              <div style="font-size: 0.78rem; color: #cbd5e1;">Elegí cantidades y probá cómo se arma el pedido al instante.</div>
-            </div>
-
-            <div class="demo-live-body">
-              <div class="demo-products-grid" id="simProductsGrid"></div>
-
-              <div class="demo-cart-preview">
-                <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;">
-                  <strong style="font-size: 0.86rem; color: #0f172a;">Carrito en vivo del cliente (prueba)</strong>
-                  <strong id="simCartTotalText" style="font-size: 0.94rem; color: var(--accent-dark);">$0</strong>
+              <div class="demo-scrollable-canvas" id="demoScrollCanvas">
+                <div class="finished-app-header">
+                  <div class="finished-brand-left">
+                    <div class="finished-logo-svg" id="simLogoContainer">
+                      ${buildLogoSvgByRubro(item.rubro, simState.accentColor)}
+                    </div>
+                    <div>
+                      <div class="finished-store-title" id="simLiveStoreName">${escapeHtml(simState.storeName)}</div>
+                      <div class="finished-store-sub">${escapeHtml(item.title)} · Pedido directo por WhatsApp</div>
+                    </div>
+                  </div>
+                  <span class="chip-badge chip-rubro" id="simCartPill" style="background:${escapeHtml(simState.accentColor)};">
+                    Carrito: 1 ($0)
+                  </span>
                 </div>
-                <div id="simCartSummaryText" style="font-size: 0.78rem; color: var(--text-muted);">
-                  Sumá cantidades arriba para ver cómo se arma el pedido por WhatsApp.
+
+                <div class="finished-cover" id="simLiveCover" style="background-image: url('${escapeHtml(simState.coverImage)}');">
+                  <div class="finished-cover-overlay"></div>
+                  <div class="finished-cover-content">
+                    <span class="finished-cover-pill" id="simCoverBadge" style="background:${escapeHtml(simState.accentColor)};">
+                      ${isFull ? "CATÁLOGO FULL / PRO · FILTROS + CARRITO" : "CATÁLOGO ECONÓMICO · HASTA 20 ÍTEMS"}
+                    </span>
+                    <div class="finished-cover-title" id="simLiveCoverTitle">${escapeHtml(simState.coverTitle)}</div>
+                    <div class="finished-cover-desc">${escapeHtml(simState.coverDesc)}</div>
+                  </div>
+                </div>
+
+                <div class="finished-body">
+                  <div class="finished-cat-pills" id="simCatPills"></div>
+                  <div class="finished-items-grid" id="simCatalogCardsGrid"></div>
+
+                  <div class="finished-checkout-box">
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                      <strong style="font-size:0.86rem;">Vista previa del mensaje que llega por WhatsApp</strong>
+                      <strong id="simGrandTotal" style="font-size:0.95rem;color:${escapeHtml(simState.accentColor)};">$0</strong>
+                    </div>
+                    <div class="finished-wa-preview" id="simWhatsappPreview"></div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -2686,69 +3038,92 @@
         </div>
       `;
 
-      const productsGridEl = document.getElementById("simProductsGrid");
-      const searchInputEl = document.getElementById("simSearchInput");
-      const storeInputEl = document.getElementById("simStoreInput");
-      const logoUrlInputEl = document.getElementById("simLogoUrlInput");
-      const heroInputEl = document.getElementById("simHeroInput");
-      const storeHeadingEl = document.getElementById("simStoreHeading");
-      const heroHeadingEl = document.getElementById("simHeroHeading");
-      const logoBoxEl = document.getElementById("simLogoBox");
-      const cartTotalEl = document.getElementById("simCartTotalText");
-      const cartSummaryEl = document.getElementById("simCartSummaryText");
+      const frameEl = document.getElementById("demoDeviceFrame");
+      const storeInput = document.getElementById("simStoreInput");
+      const accentInput = document.getElementById("simAccentInput");
+      const searchInput = document.getElementById("simSearchInput");
+      const coverTitleInput = document.getElementById("simCoverTitleInput");
+      const coverImgInput = document.getElementById("simCoverImgInput");
+      const logoContainer = document.getElementById("simLogoContainer");
+      const liveStoreName = document.getElementById("simLiveStoreName");
+      const liveCover = document.getElementById("simLiveCover");
+      const liveCoverTitle = document.getElementById("simLiveCoverTitle");
+      const coverBadge = document.getElementById("simCoverBadge");
+      const cartPill = document.getElementById("simCartPill");
+      const catPillsEl = document.getElementById("simCatPills");
+      const cardsGridEl = document.getElementById("simCatalogCardsGrid");
+      const grandTotalEl = document.getElementById("simGrandTotal");
+      const waPreviewEl = document.getElementById("simWhatsappPreview");
 
-      function refreshLogoPreview() {
-        const currentName = (storeInputEl.value || "").trim() || defaultStoreName;
-        storeHeadingEl.textContent = currentName;
-        const customUrl = (logoUrlInputEl.value || "").trim();
-        if (customUrl) {
-          logoBoxEl.innerHTML = `<img src="${escapeHtml(customUrl)}" alt="Logo" />`;
-        } else {
-          logoBoxEl.textContent = getInitials(currentName);
-        }
+      function renderCatPills() {
+        catPillsEl.innerHTML = preset.categories
+          .map((cat) => {
+            const active = simState.activeCat === cat;
+            const styleAttr = active
+              ? `background:${escapeHtml(simState.accentColor)};color:#ffffff;border-color:transparent;`
+              : "";
+            return `<button type="button" class="finished-cat-btn ${active ? "active" : ""}" style="${styleAttr}" data-sim-cat="${escapeHtml(cat)}">${escapeHtml(cat)}</button>`;
+          })
+          .join("");
       }
 
-      function updateSimCart() {
+      function refreshSummary() {
         let total = 0;
-        const parts = [];
-        sampleProducts.forEach((p) => {
-          const q = simQuantities[p.id] || 0;
+        let units = 0;
+        const lines = [`Hola ${simState.storeName}, quiero pedir:`, ""];
+        preset.products.forEach((p) => {
+          const q = simState.quantities[p.id] || 0;
           if (q > 0) {
-            total += q * p.price;
-            parts.push(`${q}x ${p.name}`);
+            units += q;
+            const sub = q * p.price;
+            total += sub;
+            lines.push(`• ${q}x ${p.name} (${formatMoney(sub)})`);
           }
         });
-        cartTotalEl.textContent = formatMoney(total);
-        cartSummaryEl.textContent = parts.length
-          ? `Pedido listo para enviar: ${parts.join(" · ")}`
-          : "Sumá cantidades arriba para ver cómo se arma el pedido por WhatsApp.";
+        if (units === 0) {
+          lines.push("• Aún no sumaste cantidades en la prueba");
+        } else {
+          lines.push("");
+          lines.push(`Total estimado: ${formatMoney(total)}`);
+        }
+        cartPill.textContent = `Carrito: ${units} (${formatMoney(total)})`;
+        grandTotalEl.textContent = formatMoney(total);
+        waPreviewEl.textContent = lines.join("\n");
       }
 
-      function renderSimProducts() {
-        const qText = (searchInputEl.value || "").trim().toLowerCase();
-        const list = qText
-          ? sampleProducts.filter((p) => p.name.toLowerCase().includes(qText) || p.tag.toLowerCase().includes(qText))
-          : sampleProducts;
+      function renderSimCards() {
+        const q = simState.searchText.trim().toLowerCase();
+        const visibleProds = preset.products.filter((p) => {
+          const matchCat = simState.activeCat === "Todos" || p.cat === simState.activeCat;
+          const matchSearch = !q || p.name.toLowerCase().includes(q) || p.detail.toLowerCase().includes(q) || p.cat.toLowerCase().includes(q);
+          return matchCat && matchSearch;
+        });
 
-        if (list.length === 0) {
-          productsGridEl.innerHTML = `<div class="empty-state-box" style="grid-column: 1 / -1;">Sin coincidencias en la prueba.</div>`;
+        if (visibleProds.length === 0) {
+          cardsGridEl.innerHTML = `<div class="empty-state-box" style="grid-column:1/-1;">No hay productos con ese filtro.</div>`;
           return;
         }
 
-        productsGridEl.innerHTML = list
+        cardsGridEl.innerHTML = visibleProds
           .map((p) => {
-            const qty = simQuantities[p.id] || 0;
+            const qty = simState.quantities[p.id] || 0;
             return `
-              <div class="demo-prod-card">
-                <div>
-                  <span class="chip-badge chip-rubro" style="margin-bottom: 6px;">${escapeHtml(p.tag)}</span>
-                  <div class="demo-prod-title">${escapeHtml(p.name)}</div>
-                  <div class="demo-prod-price" style="margin-top: 4px;">${formatMoney(p.price)}</div>
+              <div class="finished-prod-card">
+                <div class="finished-prod-thumb">
+                  <img src="${escapeHtml(p.img)}" alt="${escapeHtml(p.name)}" loading="lazy" />
+                  <span class="finished-prod-tag">${escapeHtml(p.cat)}</span>
                 </div>
-                <div style="display: flex; align-items: center; justify-content: space-between; gap: 6px; padding-top: 6px;">
-                  <button type="button" class="qty-btn" data-sim-dec="${escapeHtml(p.id)}">−</button>
-                  <span class="qty-value">${qty}</span>
-                  <button type="button" class="qty-btn" data-sim-inc="${escapeHtml(p.id)}">+</button>
+                <div class="finished-prod-info">
+                  <div class="finished-prod-name">${escapeHtml(p.name)}</div>
+                  <div class="finished-prod-detail">${escapeHtml(p.detail)}</div>
+                  <div class="finished-prod-bottom">
+                    <span class="finished-prod-price" style="color:${escapeHtml(simState.accentColor)};">${formatMoney(p.price)}</span>
+                    <div style="display:flex;align-items:center;gap:5px;">
+                      <button type="button" class="qty-btn" data-demo-dec="${escapeHtml(p.id)}">−</button>
+                      <span class="qty-value">${qty}</span>
+                      <button type="button" class="qty-btn" data-demo-inc="${escapeHtml(p.id)}">+</button>
+                    </div>
+                  </div>
                 </div>
               </div>
             `;
@@ -2756,185 +3131,305 @@
           .join("");
       }
 
-      productsGridEl.addEventListener("click", (e) => {
-        const incBtn = e.target.closest("[data-sim-inc]");
-        const decBtn = e.target.closest("[data-sim-dec]");
-        if (incBtn) {
-          const id = incBtn.dataset.simInc;
-          simQuantities[id] = (simQuantities[id] || 0) + 1;
-          renderSimProducts();
-          updateSimCart();
-        } else if (decBtn) {
-          const id = decBtn.dataset.simDec;
-          simQuantities[id] = Math.max(0, (simQuantities[id] || 0) - 1);
-          renderSimProducts();
-          updateSimCart();
+      document.querySelectorAll(".demo-vp-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".demo-vp-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          frameEl.classList.toggle("mobile-preview", btn.dataset.vp === "mobile");
+        });
+      });
+
+      storeInput.addEventListener("input", () => {
+        simState.storeName = storeInput.value.trim() || preset.storeName;
+        liveStoreName.textContent = simState.storeName;
+        refreshSummary();
+      });
+
+      accentInput.addEventListener("input", () => {
+        simState.accentColor = accentInput.value || preset.accentColor;
+        logoContainer.innerHTML = buildLogoSvgByRubro(item.rubro, simState.accentColor);
+        coverBadge.style.background = simState.accentColor;
+        cartPill.style.background = simState.accentColor;
+        grandTotalEl.style.color = simState.accentColor;
+        renderCatPills();
+        renderSimCards();
+      });
+
+      coverTitleInput.addEventListener("input", () => {
+        simState.coverTitle = coverTitleInput.value.trim() || preset.coverTitle;
+        liveCoverTitle.textContent = simState.coverTitle;
+      });
+
+      coverImgInput.addEventListener("input", () => {
+        const url = coverImgInput.value.trim();
+        if (url) {
+          simState.coverImage = url;
+          liveCover.style.backgroundImage = `url('${url.replace(/'/g, "%27")}')`;
         }
       });
 
-      searchInputEl.addEventListener("input", renderSimProducts);
-      storeInputEl.addEventListener("input", refreshLogoPreview);
-      logoUrlInputEl.addEventListener("input", refreshLogoPreview);
-      heroInputEl.addEventListener("input", () => {
-        heroHeadingEl.textContent = heroInputEl.value.trim() || defaultHeroBanner;
+      searchInput.addEventListener("input", () => {
+        simState.searchText = searchInput.value;
+        renderSimCards();
       });
 
-      refreshLogoPreview();
-      renderSimProducts();
-      updateSimCart();
+      catPillsEl.addEventListener("click", (e) => {
+        const b = e.target.closest("[data-sim-cat]");
+        if (!b) return;
+        simState.activeCat = b.dataset.simCat;
+        renderCatPills();
+        renderSimCards();
+      });
+
+      cardsGridEl.addEventListener("click", (e) => {
+        const inc = e.target.closest("[data-demo-inc]");
+        const dec = e.target.closest("[data-demo-dec]");
+        if (inc) {
+          const id = inc.dataset.demoInc;
+          simState.quantities[id] = (simState.quantities[id] || 0) + 1;
+          renderSimCards();
+          refreshSummary();
+        } else if (dec) {
+          const id = dec.dataset.demoDec;
+          simState.quantities[id] = Math.max(0, (simState.quantities[id] || 0) - 1);
+          renderSimCards();
+          refreshSummary();
+        }
+      });
+
+      renderCatPills();
+      renderSimCards();
+      refreshSummary();
     }
 
     function renderToolDemoSimulation(item) {
+      const preset = getPresetForItem(item);
       const isChecklistOrAgenda = item.id === "tool-agenda" || item.id === "tool-checklist";
-      const sampleRows = item.id === "tool-agenda"
+      const isInstallments = item.id === "tool-cuotas";
+
+      const initialRows = item.id === "tool-agenda"
         ? [
-            { id: "r1", label: "09:30 · Entrega pedido #104", meta: "Centro", done: false },
-            { id: "r2", label: "11:00 · Turno / Retiro local", meta: "Confirmado", done: true },
-            { id: "r3", label: "16:30 · Reparto zona norte", meta: "Pendiente", done: false }
+            { id: "a1", text: "09:00 · Turno / Entrega #201", badge: "Confirmado", done: true },
+            { id: "a2", text: "11:30 · Retiro en mostrador", badge: "En horario", done: false },
+            { id: "a3", text: "17:00 · Envío zona centro", badge: "Pendiente", done: false }
           ]
         : [
-            { id: "r1", label: "Verificar precios y stock del día", meta: "Apertura", done: true },
-            { id: "r2", label: "Revisar mensajes y pedidos pendientes", meta: "Operación", done: false },
-            { id: "r3", label: "Control de caja y cierre de jornada", meta: "Cierre", done: false }
+            { id: "c1", text: "Actualizar precios y disponibilidad del día", badge: "Inicio", done: true },
+            { id: "c2", text: "Confirmar pedidos y reservas pendientes", badge: "Turno", done: false },
+            { id: "c3", text: "Verificar caja, comprobantes y cierre", badge: "Cierre", done: false }
           ];
 
       els.demoModalBody.innerHTML = `
-        <div class="demo-sim-shell" id="demoScrollStage">
-          <div class="demo-personalize-bar">
-            <strong style="font-size: 0.78rem; color: #92400e;">Probá la herramienta terminada en tiempo real (solo en esta ventana; sin descargar ni guardar):</strong>
-            <div class="form-group">
-              <label for="toolHeaderInput" class="form-label">Encabezado / Título de la herramienta</label>
-              <input type="text" id="toolHeaderInput" class="form-input" value="${escapeHtml(item.title)}" />
+        <div class="demo-studio-wrap">
+          <div class="demo-studio-toolbar">
+            <div class="demo-studio-bar-head">
+              <strong style="font-size: 0.78rem; color: #92400e;">
+                Probá la herramienta en vivo (solo vista y prueba · sin descargar ni guardar)
+              </strong>
+              <div class="demo-viewport-toggles" role="group" aria-label="Cambiar vista">
+                <button type="button" class="demo-vp-btn active" data-vp="desktop">PC / Escritorio</button>
+                <button type="button" class="demo-vp-btn" data-vp="mobile">Celular (Táctil)</button>
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="toolCustomTitleInput" class="form-label">Nombre de la herramienta / negocio</label>
+                <input type="text" id="toolCustomTitleInput" class="form-input" value="${escapeHtml(item.title)}" />
+              </div>
+              <div class="form-group">
+                <label for="toolCustomColorInput" class="form-label">Color de interfaz</label>
+                <input type="color" id="toolCustomColorInput" class="form-input" style="height: 36px; padding: 2px;" value="${escapeHtml(preset.accentColor)}" />
+              </div>
             </div>
           </div>
 
-          <div class="demo-live-app">
-            <div class="demo-live-topbar">
-              <div class="demo-brand-badge-wrap">
-                <div class="demo-logo-box">${escapeHtml(getInitials(item.title))}</div>
-                <div>
-                  <div style="font-size: 0.98rem; font-weight: 800;" id="toolLiveTitle">${escapeHtml(item.title)}</div>
-                  <div style="font-size: 0.72rem; color: var(--text-muted);">HTML + CSS + JS · Funcionamiento interactivo de prueba</div>
+          <div class="demo-device-stage">
+            <div class="demo-device-frame" id="demoDeviceFrame">
+              <div class="demo-browser-chrome">
+                <div class="demo-browser-dots">
+                  <span style="background: #ef4444;"></span>
+                  <span style="background: #f59e0b;"></span>
+                  <span style="background: #10b981;"></span>
+                </div>
+                <span class="demo-browser-url">herramienta-${escapeHtml(item.id)}.html</span>
+                <span>${escapeHtml(getTypeBadgeTextPlain(item).toUpperCase())}</span>
+              </div>
+
+              <div class="demo-scrollable-canvas" id="demoScrollCanvas">
+                <div class="finished-app-header">
+                  <div class="finished-brand-left">
+                    <div class="finished-logo-svg" id="toolLogoBox">
+                      ${buildLogoSvgByRubro("Gestión", preset.accentColor)}
+                    </div>
+                    <div>
+                      <div class="finished-store-title" id="toolLiveHeading">${escapeHtml(item.title)}</div>
+                      <div class="finished-store-sub">HTML + CSS + JS · localStorage · Sin base de datos</div>
+                    </div>
+                  </div>
+                  <span class="chip-badge chip-rubro" id="toolStatusChip" style="background:${escapeHtml(preset.accentColor)};">
+                    Interactivo
+                  </span>
+                </div>
+
+                <div class="finished-body">
+                  ${isChecklistOrAgenda ? `
+                    <div class="tool-sim-card">
+                      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                        <input type="text" id="demoRowInput" class="form-input" style="flex:1;min-width:170px;" placeholder="Agregar registro o tarea de prueba..." />
+                        <button type="button" class="btn-primary-action" id="btnAddDemoRow" style="background:${escapeHtml(preset.accentColor)};">
+                          Agregar
+                        </button>
+                      </div>
+                      <div id="demoRowsList" style="display:flex;flex-direction:column;gap:8px;"></div>
+                    </div>
+                  ` : `
+                    <div class="tool-sim-card">
+                      <div class="form-grid-3">
+                        <div class="form-group">
+                          <label for="calcBaseInput" class="form-label">${isInstallments ? "Monto de la compra ($)" : "Costo / Base ($)"}</label>
+                          <input type="number" id="calcBaseInput" class="form-input" value="40000" min="0" step="500" />
+                        </div>
+                        <div class="form-group">
+                          <label for="calcRateInput" class="form-label">${isInstallments ? "Recargo total (%)" : "Margen / Recargo (%)"}</label>
+                          <input type="number" id="calcRateInput" class="form-input" value="${isInstallments ? "18" : "35"}" min="0" max="500" step="1" />
+                        </div>
+                        <div class="form-group">
+                          <label for="calcDivInput" class="form-label">${isInstallments ? "Cantidad de cuotas" : "Unidades / Cotización"}</label>
+                          <input type="number" id="calcDivInput" class="form-input" value="${isInstallments ? "3" : "1"}" min="1" max="60" step="1" />
+                        </div>
+                      </div>
+
+                      <div class="tool-kpi-strip">
+                        <div class="tool-kpi-tile">
+                          <small id="kpiLabel1">${isInstallments ? "Recargo ($)" : "Ganancia / Recargo"}</small>
+                          <strong id="kpiVal1" style="color:${escapeHtml(preset.accentColor)};">$0</strong>
+                        </div>
+                        <div class="tool-kpi-tile">
+                          <small id="kpiLabel2">${isInstallments ? "Total a financiar" : "Precio final total"}</small>
+                          <strong id="kpiVal2">$0</strong>
+                        </div>
+                        <div class="tool-kpi-tile">
+                          <small id="kpiLabel3">${isInstallments ? "Valor de cada cuota" : "Por unidad"}</small>
+                          <strong id="kpiVal3">$0</strong>
+                        </div>
+                      </div>
+                    </div>
+                  `}
                 </div>
               </div>
-              <span class="chip-badge chip-tool-mayor">${escapeHtml(getTypeBadgeTextPlain(item))}</span>
-            </div>
-
-            <div class="demo-live-body">
-              ${isChecklistOrAgenda ? `
-                <div class="demo-tool-panel">
-                  <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-                    <input type="text" id="newTaskDemoInput" class="form-input" style="flex: 1; min-width: 180px;" placeholder="Agregar registro o tarea de prueba..." />
-                    <button type="button" class="btn-primary-action" id="btnAddTaskDemo">Agregar</button>
-                  </div>
-                  <div class="demo-list-items" id="demoChecklistRows"></div>
-                </div>
-              ` : `
-                <div class="demo-tool-panel">
-                  <div class="form-grid-2">
-                    <div class="form-group">
-                      <label for="toolValAInput" class="form-label">Monto o costo base ($)</label>
-                      <input type="number" id="toolValAInput" class="form-input" value="25000" min="0" step="500" />
-                    </div>
-                    <div class="form-group">
-                      <label for="toolValBInput" class="form-label">Porcentaje o recargo (ej: 30)</label>
-                      <input type="number" id="toolValBInput" class="form-input" value="30" min="0" max="300" step="5" />
-                    </div>
-                  </div>
-
-                  <div class="demo-kpi-row">
-                    <div class="demo-kpi-box">
-                      <span class="demo-kpi-label">Base ingresada</span>
-                      <span class="demo-kpi-val" id="toolKpiBase">$25.000</span>
-                    </div>
-                    <div class="demo-kpi-box">
-                      <span class="demo-kpi-label">Resultado / Diferencia</span>
-                      <span class="demo-kpi-val" id="toolKpiDiff" style="color: var(--accent-dark);">$7.500</span>
-                    </div>
-                    <div class="demo-kpi-box">
-                      <span class="demo-kpi-label">Total calculado</span>
-                      <span class="demo-kpi-val" id="toolKpiFinal">$32.500</span>
-                    </div>
-                  </div>
-                </div>
-              `}
             </div>
           </div>
         </div>
       `;
 
-      const titleInputEl = document.getElementById("toolHeaderInput");
-      const titleHeadingEl = document.getElementById("toolLiveTitle");
-      if (titleInputEl && titleHeadingEl) {
-        titleInputEl.addEventListener("input", () => {
-          titleHeadingEl.textContent = titleInputEl.value.trim() || item.title;
+      const frameEl = document.getElementById("demoDeviceFrame");
+      const titleInput = document.getElementById("toolCustomTitleInput");
+      const colorInput = document.getElementById("toolCustomColorInput");
+      const headingEl = document.getElementById("toolLiveHeading");
+      const logoBox = document.getElementById("toolLogoBox");
+      const statusChip = document.getElementById("toolStatusChip");
+
+      document.querySelectorAll(".demo-vp-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".demo-vp-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          frameEl.classList.toggle("mobile-preview", btn.dataset.vp === "mobile");
         });
-      }
+      });
+
+      titleInput.addEventListener("input", () => {
+        headingEl.textContent = titleInput.value.trim() || item.title;
+      });
+
+      colorInput.addEventListener("input", () => {
+        const c = colorInput.value || preset.accentColor;
+        logoBox.innerHTML = buildLogoSvgByRubro("Gestión", c);
+        statusChip.style.background = c;
+        const addBtn = document.getElementById("btnAddDemoRow");
+        if (addBtn) addBtn.style.background = c;
+        const kpi1 = document.getElementById("kpiVal1");
+        if (kpi1) kpi1.style.color = c;
+      });
 
       if (isChecklistOrAgenda) {
-        const listEl = document.getElementById("demoChecklistRows");
-        const addInputEl = document.getElementById("newTaskDemoInput");
-        const addBtnEl = document.getElementById("btnAddTaskDemo");
-        const rows = [...sampleRows];
+        const rowsList = document.getElementById("demoRowsList");
+        const rowInput = document.getElementById("demoRowInput");
+        const addBtn = document.getElementById("btnAddDemoRow");
+        const itemsList = [...initialRows];
 
-        function renderRows() {
-          listEl.innerHTML = rows
+        function drawChecklist() {
+          rowsList.innerHTML = itemsList
             .map((r) => `
-              <div class="demo-list-row">
-                <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; flex: 1;">
-                  <input type="checkbox" data-check-id="${escapeHtml(r.id)}" ${r.done ? "checked" : ""} />
-                  <span style="${r.done ? "text-decoration: line-through; color: var(--text-muted);" : "font-weight: 600;"}">${escapeHtml(r.label)}</span>
+              <div class="tool-row-item">
+                <label style="display:flex;align-items:center;gap:8px;cursor:pointer;flex:1;">
+                  <input type="checkbox" data-demo-chk="${escapeHtml(r.id)}" ${r.done ? "checked" : ""} />
+                  <span style="${r.done ? "text-decoration:line-through;color:#64748b;" : "font-weight:700;"}">${escapeHtml(r.text)}</span>
                 </label>
-                <span class="chip-badge chip-rubro">${escapeHtml(r.meta)}</span>
+                <span class="chip-badge chip-rubro">${escapeHtml(r.badge)}</span>
               </div>
             `)
             .join("");
         }
 
-        listEl.addEventListener("change", (e) => {
-          const cb = e.target.closest("[data-check-id]");
-          if (!cb) return;
-          const target = rows.find((x) => x.id === cb.dataset.checkId);
-          if (target) {
-            target.done = cb.checked;
-            renderRows();
+        rowsList.addEventListener("change", (e) => {
+          const chk = e.target.closest("[data-demo-chk]");
+          if (!chk) return;
+          const found = itemsList.find((x) => x.id === chk.dataset.demoChk);
+          if (found) {
+            found.done = chk.checked;
+            drawChecklist();
           }
         });
 
-        addBtnEl.addEventListener("click", () => {
-          const txt = (addInputEl.value || "").trim();
-          if (!txt) return;
-          rows.unshift({
-            id: `r-${Date.now()}`,
-            label: txt,
-            meta: "Prueba",
+        addBtn.addEventListener("click", () => {
+          const val = (rowInput.value || "").trim();
+          if (!val) return;
+          itemsList.unshift({
+            id: `item-${Date.now()}`,
+            text: val,
+            badge: "Nuevo",
             done: false
           });
-          addInputEl.value = "";
-          renderRows();
+          rowInput.value = "";
+          drawChecklist();
         });
 
-        renderRows();
+        drawChecklist();
       } else {
-        const aEl = document.getElementById("toolValAInput");
-        const bEl = document.getElementById("toolValBInput");
-        const baseOut = document.getElementById("toolKpiBase");
-        const diffOut = document.getElementById("toolKpiDiff");
-        const finalOut = document.getElementById("toolKpiFinal");
+        const baseInp = document.getElementById("calcBaseInput");
+        const rateInp = document.getElementById("calcRateInput");
+        const divInp = document.getElementById("calcDivInput");
+        const v1 = document.getElementById("kpiVal1");
+        const v2 = document.getElementById("kpiVal2");
+        const v3 = document.getElementById("kpiVal3");
 
-        function recalcTool() {
-          const base = Math.max(0, Number(aEl.value) || 0);
-          const pctOrCount = Math.max(0, Number(bEl.value) || 0);
-          const diff = Math.round(base * (pctOrCount / 100));
-          const total = base + diff;
-          baseOut.textContent = formatMoney(base);
-          diffOut.textContent = formatMoney(diff);
-          finalOut.textContent = formatMoney(total);
+        function updateCalc() {
+          const base = Math.max(0, Number(baseInp.value) || 0);
+          const pct = Math.max(0, Number(rateInp.value) || 0);
+          const count = Math.max(1, Number(divInp.value) || 1);
+
+          if (isInstallments) {
+            const surcharge = Math.round(base * (pct / 100));
+            const financedTotal = base + surcharge;
+            const perInstallment = Math.round(financedTotal / count);
+            v1.textContent = formatMoney(surcharge);
+            v2.textContent = formatMoney(financedTotal);
+            v3.textContent = formatMoney(perInstallment);
+          } else {
+            const gain = Math.round(base * (pct / 100));
+            const unitPrice = base + gain;
+            const totalAll = unitPrice * count;
+            v1.textContent = formatMoney(gain * count);
+            v2.textContent = formatMoney(totalAll);
+            v3.textContent = formatMoney(unitPrice);
+          }
         }
 
-        aEl.addEventListener("input", recalcTool);
-        bEl.addEventListener("input", recalcTool);
-        recalcTool();
+        baseInp.addEventListener("input", updateCalc);
+        rateInp.addEventListener("input", updateCalc);
+        divInp.addEventListener("input", updateCalc);
+        updateCalc();
       }
     }
 
@@ -2949,7 +3444,7 @@
       if (!item) return;
 
       activeDemoItemId = item.id;
-      els.demoModalTitle.textContent = `Demo en vivo: ${item.title}`;
+      els.demoModalTitle.textContent = `Demo interactiva · ${item.title}`;
 
       if (item.type === "herramienta") {
         renderToolDemoSimulation(item);
@@ -3050,7 +3545,7 @@
       els.itemRubroInput.value = item.rubro;
       els.itemLevelSelect.value = item.level === "intermedio" ? "mayor" : (item.level || "none");
       els.itemPriceInput.value = item.price;
-      els.itemDemoUrlInput.value = item.demoUrl || "Demo interactiva";
+      els.itemDemoUrlInput.value = item.demoUrl || "Ver Demo";
       els.itemImageInput.value = item.image || "";
       els.itemBulletsInput.value = (item.bullets || []).join("\n");
 
@@ -3096,7 +3591,7 @@
         rubro: els.itemRubroInput.value,
         level: typeVal === "herramienta" ? els.itemLevelSelect.value : "none",
         price: Math.max(0, Number(els.itemPriceInput.value) || 0),
-        demoUrl: (els.itemDemoUrlInput.value || "Demo interactiva").trim(),
+        demoUrl: (els.itemDemoUrlInput.value || "Ver Demo").trim(),
         image: (els.itemImageInput.value || "https://http2.mlstatic.com/D_NQ_NP_976319-MLA95937241733_102025-O.webp").trim(),
         visible: true,
         bullets: bulletsArr.length
